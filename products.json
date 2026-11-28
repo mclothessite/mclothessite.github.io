@@ -4,9 +4,7 @@
     "price": 9900,
     "category": "Polo jacket",
     "description": "Polo jacket for man,cutton",
-    "images": [
-      "images/polo.jpg"
-    ],
+    "images": ["images/polo.jpg"],
     "sizes": [
       {
         "size": "S",
