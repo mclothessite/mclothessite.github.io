@@ -1,5 +1,38 @@
 [
  {
+  "id": "mx0ten19m7mz",
+  "createdAt": 1795894819101,
+  "name": "Polo շալվար",
+  "price": 9490,
+  "category": "շալվար",
+  "description": "Polo սպիտակ շալվար,բամբակյա",
+  "images": [
+   "images/mx0tcleu756w.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "S",
+    "status": "preorder"
+   },
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mx0tcb7dztnv",
   "createdAt": 1795894710457,
   "name": "tommy բարսետկա",
