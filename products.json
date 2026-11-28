@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Polo jacket",
+    "price": 9900,
+    "category": "Jacket",
+    "description": "Polo ժակետ,կարմիր polo նշանով,բամբակյա",
+    "images": [
+      "images/polo jacket"
+    ],
+    "sizes": [
+      {
+        "size": "S",
+        "status": "instock"
+      },
+      {
+        "size": "M",
+        "status": "instock"
+      },
+      {
+        "size": "L",
+        "status": "preorder"
+      },
+      {
+        "size": "XL",
+        "status": "instock"
+      }
+    ]
+  }
+]
