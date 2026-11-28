@@ -276,8 +276,8 @@ async function vSettings(){
   $('ssave').onclick=async()=>{
     const next={...c,orderEmail:$('s_e').value.trim(),web3formsKey:$('s_w').value.trim(),whatsapp:$('s_wa').value.trim(),tawk:$('s_t').value.trim(),
       delivery:{haypostEnabled:$('d_hp').checked,haypostPrice:Math.max(0,Math.round(Number($('d_hpp').value)||0)),yandexEnabled:$('d_ya').checked},
-      payments:[...document.querySelectorAll('.setbox')].map(b=>({id:b.dataset.id,enabled:b.querySelector('input[type=checkbox]').checked,label:b.querySelector('.pl').value.trim(),details:b.querySelector('.pd').value.trim()}))};
-    try{await updateFile('config.json',{},()=>next,'Կարգավորումներ');toast('Պահպանվեց')}catch(e){toast(e.message)}};
+      payments:[...document.querySelectorAll('.setbox[data-id]')].map(b=>({id:b.dataset.id,enabled:b.querySelector('input[type=checkbox]').checked,label:b.querySelector('.pl').value.trim(),details:b.querySelector('.pd').value.trim()}))};
+    try{await updateFile('config.json',{},()=>next,'Կարգավորումներ');toast('Պահպանվեց։ Կայքում կերևա մոտ 1 րոպեից')}catch(e){toast(e.message)}};
 }
 
 if(G)start();else initLogin();
