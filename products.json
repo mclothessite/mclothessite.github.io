@@ -1,5 +1,42 @@
 [
  {
+  "id": "mx0tcb7dztnv",
+  "createdAt": 1795894710457,
+  "name": "tommy բարսետկա",
+  "price": 8500,
+  "category": "բարսետկա",
+  "description": "Tommy սև բարսետկա",
+  "images": [
+   "images/mx0tadh1tc9w.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "XS",
+    "status": "preorder"
+   },
+   {
+    "size": "S",
+    "status": "preorder"
+   },
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mx0slj20wb7l",
   "createdAt": 1795893460920,
   "name": "Polo ժակետ",
