@@ -1,5 +1,34 @@
 [
  {
+  "id": "mx0uqmhz27vn",
+  "createdAt": 1795897057895,
+  "name": "Polo շալվար",
+  "price": 9450,
+  "category": "շալվար",
+  "description": "Polo մուգ կապույտ շալվար,բամբակյա",
+  "images": [
+   "images/mx0tewab1dqw.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "S",
+    "status": "preorder"
+   },
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mx0up6ih2spw",
   "createdAt": 1795896990521,
   "name": "Polo ժակետ",
