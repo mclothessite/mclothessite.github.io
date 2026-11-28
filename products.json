@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Polo jacket",
+    "price": 9900,
+    "category": "Polo jacket",
+    "description": "Polo jacket for man,cutton",
+    "images": [
+      "images/polo.jpg"
+    ],
+    "sizes": [
+      {
+        "size": "S",
+        "status": "preorder"
+      },
+      {
+        "size": "M",
+        "status": "preorder"
+      },
+      {
+        "size": "L",
+        "status": "preorder"
+      },
+      {
+        "size": "XL",
+        "status": "preorder"
+      },
+      {
+        "size": "2XL",
+        "status": "preorder"
+      },
+      {
+        "size": "3XL",
+        "status": "preorder"
+      }
+    ]
+  }
+]
