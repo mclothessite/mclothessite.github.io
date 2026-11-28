@@ -1,1 +1,31 @@
-[]
+[
+ {
+  "id": "mx0up6ih2spw",
+  "createdAt": 1795896990521,
+  "name": "Polo ժակետ",
+  "price": 9900,
+  "category": "Ժակետ",
+  "description": "Polo ժակետ,բամբակյա",
+  "images": [
+   "images/mx0slakfjyne.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ }
+]
