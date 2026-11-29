@@ -1,6 +1,9 @@
 {
  "ff67cc86f954f5f6e95bc86238c597c9": 1,
- "a90f042d2c6eb8ecafee753d44765d56": 1,
+ "a90f042d2c6eb8ecafee753d44765d56": {
+  "n": 1,
+  "b": 100
+ },
  "c1cd610811f1cd23fc400bc5ed6f326a": {
   "n": 2,
   "b": 200
