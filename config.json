@@ -1,0 +1,15 @@
+{
+ "phone": "",
+ "orderEmail": "karapetianmak@icloud.com",
+ "web3formsKey": "",
+ "whatsapp": "",
+ "tawk": "",
+ "loyalty": { "every": 7, "percent": 10, "cashback": 100, "maxShare": 50 },
+ "delivery": { "haypostEnabled": true, "haypostPrice": 1100, "yandexEnabled": true },
+ "payments": [
+  { "id": "cod", "label": "Վճարում ստանալիս", "details": "Կանխիկ՝ առաքիչին կամ ՀայՓոստի բաժանմունքում", "enabled": true },
+  { "id": "card", "label": "Քարտային փոխանցում", "details": "Քարտի համար՝ (լրացրեք ադմինի «Կարգավորումներ» բաժնում)", "enabled": true },
+  { "id": "idram", "label": "Idram", "details": "Idram ID՝ (լրացրեք ադմինում)", "enabled": true },
+  { "id": "telcell", "label": "Telcell Wallet", "details": "Համար՝ (լրացրեք ադմինում)", "enabled": false }
+ ]
+}
