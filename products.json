@@ -1,5 +1,37 @@
 [
  {
+  "id": "mx1hh1i75w3i",
+  "createdAt": 1795935241951,
+  "name": "Supreme հուդի",
+  "price": 8900,
+  "category": "հուդի",
+  "description": "Supreme հուդի,բամբակյա,4 գույն",
+  "images": [
+   "images/mx1hg0pvoont.jpg",
+   "images/mx1hfz6428u3.jpg",
+   "images/mx1hg2c82r82.jpg",
+   "images/mx1hg3ohhdg6.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mx1hdpcdhg00",
   "createdAt": 1795935086221,
   "name": "Polo շալվար",
