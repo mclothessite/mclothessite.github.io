@@ -1,5 +1,35 @@
 [
  {
+  "id": "mx1hkkd4jquu",
+  "createdAt": 1795935406360,
+  "name": "Polo sweater",
+  "price": 8500,
+  "category": "սվիտեր",
+  "description": "Polo sweater USA դրոշով,բամբակյա,2գույն",
+  "images": [
+   "images/mx1hhh9kbf22.jpg",
+   "images/mx1hhbpv1xww.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mx1hh1i75w3i",
   "createdAt": 1795935241951,
   "name": "Supreme հուդի",
