@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mclothes — հագուստի առցանց խանութ Հայաստանում</title>
+<meta name="description" content="Mclothes՝ հագուստի առցանց խանութ։ Առաքում ամբողջ Հայաստանում՝ հասցեով, ՀայՓոստով կամ Yandex-ով։ Առկա և պատվերով ապրանքներ։">
+<link rel="canonical" href="https://mclothessite.github.io/">
+<meta property="og:title" content="Mclothes">
+<meta property="og:description" content="Հագուստի առցանց խանութ։ Առաքում ամբողջ Հայաստանում։">
+<meta property="og:url" content="https://mclothessite.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mclothessite.github.io/icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="stylesheet" href="style.css">
+<style>
+header{position:sticky;top:0;background:rgba(250,248,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.brand{font-size:26px;font-weight:800;letter-spacing:.5px}
+.cnt{background:#fff;color:var(--ink);border-radius:99px;padding:1px 8px;margin-left:6px;font-size:13px}
+main{max-width:1100px;margin:auto;padding:18px 16px 90px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:8px}
+.card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .im{aspect-ratio:3/4;background:#efece6 center/cover no-repeat;position:relative}
+.card .im .badge{position:absolute;top:10px;left:10px}
+.card .tx{padding:12px 14px}
+.card .nm{font-weight:600}
+.card .pr{margin-top:2px;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:60px 0}
+.pgal{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:640px){.pgal{grid-template-columns:1fr}}
+.pmain{aspect-ratio:3/4;background:#efece6 center/cover no-repeat;border-radius:10px}
+.thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.thumbs div{width:56px;height:70px;flex:none;border-radius:6px;background:#efece6 center/cover;border:2px solid transparent;cursor:pointer}
+.thumbs div.on{border-color:var(--ink)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sz{min-width:48px;padding:9px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;text-align:center}
+.sz.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sz small{display:block;font-size:10px;opacity:.75}
+.stat{margin:6px 0 14px;font-size:14px;padding:9px 12px;border-radius:8px}
+.stat.ok{background:#e3f4e8;color:var(--ok)}
+.stat.warn{background:#fdf0dc;color:var(--warn)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:60;box-shadow:-8px 0 30px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.drawer .hd{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px}
+.drawer .bd{padding:6px 20px 20px;overflow:auto;flex:1}
+.ci{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .ph{width:60px;height:76px;border-radius:8px;background:#efece6 center/cover;flex:none}
+.ci .in{flex:1;font-size:14px}
+.qty{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.opt{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-top:8px;cursor:pointer;align-items:flex-start}
+.opt input{width:auto;margin-top:4px}
+.opt.on{border-color:var(--ink);background:#faf8f5}
+.opt small{display:block;color:var(--mute)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:16px 0}
+a.btn{display:block;text-align:center;text-decoration:none}
+.mcard{background:linear-gradient(135deg,#1a1a1a,#3a3a3a);color:#fff;border-radius:16px;padding:20px 22px;margin:4px 0 14px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.mcard .mc-top{display:flex;justify-content:space-between;font-weight:700;letter-spacing:.5px;opacity:.85}
+.mcard .mc-name{margin-top:26px;font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.mcard .mc-bal{font-size:30px;font-weight:800;margin-top:6px}
+.mcard .mc-sub{font-size:13px;opacity:.75;margin-top:4px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">Mclothes</div>
+  <span><button class="btn ghost small" onclick="showTrack()">Հետևել պատվերին</button> <button class="btn ghost small" id="regBtn" onclick="showRegister()">Գրանցում</button><button class="btn" onclick="openCart()">Զամբյուղ<span class="cnt" id="cnt">0</span></button></span>
+</div></header>
+<main>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty hidden" id="empty">Ապրանքներ դեռ չկան</div>
+</main>
+
+<div id="pm" class="overlay hidden" onclick="if(event.target===this)closeP()"><div class="modal" id="pmBody"></div></div>
+
+<div id="drawerWrap" class="hidden">
+  <div class="overlay" style="z-index:55" onclick="closeCart()"></div>
+  <div class="drawer"><div class="hd"><span id="dTitle">Զամբյուղ</span><button class="btn ghost small" onclick="closeCart()">✕</button></div><div class="bd" id="dBody"></div></div>
+</div>
+
+<script>
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const money=n=>Number(n).toLocaleString('hy-AM')+' ֏';
+const PRE='Պատվերով՝ կհասնի 7 աշխատանքային օրում ՀՀ-ում';
+const DEF_CFG={payments:[{id:'cod',label:'Վճարում ստանալիս',details:'Կանխիկ',enabled:true}]};
+let products=[],cfg=DEF_CFG,cat='Բոլորը',cart=[];
+try{cart=JSON.parse(localStorage.getItem('mc_cart')||'[]')}catch(e){}
+const saveCart=()=>{try{localStorage.setItem('mc_cart',JSON.stringify(cart))}catch(e){};$('cnt').textContent=cart.reduce((a,c)=>a+c.qty,0)};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+const bg=u=>u?`style="background-image:url('${esc(u)}')"`:'';
+const payments=()=>(cfg.payments||[]).filter(p=>p.enabled);
+
+// ---- Նամակի ուղարկում խանութի էլ. փոստին ----
+async function sendMail(subject,name,email,message){
+  const post=(url,body)=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)}).then(r=>r.json());
+  if(cfg.web3formsKey){
+    const j=await post('https://api.web3forms.com/submit',{access_key:cfg.web3formsKey,subject,from_name:'Mclothes',name,email,message});
+    if(!j.success)throw new Error(j.message||'mail error');return;
+  }
+  if(!cfg.orderEmail)throw new Error('mail not configured');
+  const j=await post('https://formsubmit.co/ajax/'+encodeURIComponent(cfg.orderEmail),{_subject:subject,_replyto:email,_template:'box',_captcha:'false',name,email,message});
+  if(!(j.success===true||j.success==='true'))throw new Error(j.message||'mail error');
+}
+
+// ---- Գրանցում (տվյալները պահվում են հաճախորդի բրաուզերում, նոր գրանցման մասին նամակ է գալիս խանութին) ----
+let profile=null;try{profile=JSON.parse(localStorage.getItem('mc_profile')||'null')}catch(e){}
+
+// ---- Հավատարմության զեղչ՝ ամեն N-րդ պատվերին P% (լռելյայն՝ 7-րդին 10%) ----
+// Ստացված պատվերների քանակը ադմինը գրանցում է loyalty.json-ում՝ հեռախոսի hash-ով (հեռախոսը բաց չի պահվում)
+let loyData={};
+const loyCfg=()=>({every:7,cashback:100,maxShare:50,...(cfg.loyalty||{}),percent:0}); // 10% զեղչը անջատված է (percent:0)
+async function phoneKey(phone){
+  const d=String(phone).replace(/\D/g,'').slice(-8);if(d.length<6)return '';
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(d),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('mclothes-loyalty'),iterations:100000,hash:'SHA-256'},km,128));
+  return [...bits].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function loyaltyOf(phone){
+  let n=0,b=0;
+  try{const k=await phoneKey(phone),v=k?loyData[k]:0;if(v&&typeof v==='object'){n=Number(v.n)||0;b=Number(v.b)||0}else n=Number(v)||0}catch(e){}
+  const L=loyCfg(),pos=n%L.every;
+  return{n,b,every:L.every,percent:L.percent,cashback:L.cashback,maxShare:L.maxShare,active:L.percent>0&&pos===L.every-1,left:L.every-1-pos}}
+const loyLine=l=>!(l.percent>0)?'':l.active?`<b>Ձեր հաջորդ պատվերը ${l.percent}% զեղչով է։</b> Զեղչը կկիրառվի ինքնաբերաբար։`
+  :`Ամեն ${l.every}-րդ պատվերը ${l.percent}% զեղչով է։ Զեղչից առաջ մնացել է ${l.left} պատվեր։`;
+const loyHtml=l=>`<div class="stat ok">Քարտի մնացորդ՝ <b>${money(l.b)}</b> · Ստացված պատվերներ՝ <b>${l.n}</b>${loyLine(l)?'<br>'+loyLine(l):''}</div>`;
+// Քարտը՝ գրանցված անունով
+const cardHtml=(l,name)=>`<div class="mcard"><div class="mc-top"><span>Mclothes</span><span>քարտ</span></div>
+  <div class="mc-name">${esc(name)}</div><div class="mc-bal">${money(l.b)}</div><div class="mc-sub">Ստացված պատվերներ՝ ${l.n}</div></div>
+  <p class="muted">Ամեն ստացված պատվերից քարտին կուտակվում է ${money(l.cashback)}։ Կուտակվածը կարող եք օգտագործել հաջորդ պատվերների վճարման համար՝ պատվերի գնի մինչև ${l.maxShare}%-ը։</p>
+  ${loyLine(l)?`<div class="stat ok">${loyLine(l)}</div>`:''}`;
+const syncRegBtn=()=>{const b=$('regBtn');if(b)b.textContent=profile?'Իմ հաշիվը':'Գրանցում'};
+// ---- Պատվերին հետևել (բեռնակրման համարը ադմինը ավելացնում է tracking.json-ում) ----
+function showTrack(prefill){
+  $('drawerWrap').classList.remove('hidden');$('dTitle').textContent='Հետևել պատվերին';
+  let last='';try{last=(JSON.parse(localStorage.getItem('mc_orders')||'[]')).slice(-1)[0]||''}catch(e){}
+  const v=typeof prefill==='string'?prefill:last;
+  $('dBody').innerHTML=`<form id="trf"><p class="muted">Մուտքագրեք պատվերի համարը (այն երևում է պատվիրելուց հետո)։</p>
+   <label>Պատվերի համար</label><input name="oid" required maxlength="20" placeholder="M1234567" value="${esc(v)}">
+   <br><br><button class="btn" style="width:100%">Ստուգել</button></form><div id="trres" style="margin-top:16px"></div>`;
+  $('trf').onsubmit=async e=>{e.preventDefault();const id=e.target.oid.value.trim().toUpperCase();
+    const T=await getJSON('tracking.json',{});const t=T[id];
+    $('trres').innerHTML=t&&t.tracking?`<div class="stat ok">Ձեր պատվերը ուղարկված է։</div>
+      <p>Բեռնակրման համար՝ <b style="font-size:18px">${esc(t.tracking)}</b> <button type="button" class="btn ghost small" id="trcp">Պատճենել</button></p>
+      <p>Պատվերին հետևելու համար բեռնակրման համարը գրեք <b>onex.am</b> կայքում։</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://onex.am">Բացել onex.am</a>`
+     :`<div class="stat warn">Այս պատվերի համար բեռնակրման համար դեռ չկա։ Երբ պատվերը ուղարկենք, համարը կերևա այստեղ։ Եթե վստահ եք, որ համարը ճիշտ է, գրեք մեզ։</div>`;
+    const cp=$('trcp');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(t.tracking);toast('Պատճենվեց')}catch(err){}}};
+}
+
+function showRegister(next){
+  $('drawerWrap').classList.remove('hidden');$('dTitle').textContent=profile?'Իմ հաշիվը':'Գրանցում';
+  const p=profile||{};
+  $('dBody').innerHTML=`<div id="loyBox"></div><form id="rgf"><p class="muted">Գրանցվեք մեկ անգամ՝ հաջորդ պատվերների ժամանակ տվյալները ինքնաբերաբար կլրացվեն։</p>
+   <label>Անուն Ազգանուն *</label><input name="rn" required maxlength="80" value="${esc(p.name)}">
+   <label>Էլ. փոստ *</label><input name="re" type="email" required maxlength="120" value="${esc(p.email)}">
+   <label>Հեռախոսահամար *</label><input name="rp" type="tel" required maxlength="30" value="${esc(p.phone)}" placeholder="+374 ...">
+   <label>Քաղաք / համայնք *</label><input name="rc" required maxlength="60" value="${esc(p.city)}">
+   <label>Հասցե (փողոց, տուն, բնակարան) *</label><input name="ra" required maxlength="200" value="${esc(p.address)}">
+   <br><br><button class="btn" style="width:100%">${next?'Գրանցվել և շարունակել':'Պահպանել'}</button></form>`;
+  if(profile)loyaltyOf(profile.phone).then(l=>{const b=$('loyBox');if(b)b.innerHTML=cardHtml(l,profile.name)});
+  $('rgf').onsubmit=e=>{e.preventDefault();const f=e.target,isNew=!profile;
+    profile={name:f.rn.value.trim(),email:f.re.value.trim(),phone:f.rp.value.trim(),city:f.rc.value.trim(),address:f.ra.value.trim()};
+    try{localStorage.setItem('mc_profile',JSON.stringify(profile))}catch(err){}
+    syncRegBtn();
+    if(isNew)sendMail('Mclothes — նոր գրանցում',profile.name,profile.email,`Նոր հաճախորդ\n\nԱնուն՝ ${profile.name}\nԷլ. փոստ՝ ${profile.email}\nՀեռախոս՝ ${profile.phone}\nՀասցե՝ ${profile.city}, ${profile.address}`).catch(()=>{});
+    if(next)next();else{closeCart();toast('Տվյալները պահպանվեցին')}};
+}
+
+async function getJSON(f,fb){try{const r=await fetch(f+'?t='+Date.now());if(!r.ok)throw 0;return await r.json()}catch(e){return fb}}
+async function load(){
+  [products,cfg,loyData]=await Promise.all([getJSON('products.json',[]),getJSON('config.json',DEF_CFG),getJSON('loyalty.json',{})]);
+  syncRegBtn();
+  cart=cart.filter(c=>{const pr=products.find(x=>x.id===c.productId);return pr&&pr.sizes.some(z=>z.size===c.size)});
+  saveCart();renderGrid();
+  if(cfg.tawk&&/^[\w\/-]+$/.test(cfg.tawk)){const s=document.createElement('script');s.async=true;s.src='https://embed.tawk.to/'+cfg.tawk;s.charset='UTF-8';s.setAttribute('crossorigin','*');document.head.appendChild(s)}
+}
+function renderGrid(){
+  const cats=['Բոլորը',...new Set(products.map(p=>p.category).filter(Boolean))];
+  $('chips').innerHTML=cats.length>2?cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'';
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderGrid()});
+  const list=products.filter(p=>cat==='Բոլորը'||p.category===cat);
+  $('empty').classList.toggle('hidden',list.length>0);
+  $('grid').innerHTML=list.map(p=>{
+    const allPre=p.sizes.every(s=>s.status==='preorder');
+    return `<div class="card" onclick="openP('${esc(p.id)}')"><div class="im" ${bg((p.images||[])[0])}>${allPre?'<span class="badge dark">Պատվերով</span>':''}</div>
+    <div class="tx"><div class="nm">${esc(p.name)}</div><div class="pr">${money(p.price)}</div></div></div>`}).join('');
+}
+
+let curP=null,curSize=null;
+function openP(id){
+  curP=products.find(p=>p.id===id);curSize=null;if(!curP)return;
+  const p=curP,imgs=(p.images&&p.images.length)?p.images:[''];
+  $('pmBody').innerHTML=`<button class="x" onclick="closeP()">×</button><div class="pgal">
+    <div><div class="pmain" id="pmain" ${bg(imgs[0])}></div>${imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<div class="${i?'':'on'}" ${bg(u)} onclick="pick(${i},this)"></div>`).join('')}</div>`:''}</div>
+    <div><h2 style="margin:0 0 4px">${esc(p.name)}</h2><div style="font-size:20px;font-weight:700">${money(p.price)}</div>
+    ${p.description?`<p class="muted" style="white-space:pre-wrap">${esc(p.description)}</p>`:''}
+    <label>Չափս</label><div class="sizes">${p.sizes.map(s=>`<button class="sz" data-s="${esc(s.size)}">${esc(s.size)}<small>${s.status==='instock'?'առկա է':'պատվերով'}</small></button>`).join('')}</div>
+    <div id="stat" class="stat muted">Ընտրեք չափսը</div>
+    <button class="btn" id="addBtn" disabled style="width:100%">Ավելացնել զամբյուղ</button></div></div>`;
+  document.querySelectorAll('.sz').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.sz').forEach(x=>x.classList.remove('on'));b.classList.add('on');curSize=b.dataset.s;
+    const s=p.sizes.find(z=>z.size===curSize),st=$('stat');
+    st.className='stat '+(s.status==='instock'?'ok':'warn');st.textContent=s.status==='instock'?'Առկա է':PRE;$('addBtn').disabled=false});
+  $('addBtn').onclick=()=>{addCart(p.id,curSize);closeP();openCart()};
+  $('pm').classList.remove('hidden');
+}
+function pick(i,el){$('pmain').style.backgroundImage=`url('${curP.images[i]}')`;document.querySelectorAll('.thumbs div').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+function closeP(){$('pm').classList.add('hidden')}
+function addCart(pid,size){const e=cart.find(c=>c.productId===pid&&c.size===size);e?e.qty=Math.min(20,e.qty+1):cart.push({productId:pid,size,qty:1});saveCart()}
+
+function openCart(){$('drawerWrap').classList.remove('hidden');renderCart()}
+function closeCart(){$('drawerWrap').classList.add('hidden')}
+function line(c){const p=products.find(x=>x.id===c.productId),s=p.sizes.find(z=>z.size===c.size);return{p,s}}
+function renderCart(){
+  $('dTitle').textContent='Զամբյուղ';
+  if(!cart.length){$('dBody').innerHTML='<div class="empty">Զամբյուղը դատարկ է</div>';return}
+  const total=cart.reduce((a,c)=>a+line(c).p.price*c.qty,0);
+  $('dBody').innerHTML=cart.map((c,i)=>{const {p,s}=line(c);return `<div class="ci"><div class="ph" ${bg((p.images||[])[0])}></div><div class="in">
+    <b>${esc(p.name)}</b><div class="muted">Չափս՝ ${esc(c.size)} · ${money(p.price)}</div>
+    <div class="badge ${s.status==='instock'?'ok':'warn'}" style="margin-top:4px">${s.status==='instock'?'Առկա է':'Պատվերով՝ 7 աշխ. օր'}</div>
+    <div class="qty"><button onclick="chq(${i},-1)">−</button><span>${c.qty}</span><button onclick="chq(${i},1)">+</button><button style="margin-left:10px;width:auto;padding:0 8px" onclick="rm(${i})">Հեռացնել</button></div></div></div>`}).join('')
+   +`<div class="tot"><span>Ընդամենը</span><span>${money(total)}</span></div><div id="cartCard"></div><button class="btn" style="width:100%" onclick="checkout()">Շարունակել</button>`;
+  // Քարտի մնացորդը և վերջնական գումարը՝ անմիջապես զամբյուղում
+  if(profile)loyaltyOf(profile.phone).then(l=>{const el=$('cartCard');if(!el||!l.b&&!l.active)return;
+    const disc=l.active?Math.round(total*l.percent/100):0,cap=Math.max(0,Math.min(l.b,Math.floor((total-disc)*l.maxShare/100)));
+    el.innerHTML=`<div class="stat ok" style="margin:0 0 12px">${disc?`Զեղչ ${l.percent}% (${l.every}-րդ պատվեր)՝ <b>−${money(disc)}</b><br>`:''}${cap?`Քարտի մնացորդ՝ ${money(l.b)}։ Քարտից կարող եք վճարել՝ <b>−${money(cap)}</b><br>`:''}<b>Վճարելու եք՝ ${money(total-disc-cap)}</b> + առաքում${cap||disc?` <span class="muted">(առանց քարտի՝ ${money(total-disc)})</span>`:''}</div>`})}
+function chq(i,d){cart[i].qty=Math.max(1,Math.min(20,cart[i].qty+d));saveCart();renderCart()}
+function rm(i){cart.splice(i,1);saveCart();renderCart()}
+
+function checkout(){
+  if(!profile){showRegister(checkout);return}
+  $('dTitle').textContent='Պատվերի ձևակերպում';
+  const total=cart.reduce((a,c)=>a+line(c).p.price*c.qty,0);
+  const hasPre=cart.some(c=>line(c).s.status==='preorder');
+  const pays=payments();
+  const dc=cfg.delivery||{};
+  const hpPrice=Number.isFinite(Number(dc.haypostPrice))&&dc.haypostPrice!==''&&dc.haypostPrice!=null?Number(dc.haypostPrice):1100;
+  const methods=[];
+  if(dc.haypostEnabled!==false)methods.push({id:'haypost',label:'ՀայՓոստի բաժանմունք',hint:money(hpPrice)});
+  if(dc.yandexEnabled!==false)methods.push({id:'yandex',label:'Yandex առաքում (ըստ հասցեի)',hint:'Արժեքը կճշտվի հասցեի հիման վրա'});
+  if(!methods.length)methods.push({id:'haypost',label:'ՀայՓոստի բաժանմունք',hint:money(hpPrice)});
+  $('dBody').innerHTML=`<form id="ckf">
+   <label>Անուն Ազգանուն *</label><input name="name" required maxlength="80" value="${esc(profile.name)}">
+   <label>Հեռախոսահամար *</label><input name="phone" type="tel" required maxlength="30" placeholder="+374 ..." value="${esc(profile.phone)}">
+   <div class="muted" style="margin-top:6px">Էլ. փոստ՝ ${esc(profile.email)} · <a href="#" onclick="showRegister(checkout);return false">փոխել տվյալները</a></div>
+   <label>Առաքման ձև *</label>
+   ${methods.map((m,i)=>`<label class="opt ${i?'':'on'}"><input type="radio" name="method" value="${m.id}" ${i?'':'checked'}><span>${esc(m.label)}<small>${esc(m.hint)}</small></span></label>`).join('')}
+   <label>Քաղաք / համայնք *</label><input name="city" required maxlength="60" value="${esc(profile.city)}">
+   <label id="dl">Հասցե (փողոց, տուն, բնակարան) *</label><input name="detail" required maxlength="200" value="${methods[0].id==='yandex'?esc(profile.address):''}">
+   <label>Վճարման ձև *</label>
+   ${pays.map((p,i)=>`<label class="opt ${i?'':'on'}"><input type="radio" name="payment" value="${esc(p.id)}" ${i?'':'checked'}><span>${esc(p.label)}<small>${esc(p.details)}</small></span></label>`).join('')}
+   <label>Նշում (ըստ ցանկության)</label><textarea name="note" maxlength="500"></textarea>
+   ${hasPre?`<div class="stat warn" style="margin-top:12px">Զամբյուղում կան պատվերով ապրանքներ. ${PRE}։</div>`:''}
+   <div id="loyMsg" style="margin-top:12px"></div>
+   <label id="cardRow" class="opt hidden" style="align-items:center"><input type="checkbox" name="usecard" checked><span id="cardLab"></span></label>
+   <div class="muted" style="display:flex;justify-content:space-between;margin-top:14px"><span>Ապրանքներ</span><span>${money(total)}</span></div>
+   <div id="dsrow" class="muted hidden" style="display:flex;justify-content:space-between;color:var(--ok)"><span id="dslab"></span><span id="dsval"></span></div>
+   <div id="cdrow" class="muted hidden" style="display:flex;justify-content:space-between;color:var(--ok)"><span>Քարտից</span><span id="cdval"></span></div>
+   <div class="muted" style="display:flex;justify-content:space-between"><span>Առաքում</span><span id="dcost"></span></div>
+   <div class="tot" style="margin-top:6px"><span>Ընդամենը</span><span id="gtot"></span></div>
+   <button class="btn" style="width:100%" id="sub">Հաստատել պատվերը</button>
+   <button type="button" class="btn ghost" style="width:100%;margin-top:8px" onclick="renderCart()">← Հետ</button></form>`;
+  const f=$('ckf');
+  let loy={n:0,b:0,every:loyCfg().every,percent:loyCfg().percent,cashback:loyCfg().cashback,maxShare:loyCfg().maxShare,active:false,left:0};
+  const disc=()=>loy.active?Math.round(total*loy.percent/100):0;
+  // Քարտից կարելի է վճարել պատվերի (զեղչից հետո) գնի մինչև maxShare%-ը
+  const cardCap=()=>Math.max(0,Math.min(loy.b,Math.floor((total-disc())*loy.maxShare/100)));
+  const cardUse=()=>f.usecard&&f.usecard.checked?cardCap():0;
+  const refreshLoy=async()=>{loy=await loyaltyOf(f.phone.value);$('loyMsg').innerHTML=loyHtml(loy);
+    const cap=cardCap();$('cardRow').classList.toggle('hidden',!(cap>0));
+    $('cardLab').innerHTML=`Վճարել քարտից՝ <b>−${money(cap)}</b> (մնացորդ ${money(loy.b)}, առավելագույնը՝ պատվերի ${loy.maxShare}%-ը)<small>Ապրանքների գումարը կդառնա՝ ${money(total-disc()-cap)} (առանց քարտի՝ ${money(total-disc())})</small>`;upd()};
+  const upd=()=>{f.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o.querySelector('input').checked));
+    const hp=f.method.value==='haypost';
+    $('dl').textContent=hp?'ՀայՓոստի բաժանմունք (համար կամ հասցե) *':'Հասցե (փողոց, տուն, բնակարան) *';
+    $('dcost').textContent=hp?money(hpPrice):'կճշտվի ըստ հասցեի';
+    const d=disc();$('dsrow').classList.toggle('hidden',!d);$('dslab').textContent=`Զեղչ ${loy.percent}% (${loy.every}-րդ պատվեր)`;$('dsval').textContent='−'+money(d);
+    const u=cardUse();$('cdrow').classList.toggle('hidden',!u);$('cdval').textContent='−'+money(u);
+    $('gtot').textContent=hp?money(total-d-u+hpPrice):money(total-d-u)+' + առաքում'};
+  f.addEventListener('change',e=>{if(e.target.name==='method')f.detail.value=f.method.value==='yandex'?profile.address:'';if(e.target.name==='phone')refreshLoy();else upd()});upd();refreshLoy();
+  f.onsubmit=async e=>{e.preventDefault();
+    if(!cfg.web3formsKey&&!cfg.orderEmail){toast('Պատվերի ընդունումը դեռ կարգավորված չէ');return}
+    const pay=pays.find(p=>p.id===f.payment.value);
+    const hp=f.method.value==='haypost';
+    loy=await loyaltyOf(f.phone.value);
+    const dsc=disc(),use=cardUse();
+    const grand=total-dsc-use+(hp?hpPrice:0);
+    const id='M'+Date.now().toString().slice(-7);
+    const items=cart.map(c=>{const {p,s}=line(c);return `• ${p.name} — չափս ${c.size} — ${c.qty} × ${p.price} ֏ — ${s.status==='instock'?'ԱՌԿԱ Է':'ՊԱՏՎԵՐՈՎ (7 աշխ. օր)'}`}).join('\n');
+    const msg=`Պատվեր ${id}\n\nՀաճախորդ՝ ${f.name.value}\nՀեռախոս՝ ${f.phone.value}\nԷլ. փոստ՝ ${profile.email}\nՍտացված պատվերներ (հավատարմություն)՝ ${loy.n}\nՔարտի մնացորդ մինչ այս պատվերը՝ ${loy.b} ֏\n\nԱռաքում՝ ${hp?'ՀայՓոստի բաժանմունք ('+hpPrice+' ֏)':'Yandex առաքում (գինը կճշտվի ըստ հասցեի)'}\n${f.city.value}, ${f.detail.value}\n\n${items}\n\nԱպրանքներ՝ ${total} ֏\n${dsc?`ԶԵՂՉ ${loy.percent}%՝ −${dsc} ֏ (${loy.n} ստացված պատվերից հետո)\n`:''}${use?`ՔԱՐՏԻՑ ՕԳՏԱԳՈՐԾՎԱԾ՝ −${use} ֏ (հանել հաճախորդի քարտից ադմինում)\n`:''}Առաքում՝ ${hp?hpPrice+' ֏':'կճշտվի'}\nԸնդամենը՝ ${grand} ֏${hp?'':' + առաքում'}\nՎճարում՝ ${pay?pay.label:''}\n${f.note.value?'Նշում՝ '+f.note.value+'\n':''}`;
+    $('sub').disabled=true;
+    try{
+      await sendMail('Mclothes — նոր պատվեր '+id,f.name.value,profile.email,msg);
+    }catch(err){const m=String(err&&err.message||'');
+      toast(/activat/i.test(m)?'Պատվերի ընդունումը դեռ չի ակտիվացվել (խանութի էլ. փոստում հաստատման նամակ կա)։ Փորձեք մի քանի րոպեից։':'Չհաջողվեց ուղարկել պատվերը, փորձեք նորից'+(m?' ('+m.slice(0,80)+')':''));
+      $('sub').disabled=false;return}
+    cart=[];saveCart();
+    try{const o=JSON.parse(localStorage.getItem('mc_orders')||'[]');o.push(id);localStorage.setItem('mc_orders',JSON.stringify(o.slice(-20)))}catch(err){}
+    const wa=cfg.whatsapp?`<a class="btn ghost" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/${esc(String(cfg.whatsapp).replace(/\D/g,''))}?text=${encodeURIComponent(msg)}">Ուղարկել նաև WhatsApp-ով</a>`:'';
+    $('dTitle').textContent='Շնորհակալություն';
+    $('dBody').innerHTML=`<div style="text-align:center;padding:40px 0"><div style="font-size:54px">✓</div><h3>Պատվեր ${esc(id)} ընդունված է</h3>
+      <p class="muted">Շուտով կապ կհաստատենք Ձեզ հետ։ Գումար՝ ${money(grand)}${hp?'':' + Yandex առաքման արժեքը (կճշտվի հասցեի հիման վրա)'}</p>
+      ${dsc?`<p class="stat ok">Կիրառվեց ${loy.percent}% զեղչ (−${money(dsc)})։</p>`:''}
+      ${use?`<p class="stat ok">Քարտից օգտագործվեց ${money(use)}։</p>`:''}
+      <p class="muted">Պատվերը հասնելուց հետո Ձեր քարտին կավելանա ${money(loy.cashback)}։</p>
+      ${hasPre?`<p class="stat warn">${PRE}։</p>`:''}
+      <p class="muted">Գրի առեք պատվերի համարը։ Երբ պատվերը ուղարկենք, «Հետևել պատվերին» կոճակով կտեսնեք բեռնակրման համարը և կկարողանաք հետևել onex.am կայքում։</p>
+      ${wa}<button class="btn" style="margin-top:10px" onclick="closeCart()">Փակել</button></div>`;
+  };
+}
+load();saveCart();
+</script>
+</body>
+</html>
