@@ -1,5 +1,34 @@
 [
  {
+  "id": "mx3qmofb5vtm",
+  "createdAt": 1796071553831,
+  "name": "Burberry վերարկու",
+  "price": 29000,
+  "category": "վերարկու",
+  "description": "Burberry սև վերարկու",
+  "images": [
+   "images/mx3qmfapl2uv.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mx3p6hhoorun",
   "createdAt": 1796069118733,
   "name": "The north face վերարկու",
