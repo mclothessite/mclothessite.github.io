@@ -6,7 +6,9 @@
   "price": 24900,
   "category": "վերարկու",
   "description": "The north face սև և կապույտ վերարկու",
-  "images": [],
+  "images": [
+   "images/mx3p733lkryb.jpg"
+  ],
   "sizes": [
    {
     "size": "M",
