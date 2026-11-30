@@ -1,5 +1,34 @@
 [
  {
+  "id": "mx3p4v2nfy8k",
+  "createdAt": 1796069043023,
+  "name": "Moncler վերարկու",
+  "price": 24000,
+  "category": "վերարկու",
+  "description": "Moncler սև glossy վերարկու",
+  "images": [
+   "images/mx3p4q4rzlsl.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mx1hkkd4jquu",
   "createdAt": 1795935406360,
   "name": "Polo sweater",
