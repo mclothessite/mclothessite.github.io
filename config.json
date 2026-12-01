@@ -2,43 +2,14 @@
  "phone": "",
  "orderEmail": "karapetianmak@icloud.com",
  "web3formsKey": "",
- "whatsapp": "37498582462",
- "tawk": "",
- "loyalty": {
-  "every": 7,
-  "percent": 0,
-  "cashback": 100,
-  "maxShare": 15
- },
- "delivery": {
-  "haypostEnabled": true,
-  "haypostPrice": 1100,
-  "yandexEnabled": true
- },
+ "whatsapp": "",
+ "tawk": "6b0f0fff2b74103cb1bb993c/1k8pdcvon",
+ "loyalty": { "every": 7, "percent": 0, "cashback": 100, "maxShare": 50 },
+ "delivery": { "haypostEnabled": true, "haypostPrice": 1100, "yandexEnabled": true },
  "payments": [
-  {
-   "id": "cod",
-   "enabled": false,
-   "label": "Վճարում ստանալիս",
-   "details": "Կանխիկ՝ առաքիչին կամ ՀայՓոստի բաժանմունքում"
-  },
-  {
-   "id": "card",
-   "enabled": true,
-   "label": "Քարտային փոխանցում",
-   "details": "Քարտի համար՝ 5450570002653778"
-  },
-  {
-   "id": "idram",
-   "enabled": false,
-   "label": "Idram",
-   "details": "Idram ID՝ (լրացրեք ադմինում)"
-  },
-  {
-   "id": "telcell",
-   "enabled": false,
-   "label": "Telcell Wallet",
-   "details": "Համար՝ (լրացրեք ադմինում)"
-  }
+  { "id": "cod", "label": "Վճարում ստանալիս", "details": "Կանխիկ՝ առաքիչին կամ ՀայՓոստի բաժանմունքում", "enabled": true },
+  { "id": "card", "label": "Քարտային փոխանցում", "details": "Քարտի համար՝ (լրացրեք ադմինի «Կարգավորումներ» բաժնում)", "enabled": true },
+  { "id": "idram", "label": "Idram", "details": "Idram ID՝ (լրացրեք ադմինում)", "enabled": true },
+  { "id": "telcell", "label": "Telcell Wallet", "details": "Համար՝ (լրացրեք ադմինում)", "enabled": false }
  ]
 }
