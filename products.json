@@ -1,5 +1,36 @@
 [
  {
+  "id": "mx4n5uedvldo",
+  "createdAt": 1796126195749,
+  "name": "Polo ժակետ",
+  "price": 10000,
+  "category": "ժակետ",
+  "description": "Polo ժակետ,4 գույն,բամբակյա",
+  "images": [
+   "images/mx4n4eoycboz.jpg",
+   "images/mx4n4pgtebe5.jpg",
+   "images/mx4n4qrtqs15.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mx3qmofb5vtm",
   "createdAt": 1796071553831,
   "name": "Burberry վերարկու",
