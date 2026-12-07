@@ -213,35 +213,6 @@
   ]
  },
  {
-  "id": "mx1hbn094zzx",
-  "createdAt": 1795934989881,
-  "name": "Polo ժակետ,գլխարկով",
-  "price": 9900,
-  "category": "ժակետ",
-  "description": "Polo մոխրագույն ժակետ,բամբակյա,գլխարկով",
-  "images": [
-   "images/mx1hbfcfsnbc.jpg"
-  ],
-  "sizes": [
-   {
-    "size": "M",
-    "status": "preorder"
-   },
-   {
-    "size": "L",
-    "status": "preorder"
-   },
-   {
-    "size": "XL",
-    "status": "preorder"
-   },
-   {
-    "size": "XXL",
-    "status": "preorder"
-   }
-  ]
- },
- {
   "id": "mx0urzruazmd",
   "createdAt": 1795897121754,
   "name": "Polo շալվար",
