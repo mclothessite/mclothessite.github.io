@@ -1,5 +1,39 @@
 [
  {
+  "id": "mxk7svdspu5x",
+  "createdAt": 1797067855072,
+  "name": "Polo բաճկոն",
+  "price": 26000,
+  "category": "վերարկու",
+  "description": "Polo կապույտ,սև բաճկոններ",
+  "images": [
+   "images/mxk7scuqywoy.jpg",
+   "images/mxk7sfaloiu7.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "S",
+    "status": "preorder"
+   },
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mxj0seo74k0x",
   "createdAt": 1796995609927,
   "name": "Stranger things հուդիներ",
