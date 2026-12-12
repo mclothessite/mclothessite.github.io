@@ -51,57 +51,6 @@
   ]
  },
  {
-  "id": "mxj0seo74k0x",
-  "createdAt": 1796995609927,
-  "name": "Stranger things հուդիներ",
-  "price": 11500,
-  "category": "հուդի",
-  "description": "Stranger things կերպարներով բամբակյա հուդիներ",
-  "images": [
-   "images/mxj0qw9af60s.jpg",
-   "images/mxj0qxmyu4y9.jpg",
-   "images/mxj0qz6w41o5.jpg",
-   "images/mxj0r14tnfnx.jpg",
-   "images/mxj0r2t6zkj2.jpg",
-   "images/mxj0r4bxeqtv.jpg",
-   "images/mxj0r5qt9oon.jpg",
-   "images/mxj0r7kdoys8.jpg",
-   "images/mxj0r9b8p78e.jpg",
-   "images/mxj0rb1iayf5.jpg",
-   "images/mxj0rcxa4smy.jpg"
-  ],
-  "sizes": [
-   {
-    "size": "XS",
-    "status": "preorder"
-   },
-   {
-    "size": "S",
-    "status": "preorder"
-   },
-   {
-    "size": "M",
-    "status": "preorder"
-   },
-   {
-    "size": "L",
-    "status": "preorder"
-   },
-   {
-    "size": "XL",
-    "status": "preorder"
-   },
-   {
-    "size": "XXL",
-    "status": "preorder"
-   },
-   {
-    "size": "XXXL",
-    "status": "preorder"
-   }
-  ]
- },
- {
   "id": "mxhyol0k37vi",
   "createdAt": 1796931606117,
   "name": "The north face վերարկու",
