@@ -24,3 +24,41 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
 .row>*{flex:1;min-width:140px}
 .muted{color:var(--mute);font-size:14px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;z-index:99;font-size:14px}
+
+
+/* Mclothes premium visual refresh */
+:root{--bg:#f5f1eb;--card:#fffdfa;--ink:#191817;--mute:#77716a;--line:#e8dfd4;--accent:#1b1a18}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 90% 0%,rgba(211,190,160,.18),transparent 34rem),var(--bg);color:var(--ink);letter-spacing:.005em}
+header{background:rgba(250,247,242,.92)!important;border-bottom:1px solid rgba(42,35,27,.09)!important;box-shadow:0 8px 30px rgba(40,32,22,.045)}
+.bar{max-width:1240px;padding:15px 22px}
+.brand{font-size:29px;letter-spacing:1.5px;font-weight:900;text-transform:uppercase}
+.brand:after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#b28b5c;margin:0 0 3px 5px}
+main{max-width:1240px;padding:28px 22px 100px}
+main:before{content:"НОВАЯ КОЛЛЕКЦИЯ  /  M CLOTHES\\AՔո ոճը։ Քո կանոնները։\\AԺամանակակից ընտրանի՝ ամեն օրվա համար։";white-space:pre-line;display:block;min-height:235px;padding:42px;margin:4px 0 28px;border-radius:22px;color:#fff;background:linear-gradient(100deg,rgba(15,14,13,.88),rgba(15,14,13,.36)),radial-gradient(circle at 78% 40%,#92785e 0,#4d4034 28%,#24211e 64%,#171615 100%);box-shadow:0 18px 42px rgba(37,29,20,.14);font-size:clamp(17px,2.1vw,22px);line-height:1.9;letter-spacing:.04em}
+main:before:first-line{color:#d8b98e;font-size:11px;font-weight:800;letter-spacing:.24em}
+.chips{gap:10px;padding:0 0 15px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid #e2d8cb;background:rgba(255,253,250,.85);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:650;transition:all .2s ease}
+.chip:hover{border-color:#b18a5d;transform:translateY(-1px)}
+.chip.on{background:#1b1a18;color:#fff;border-color:#1b1a18;box-shadow:0 5px 14px rgba(0,0,0,.12)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:12px}
+.card{background:var(--card);border:1px solid rgba(65,49,31,.09);border-radius:16px;box-shadow:0 5px 18px rgba(49,37,23,.045);overflow:hidden;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.card:hover{transform:translateY(-6px);border-color:rgba(177,138,93,.38);box-shadow:0 16px 32px rgba(49,37,23,.12)}
+.card .im{background-color:#eee9e1;transition:transform .45s ease}
+.card .tx{padding:15px 16px 18px}.card .nm{font-size:15px;font-weight:700;line-height:1.45}.card .pr{margin-top:7px;color:#9a754c;font-size:15px;font-weight:800}
+.card .im .badge{top:13px;left:13px;padding:6px 11px;border-radius:999px;font-size:11px;letter-spacing:.03em}
+.badge.dark{background:#1b1a18;color:#f7ead8}
+.btn{background:#1b1a18;border-radius:999px;padding:12px 20px;box-shadow:0 5px 13px rgba(0,0,0,.09);transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease}
+.btn:hover{opacity:1;transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.btn.ghost{background:rgba(255,253,250,.7);border-color:#e4dbd0;box-shadow:none}.btn.ghost:hover{background:#fff;border-color:#c7a77f}
+.cnt{background:#d7bd9b;color:#211b14;font-weight:800}
+.modal,.drawer{background:#fffdfa;border:1px solid rgba(65,49,31,.08);box-shadow:0 20px 60px rgba(22,18,14,.2)}.modal{border-radius:20px}
+.drawer .hd{border-color:var(--line)}.pmain,.thumbs div,.ci .ph{background-color:#eee9e1}
+.sz{border-radius:10px;border-color:#e5dbcf}.sz.on{background:#1b1a18;border-color:#1b1a18}
+input,select,textarea{border-radius:10px;border-color:#e5dbcf;background:#fffdfa}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(177,138,93,.22);border-color:#b18a5d}
+.opt{border-radius:12px;border-color:#e8dfd4}.opt.on{background:#f8f2e9;border-color:#b18a5d}
+.stat{border-radius:11px}.mcard{background:linear-gradient(135deg,#171615,#40372e 65%,#8d704e);border:1px solid rgba(255,255,255,.12)}
+.toast{border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+@media(max-width:640px){.bar{padding:12px 13px;gap:8px}.brand{font-size:23px}main{padding:18px 13px 80px}main:before{min-height:205px;padding:30px 24px;margin:2px 0 21px;border-radius:17px;font-size:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{border-radius:13px}.card .tx{padding:11px 11px 14px}.card .nm{font-size:13px}.card .pr{font-size:14px}.chips{margin-right:-13px;padding-right:13px}.btn.small{padding:7px 9px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
