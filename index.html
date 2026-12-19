@@ -137,6 +137,63 @@ main:before{content:none!important;display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-visual img{transition:none}.hero:hover .hero-visual img{transform:none}}
 
+
+/* Advanced shopping tools, favorites and refined product cards */
+.shop-tools{margin:18px 0 13px;padding:15px 0 12px;border-top:1px solid #e3d9cd;border-bottom:1px solid #e3d9cd}
+.shop-search{height:52px;display:flex;align-items:center;gap:12px;padding:0 15px;background:#fffdfa;border:1px solid #e3d9cd;border-radius:3px;transition:border-color .2s,box-shadow .2s}
+.shop-search:focus-within{border-color:#a98762;box-shadow:0 0 0 3px rgba(169,135,98,.12)}
+.shop-search>span{font-family:Georgia,serif;font-size:27px;line-height:1;color:#9b7c5a}
+.shop-search input{flex:1;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;font:inherit;font-size:14px;color:#211f1c}
+.shop-search kbd{font-size:10px;color:#9c9287;border:1px solid #e6ded4;padding:4px 6px;border-radius:3px;white-space:nowrap}
+.shop-tool-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
+.shop-results{font-size:11px;color:#8b8177;letter-spacing:.04em}
+.shop-controls{display:flex;align-items:center;gap:9px}
+.filter-favs{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #e3d9cd;background:#fffdfa;color:#5b5148;font:inherit;font-size:11px;cursor:pointer;border-radius:3px}
+.filter-favs b{font-size:10px;color:#9a754c}
+.filter-favs.active{background:#28231f;color:#fff;border-color:#28231f}
+.filter-favs.active b{color:#e4c59e}
+.shop-controls select{max-width:175px;height:35px;padding:0 9px;font:inherit;font-size:11px;color:#5b5148;border:1px solid #e3d9cd;border-radius:3px;background:#fffdfa}
+.clear-filters{margin-top:11px;border:0;background:transparent;color:#987650;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:11px;cursor:pointer}
+.product-card{position:relative;cursor:pointer}
+.product-card:focus-visible{outline:2px solid #a98762;outline-offset:3px}
+.product-card .im{overflow:hidden;background-color:#eee9e1}
+.product-card .im:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(22,19,16,.22));opacity:0;transition:opacity .3s;pointer-events:none}
+.product-card:hover .im:after{opacity:1}
+.product-card .im[style*="background-image"]{background-position:center;background-size:cover}
+.favorite-btn{position:absolute;z-index:3;right:12px;top:12px;width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,253,250,.9);color:#28231f;font-size:20px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);transition:transform .2s,background .2s,color .2s}
+.favorite-btn:hover{transform:scale(1.09)}
+.favorite-btn.liked{background:#29231f;color:#f4d9d4;border-color:#29231f}
+.stock-badge{background:#f7f3eb;color:#52694d;padding:5px 9px;border-radius:2px;font-size:10px}
+.image-view{position:absolute;z-index:2;left:13px;bottom:13px;color:white;font-size:10px;letter-spacing:.06em;opacity:0;transform:translateY(5px);transition:all .25s;pointer-events:none}
+.image-view b{font-size:14px;margin-left:7px}
+.product-card:hover .image-view{opacity:1;transform:translateY(0)}
+.product-card .tx{padding:14px 15px 16px!important}
+.product-category{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:#9a8064;margin-bottom:6px}
+.product-card .nm{min-height:2.8em;font-size:14px;font-weight:650;line-height:1.4}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.product-card .pr{margin:0;font-size:15px;font-weight:800}
+.product-arrow{width:28px;height:28px;display:grid;place-items:center;border:1px solid #e7ddd1;border-radius:50%;font-size:13px;color:#92734f;transition:all .2s}
+.product-card:hover .product-arrow{background:#27231f;color:#fff;border-color:#27231f}
+#empty{min-height:120px}
+@media(max-width:640px){
+ .shop-tools{margin:12px 0 8px;padding:12px 0}
+ .shop-search{height:47px;padding:0 12px;gap:8px}
+ .shop-search input{font-size:12px}
+ .shop-search kbd{display:none}
+ .shop-tool-row{align-items:flex-start;flex-direction:column;gap:10px}
+ .shop-controls{width:100%;justify-content:space-between}
+ .shop-controls select{flex:1;max-width:none}
+ .filter-favs{white-space:nowrap}
+ .product-card .im{aspect-ratio:4/5!important}
+ .product-card .tx{padding:10px 10px 13px!important}
+ .product-card .nm{font-size:12px;min-height:2.8em}
+ .product-category{font-size:8px}
+ .product-card .pr{font-size:13px}
+ .favorite-btn{width:32px;height:32px;right:8px;top:8px;font-size:18px}
+ .image-view{display:none}
+}
+@media(prefers-reduced-motion:reduce){.favorite-btn,.product-arrow,.product-card .im:after,.image-view{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -174,6 +231,23 @@ main:before{content:none!important;display:none!important}
     <span class="collection-side">M CLOTHES / 2026</span>
   </div>
   <div class="chips" id="chips"></div>
+  <section class="shop-tools" aria-label="Ապրանքների որոնում և դասավորում">
+    <div class="shop-search"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Փնտրել ապրանք, բրենդ կամ տեսակ..." autocomplete="off" aria-label="Փնտրել ապրանքներ"><kbd>⌘ K</kbd></div>
+    <div class="shop-tool-row">
+      <div class="shop-results" id="resultCount" aria-live="polite">Բեռնվում է հավաքածուն…</div>
+      <div class="shop-controls">
+        <button type="button" class="filter-favs" id="favToggle" aria-pressed="false">♡ <span>Ընտրվածները</span> <b id="favCount">0</b></button>
+        <select id="productSort" aria-label="Դասավորել ապրանքները">
+          <option value="featured">Առաջարկվող</option>
+          <option value="newest">Նորերը սկզբում</option>
+          <option value="price-low">Գին՝ ցածրից բարձր</option>
+          <option value="price-high">Գին՝ բարձրից ցածր</option>
+          <option value="name">Անվան այբբենական</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" class="clear-filters hidden" id="clearFilters">Մաքրել որոնումն ու ֆիլտրերը ×</button>
+  </section>
   <div class="grid" id="grid"></div>
   <div class="empty hidden" id="empty">Ապրանքներ դեռ չկան</div>
 </main>
@@ -315,17 +389,61 @@ async function load(){
   saveCart();renderGrid();
   if(cfg.tawk&&/^[\w\/-]+$/.test(cfg.tawk)){const s=document.createElement('script');s.async=true;s.src='https://embed.tawk.to/'+cfg.tawk;s.charset='UTF-8';s.setAttribute('crossorigin','*');document.head.appendChild(s)}
 }
+let searchText='',sortMode='featured',showFavorites=false;
+let favorites=[];try{favorites=JSON.parse(localStorage.getItem('mc_favorites')||'[]')}catch(e){}
+const saveFavorites=()=>{try{localStorage.setItem('mc_favorites',JSON.stringify(favorites))}catch(e){}};
+function toggleFavorite(id,event){
+  if(event){event.preventDefault();event.stopPropagation()}
+  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+  saveFavorites();renderGrid();
+}
 function renderGrid(){
   const cats=['Բոլորը',...new Set(products.map(p=>p.category).filter(Boolean))];
-  $('chips').innerHTML=cats.length>2?cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'';
-  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderGrid()});
-  const list=products.filter(p=>cat==='Բոլորը'||p.category===cat);
+  $('chips').innerHTML=cats.length>2?cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}" type="button">${esc(c)}</button>`).join(''):'';
+  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderGrid()});
+  const query=searchText.trim().toLocaleLowerCase('hy-AM');
+  let list=products.filter(p=>{
+    const categoryMatch=cat==='Բոլորը'||p.category===cat;
+    const text=[p.name,p.category,p.description].join(' ').toLocaleLowerCase('hy-AM');
+    return categoryMatch&&(!query||text.includes(query))&&(!showFavorites||favorites.includes(p.id));
+  });
+  if(sortMode==='newest')list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if(sortMode==='price-low')list.sort((a,b)=>Number(a.price)-Number(b.price));
+  if(sortMode==='price-high')list.sort((a,b)=>Number(b.price)-Number(a.price));
+  if(sortMode==='name')list.sort((a,b)=>String(a.name).localeCompare(String(b.name),'hy'));
+  $('resultCount').textContent=`${list.length} ապրանք՝ ${products.length}-ից`;
+  $('favCount').textContent=favorites.length;
+  $('favToggle').classList.toggle('active',showFavorites);
+  $('favToggle').setAttribute('aria-pressed',String(showFavorites));
+  $('clearFilters').classList.toggle('hidden',!(searchText||cat!=='Բոլորը'||showFavorites||sortMode!=='featured'));
   $('empty').classList.toggle('hidden',list.length>0);
+  $('empty').textContent=showFavorites&&!favorites.length?'Դեռ ընտրված ապրանքներ չունեք ♡':showFavorites?'Ընտրված ապրանքներ չեն գտնվել':'Այս որոնմամբ ապրանք չգտնվեց։ Փորձեք այլ բառ կամ մաքրեք ֆիլտրերը։';
   $('grid').innerHTML=list.map(p=>{
     const allPre=p.sizes.every(s=>s.status==='preorder');
-    return `<div class="card" onclick="openP('${esc(p.id)}')"><div class="im" ${bg((p.images||[])[0])}>${allPre?'<span class="badge dark">Պատվերով</span>':''}</div>
-    <div class="tx"><div class="nm">${esc(p.name)}</div><div class="pr">${money(p.price)}</div></div></div>`}).join('');
+    const liked=favorites.includes(p.id);
+    const image=(p.images||[])[0]||'';
+    return `<article class="card product-card" tabindex="0" role="button" aria-label="${esc(p.name)} — ${money(p.price)}" onclick="openP('${esc(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openP('${esc(p.id)}')}">
+      <div class="im" ${bg(image)}>
+        ${allPre?'<span class="badge dark">Պատվերով</span>':'<span class="badge stock-badge">Առկա է</span>'}
+        <button type="button" class="favorite-btn ${liked?'liked':''}" aria-label="${liked?'Հեռացնել ընտրվածներից':'Ավելացնել ընտրվածներին'}" aria-pressed="${liked}" onclick="toggleFavorite('${esc(p.id)}',event)">${liked?'♥':'♡'}</button>
+        <span class="image-view">Դիտել ապրանքը <b>↗</b></span>
+      </div>
+      <div class="tx"><div class="product-category">${esc(p.category||'M CLOTHES')}</div><div class="nm">${esc(p.name)}</div><div class="product-bottom"><div class="pr">${money(p.price)}</div><span class="product-arrow" aria-hidden="true">↗</span></div></div>
+    </article>`;
+  }).join('');
 }
+function initShopTools(){
+  const search=$('productSearch'),sort=$('productSort');
+  if(search)search.addEventListener('input',()=>{searchText=search.value;renderGrid()});
+  if(sort)sort.addEventListener('change',()=>{sortMode=sort.value;renderGrid()});
+  $('favToggle').addEventListener('click',()=>{showFavorites=!showFavorites;renderGrid()});
+  $('clearFilters').addEventListener('click',()=>{searchText='';cat='Բոլորը';sortMode='featured';showFavorites=false;search.value='';sort.value='featured';renderGrid()});
+  document.addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}
+    if(e.key==='Escape'&&document.activeElement===search){search.blur()}
+  });
+}
+initShopTools();
 
 let curP=null,curSize=null;
 function openP(id){
