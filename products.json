@@ -1,5 +1,34 @@
 [
  {
+  "id": "mxutwzrnem25",
+  "createdAt": 1797709660692,
+  "name": "Polo սվիտեր",
+  "price": 10900,
+  "category": "սվիտեր",
+  "description": "Polo սվիտեր,բամբակյա,կաթնագույն",
+  "images": [
+   "images/mxutw6arlmvt.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mxkp6e43nnhv",
   "createdAt": 1797097039347,
   "name": "Polo գլխարկ",
