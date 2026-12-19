@@ -67,6 +67,76 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .mcard .mc-name{margin-top:26px;font-size:18px;letter-spacing:1px;text-transform:uppercase}
 .mcard .mc-bal{font-size:30px;font-weight:800;margin-top:6px}
 .mcard .mc-sub{font-size:13px;opacity:.75;margin-top:4px}
+
+/* Editorial Mclothes storefront — layout and accessibility */
+main:before{content:none!important;display:none!important}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:510px;margin:18px 0 25px;background:#e9e1d6;border-radius:5px;overflow:hidden}
+.hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,5vw,68px);background:linear-gradient(135deg,#eee8df 0%,#e6ddd1 100%)}
+.hero-kicker,.section-kicker{font-size:10px;font-weight:800;letter-spacing:.2em;color:#8b6d4b}
+.hero-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b28b5c;margin:0 8px 1px 0}
+.hero-kicker-line{display:inline-block;width:25px;height:1px;background:#b9a58d;vertical-align:middle;margin:0 8px}
+.hero h1{font-size:clamp(42px,5.3vw,76px);line-height:.99;letter-spacing:-.065em;margin:26px 0 18px;font-weight:850;color:#1d1b18}
+.hero h1 em{font-family:Georgia,serif;font-weight:400;color:#94724e}
+.hero-desc{max-width:390px;font-size:15px;line-height:1.85;color:#6d655d;margin:0 0 25px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-primary{display:inline-flex!important;align-items:center;gap:22px;background:#211f1c!important;color:white!important;padding:14px 20px!important;border-radius:2px!important;box-shadow:none!important}
+.hero-primary span{font-size:18px}
+.hero-secondary{border-radius:2px!important;padding:13px 18px!important;border-color:#c8b9a7!important;background:transparent!important}
+.hero-note{margin-top:28px;font-size:12px;color:#766c61;letter-spacing:.02em}
+.hero-note span{color:#a37c50;margin-right:7px}
+.hero-visual{position:relative;min-height:510px;background:#c7b9a8;overflow:hidden}
+.hero-visual img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 35%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hero:hover .hero-visual img{transform:scale(1.035)}
+.hero-image-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,19,16,.05),transparent 40%,rgba(22,19,16,.42))}
+.hero-stamp{position:absolute;top:34px;right:30px;width:112px;height:112px;border:1px solid rgba(255,255,255,.78);border-radius:50%;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(9deg);backdrop-filter:blur(3px)}
+.hero-stamp span{font-size:8px;letter-spacing:.25em}.hero-stamp b{font-family:Georgia,serif;font-size:19px;line-height:.92;margin:5px 0}.hero-stamp small{font-size:6px;letter-spacing:.12em}
+.hero-image-caption{position:absolute;left:24px;right:24px;bottom:21px;display:flex;justify-content:space-between;gap:12px;color:#fff;font-size:9px;font-weight:700;letter-spacing:.16em}
+.hero-index{position:absolute;right:calc(50% - 8px);bottom:22px;z-index:3;font-family:Georgia,serif;font-size:12px;line-height:1.6;color:rgba(255,255,255,.75);text-align:center}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 65px;padding:18px 0;border-top:1px solid #ded4c8;border-bottom:1px solid #ded4c8}
+.perks>div{display:flex;align-items:center;justify-content:center;gap:12px}
+.perk-icon{font-size:20px;color:#987650}
+.perks b,.perks small{display:block}.perks b{font-size:12px;letter-spacing:.02em}.perks small{font-size:10px;color:#898077;margin-top:3px}
+.collection-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 17px}
+.collection-head h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.045em;margin:7px 0 0;font-weight:750}
+.collection-side{font-size:9px;letter-spacing:.16em;color:#9b8d7d;padding-bottom:5px}
+.chips{margin-bottom:8px}
+.grid{margin-top:14px}
+.card{border-radius:3px!important;box-shadow:0 3px 15px rgba(50,38,25,.045)!important}
+.card:hover{transform:translateY(-4px)!important;box-shadow:0 13px 25px rgba(50,38,25,.12)!important}
+.card .im{aspect-ratio:4/5!important}
+.card .tx{padding:15px 15px 18px!important}
+.card .nm{letter-spacing:.005em}
+.card .pr{color:#8c6a45!important}
+.chip{border-radius:2px!important}
+.chip.on{background:#25221e!important}
+.btn{border-radius:2px!important}
+.modal{border-radius:4px!important}
+.drawer{border-left:1px solid #e7ddd1}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;min-height:0;margin:8px 0 20px}
+ .hero-copy{padding:32px 25px 29px;min-height:340px}
+ .hero h1{font-size:clamp(43px,12vw,62px);margin:22px 0 14px}
+ .hero-desc{font-size:13px;max-width:310px}
+ .hero-visual{min-height:370px}
+ .hero-stamp{width:92px;height:92px;top:20px;right:20px}
+ .hero-stamp b{font-size:16px}
+ .hero-index{display:none}
+ .perks{gap:7px;margin-bottom:42px;padding:14px 0}
+ .perks>div{gap:6px;justify-content:flex-start}
+ .perk-icon{font-size:16px}
+ .perks b{font-size:10px}.perks small{font-size:9px}
+ .collection-head{align-items:flex-end}
+ .collection-head h2{font-size:25px}
+ .collection-side{font-size:8px}
+}
+@media(max-width:390px){
+ .hero-copy{padding:29px 20px;min-height:330px}
+ .hero-actions{gap:7px}
+ .hero-primary,.hero-secondary{font-size:12px!important;padding:12px 13px!important}
+ .perks small{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.hero-visual img{transition:none}.hero:hover .hero-visual img{transform:none}}
+
 </style>
 </head>
 <body>
@@ -75,6 +145,34 @@ a.btn{display:block;text-align:center;text-decoration:none}
   <span><button class="btn ghost small" onclick="showTrack()">Հետևել պատվերին</button> <button class="btn ghost small" id="regBtn" onclick="showRegister()">Գրանցում</button><button class="btn" onclick="openCart()">Զամբյուղ<span class="cnt" id="cnt">0</span></button></span>
 </div></header>
 <main>
+  <section class="hero" aria-label="Mclothes նոր հավաքածու">
+    <div class="hero-copy">
+      <div class="hero-kicker"><span class="hero-dot"></span> M CLOTHES <span class="hero-kicker-line"></span> ՆՈՐ ԸՆՏՐԱՆԻ</div>
+      <h1>Քո ոճը։<br><em>Քո կանոնները։</em></h1>
+      <p class="hero-desc">Հագուստ, որն ասում է ավելին՝ առանց ավելորդ բառերի։ Գտիր քո ամենօրյա նոր սիրելին Mclothes-ում։</p>
+      <div class="hero-actions">
+        <a class="btn hero-primary" href="#grid">Բացել հավաքածուն <span aria-hidden="true">↗</span></a>
+        <button class="btn ghost hero-secondary" type="button" onclick="showTrack()">Հետևել պատվերին</button>
+      </div>
+      <div class="hero-note"><span>✦</span> Առաքում ամբողջ Հայաստանում</div>
+    </div>
+    <div class="hero-visual">
+      <img src="images/mxuu9hkui7td.jpg" alt="Mclothes հավաքածուի հագուստ" fetchpriority="high">
+      <div class="hero-image-shade"></div>
+      <div class="hero-stamp"><span>STYLE</span><b>IS<br>PERSONAL</b><small>M CLOTHES · ARMENIA</small></div>
+      <div class="hero-image-caption"><span>01 / EVERYDAY ESSENTIALS</span><span>NEW SEASON</span></div>
+    </div>
+    <div class="hero-index" aria-hidden="true">M<br>—<br>C</div>
+  </section>
+  <div class="perks" aria-label="Խանութի առավելությունները">
+    <div><span class="perk-icon">✳</span><span><b>Ընտրված ոճ</b><small>Ամեն օրվա համար</small></span></div>
+    <div><span class="perk-icon">↗</span><span><b>Առաքում ՀՀ-ում</b><small>ՀայՓոստ կամ Yandex</small></span></div>
+    <div><span class="perk-icon">♡</span><span><b>Հարմար գնումներ</b><small>Պատվիրիր մի քանի քայլով</small></span></div>
+  </div>
+  <div class="collection-head">
+    <div><span class="section-kicker">ՔՈ ՀԱՋՈՐԴ ՍԻՐԵԼԻ ԸՆՏՐՈՒԹՅՈՒՆԸ</span><h2>Բացահայտիր հավաքածուն</h2></div>
+    <span class="collection-side">M CLOTHES / 2026</span>
+  </div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
   <div class="empty hidden" id="empty">Ապրանքներ դեռ չկան</div>
