@@ -147,3 +147,8 @@ header{padding-top:env(safe-area-inset-top)}
   .card .im{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
   .card:hover .im{transform:scale(1.015)}
 }
+
+@media(max-width:390px){
+  header .bar{flex-wrap:wrap}
+  header .bar>span{width:100%;justify-content:flex-end}
+}
