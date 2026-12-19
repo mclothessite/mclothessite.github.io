@@ -264,6 +264,16 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const $=id=>document.getElementById(id);
 const money=n=>Number(n).toLocaleString('hy-AM')+' ֏';
 const PRE='Պատվերով՝ կհասնի 7 աշխատանքային օրում ՀՀ-ում';
+const TRANSFER_CARD='4809480003710968';
+function copyTransferCard(){
+  const done=()=>toast('Քարտի համարը պատճենվեց ✓');
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(TRANSFER_CARD).then(done).catch(()=>fallbackCopyTransferCard())}
+  else fallbackCopyTransferCard();
+}
+function fallbackCopyTransferCard(){
+  const t=document.createElement('textarea');t.value=TRANSFER_CARD;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+  try{if(document.execCommand('copy'))toast('Քարտի համարը պատճենվեց ✓');else toast('Չհաջողվեց պատճենել քարտի համարը')}catch(e){toast('Չհաջողվեց պատճենել քարտի համարը')}t.remove();
+}
 const DEF_CFG={payments:[{id:'cod',label:'Վճարում ստանալիս',details:'Կանխիկ',enabled:true}]};
 let products=[],cfg=DEF_CFG,cat='Բոլորը',cart=[];
 try{cart=JSON.parse(localStorage.getItem('mc_cart')||'[]')}catch(e){}
@@ -524,6 +534,13 @@ function checkout(){
    <label id="dl">Հասցե (փողոց, տուն, բնակարան) *</label><input name="detail" required maxlength="200" value="${methods[0].id==='yandex'?esc(profile.address):''}">
    <label>Վճարման ձև *</label>
    ${pays.map((p,i)=>`<label class="opt ${i?'':'on'}"><input type="radio" name="payment" value="${esc(p.id)}" ${i?'':'checked'}><span>${esc(p.label)}<small>${esc(p.details)}</small></span></label>`).join('')}
+   <div class="transfer-card-box" style="margin:12px 0;padding:16px;border:1px solid #d9c8b2;border-radius:10px;background:linear-gradient(135deg,#fbf7f0,#f1e8dc)">
+     <div style="font-size:11px;letter-spacing:.12em;color:#8c704f;font-weight:800">ԲԱՆԿԱՅԻՆ ՓՈԽԱՆՑՈՒՄ</div>
+     <div style="font-size:13px;margin:7px 0;color:#51483e">Պատվերի գումարը փոխանցեք այս քարտին</div>
+     <div style="font-size:clamp(19px,5vw,25px);font-weight:850;letter-spacing:.055em;white-space:nowrap;color:#211f1c;font-variant-numeric:tabular-nums">4809 4800 0371 0968</div>
+     <button type="button" class="btn" style="width:100%;margin-top:12px" onclick="copyTransferCard()">Պատճենել քարտի համարը ⧉</button>
+     <small style="display:block;margin-top:9px;color:#786d61;line-height:1.5">Փոխանցումից հետո հաստատեք պատվերը։ Պատվերի մանրամասները կուղարկվեն խանութին։</small>
+   </div>
    <label>Նշում (ըստ ցանկության)</label><textarea name="note" maxlength="500"></textarea>
    ${hasPre?`<div class="stat warn" style="margin-top:12px">Զամբյուղում կան պատվերով ապրանքներ. ${PRE}։</div>`:''}
    <div id="loyMsg" style="margin-top:12px"></div>
