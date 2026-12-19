@@ -315,11 +315,27 @@ const loyLine=l=>!(l.percent>0)?'':l.active?`<b>Ձեր հաջորդ պատվեր
   :`Ամեն ${l.every}-րդ պատվերը ${l.percent}% զեղչով է։ Զեղչից առաջ մնացել է ${l.left} պատվեր։`;
 const loyHtml=l=>`<div class="stat ok">Քարտի մնացորդ՝ <b>${money(l.b)}</b> · Ստացված պատվերներ՝ <b>${l.n}</b>${l.reserved?`<br>Պատվերում օգտագործված՝ ${money(l.reserved)} (կհանվի պատվերը հաստատելուց հետո)`:''}${loyLine(l)?'<br>'+loyLine(l):''}</div>`;
 // Քարտը՝ գրանցված անունով
-const cardHtml=(l,name)=>`<div class="mcard"><div class="mc-top"><span>Mclothes</span><span>քարտ</span></div>
-  <div class="mc-name">${esc(name)}</div><div class="mc-bal">${money(l.b)}</div><div class="mc-sub">Ստացված պատվերներ՝ ${l.n}</div></div>
+const cardHtml=(l,name,cardCode)=>`<div class="mcard"><div class="mc-top"><span>Mclothes</span><span>քարտ</span></div>
+  <div class="mc-name">${esc(name)}</div>
+  <div class="mc-code-label">ՔԱՐՏԻ ՀԱՄԱՐ</div>
+  <div class="mc-code-row"><strong class="mc-code">${String(cardCode||'').toUpperCase().replace(/(.{4})/g,'$1 ').trim()}</strong>
+    <button type="button" class="mc-copy" onclick="copyCardCode('${esc(cardCode||'')}')">Պատճենել ⧉</button></div>
+  <div class="mc-bal">${money(l.b)}</div><div class="mc-sub">Քարտի մնացորդ · Ստացված պատվերներ՝ ${l.n}</div></div>
   ${l.reserved?`<div class="stat warn">Պատվերում օգտագործված ${money(l.reserved)}-ը կհանվի քարտից պատվերը հաստատելուց հետո։ Հասանելի մնացորդը՝ ${money(l.b)}։</div>`:''}
   <p class="muted">Ամեն ստացված պատվերից քարտին կուտակվում է ${money(l.cashback)}։ Կուտակվածը կարող եք օգտագործել հաջորդ պատվերների վճարման համար՝ պատվերի գնի մինչև ${l.maxShare}%-ը։</p>
   ${loyLine(l)?`<div class="stat ok">${loyLine(l)}</div>`:''}`;
+async function copyCardCode(code){
+  if(!code){toast('Քարտի համարը հասանելի չէ');return}
+  try{
+    if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(code);
+    else{
+      const t=document.createElement('textarea');t.value=code;t.style.position='fixed';t.style.opacity='0';
+      document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();
+      if(!ok)throw new Error('copy failed');
+    }
+    toast('Քարտի համարը պատճենվեց ✓');
+  }catch(e){toast('Չհաջողվեց պատճենել․ փորձեք կրկին')}
+}
 const syncRegBtn=()=>{const b=$('regBtn');if(b)b.textContent=profile?'Իմ հաշիվը':'Գրանցում'};
 // ---- Պատվերին հետևել (բեռնակրման համարը ադմինը ավելացնում է tracking.json-ում) ----
 function showTrack(prefill){
@@ -367,7 +383,7 @@ function showRegister(next){
    <label>Գաղտնաբառ՝ քարտի պաշտպանության համար * (առնվազն 4 նիշ)</label><input name="rw" type="password" minlength="4" maxlength="40" autocomplete="new-password" ${p.card?'':'required'} placeholder="${p.card?'Թողեք դատարկ՝ չփոխելու համար':''}">
    <p class="muted">Գաղտնաբառը պաշտպանում է Ձեր քարտը. առանց դրա ուրիշը, նույնիսկ իմանալով Ձեր հեռախոսը, չի կարող տեսնել կամ օգտագործել քարտի գումարը։ Գրի առեք այն. մեկ այլ սարքից մուտք գործելու համար նույն հեռախոսով և գաղտնաբառով նորից գրանցվեք։ Եթե մոռացել եք, գրեք մեզ։</p>
    <br><button class="btn" style="width:100%">${next?'Գրանցվել և շարունակել':'Պահպանել'}</button></form>`;
-  if(profile&&profile.card)loyaltyOf(profile.card).then(l=>{const b=$('loyBox');if(b)b.innerHTML=cardHtml(l,profile.name)});
+  if(profile&&profile.card)loyaltyOf(profile.card).then(l=>{const b=$('loyBox');if(b)b.innerHTML=cardHtml(l,profile.name,profile.card)});
   $('rgf').onsubmit=async e=>{e.preventDefault();const f=e.target,isNew=!profile,oldCard=profile&&profile.card;
     const phone=f.rp.value.trim(),pw=f.rw.value,last8=x=>String(x).replace(/\D/g,'').slice(-8);
     let card=oldCard;
