@@ -6,7 +6,9 @@
   "price": 9900,
   "category": "զիպկա",
   "description": "Polo զիպկա,բամբակյա,սև",
-  "images": [],
+  "images": [
+   "images/my07v9ccytcm.jpg"
+  ],
   "sizes": [
    {
     "size": "M",
