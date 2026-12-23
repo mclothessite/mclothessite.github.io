@@ -201,3 +201,8 @@ header{padding-top:env(safe-area-inset-top)}
  .transfer-card-number{font-size:18px;letter-spacing:.035em;padding:12px 6px}
  .transfer-copy-btn{min-height:48px;font-size:13px}
 }
+
+
+/* Remove every decorative snowfall layer */
+body:after{content:none!important;display:none!important;animation:none!important}
+.product-card .im:after,.product-card .im:before,.card .im:after,.card .im:before{content:none!important;display:none!important;animation:none!important;background:none!important}
