@@ -322,6 +322,12 @@ main,section,.hero-copy,.perks,.collection-head,.shop-tools,.drawer,.modal,.over
 .holiday-ribbon{background:#050505!important;color:#d8c29f!important;border-color:#303030!important}
 .perk-icon{color:#c49a60!important}
 
+
+/* Fast, clear checkout submission feedback */
+#sub[disabled]{opacity:.82;cursor:wait;pointer-events:none}
+.order-spinner{display:inline-block;width:15px;height:15px;margin-right:8px;vertical-align:-3px;border:2px solid rgba(0,0,0,.25);border-top-color:#090909;border-radius:50%;animation:orderSpin .65s linear infinite}
+@keyframes orderSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.order-spinner{animation-duration:1.8s}}
 </style>
 </head>
 <body>
@@ -683,21 +689,30 @@ function checkout(){
     $('gtot').textContent=hp?money(total-d-u+hpPrice):money(total-d-u)+' + առաքում'};
   f.addEventListener('change',e=>{if(e.target.name==='method')f.detail.value=f.method.value==='yandex'?profile.address:'';if(e.target.name==='phone')refreshLoy();else upd()});upd();refreshLoy();
   f.onsubmit=async e=>{e.preventDefault();
+    if(f.dataset.submitting==='1')return;
     if(!cfg.web3formsKey&&!cfg.orderEmail){toast('Պատվերի ընդունումը դեռ կարգավորված չէ');return}
+    f.dataset.submitting='1';
+    const submitBtn=$('sub');
+    submitBtn.disabled=true;
+    submitBtn.setAttribute('aria-busy','true');
+    submitBtn.innerHTML='<span class="order-spinner" aria-hidden="true"></span> Ուղարկվում է...';
     const pay=pays.find(p=>p.id===f.payment.value);
     const hp=f.method.value==='haypost';
-    loy=await loyaltyOf(profile.card);
+    try{loy=await loyaltyOf(profile.card)}catch(err){
+      f.dataset.submitting='0';submitBtn.disabled=false;submitBtn.removeAttribute('aria-busy');
+      submitBtn.textContent='Հաստատել պատվերը';toast('Չհաջողվեց ստուգել քարտի տվյալները, փորձեք նորից');return;
+    }
     const dsc=disc(),use=cardUse();
     const grand=total-dsc-use+(hp?hpPrice:0);
     const id='M'+Date.now().toString().slice(-7);
     const items=cart.map(c=>{const {p,s}=line(c);return `• ${p.name} — չափս ${c.size} — ${c.qty} × ${p.price} ֏ — ${s.status==='instock'?'ԱՌԿԱ Է':'ՊԱՏՎԵՐՈՎ (7 աշխ. օր)'}`}).join('\n');
     const msg=`Պատվեր ${id}\n\nՀաճախորդ՝ ${f.name.value}\nՀեռախոս՝ ${f.phone.value}\nԷլ. փոստ՝ ${profile.email}\nՍտացված պատվերներ (հավատարմություն)՝ ${loy.n}\nՔարտի մնացորդ մինչ այս պատվերը՝ ${loy.b} ֏\nՔարտի կոդ՝ ${profile.card}\n\nԱռաքում՝ ${hp?'ՀայՓոստի բաժանմունք ('+hpPrice+' ֏)':'Yandex առաքում (գինը կճշտվի ըստ հասցեի)'}\n${f.city.value}, ${f.detail.value}\n\n${items}\n\nԱպրանքներ՝ ${total} ֏\n${dsc?`ԶԵՂՉ ${loy.percent}%՝ −${dsc} ֏ (${loy.n} ստացված պատվերից հետո)\n`:''}${use?`ՔԱՐՏԻՑ ՕԳՏԱԳՈՐԾՎԱԾ՝ −${use} ֏ (հանել հաճախորդի քարտից ադմինում, պատվեր ${id})\n`:''}Առաքում՝ ${hp?hpPrice+' ֏':'կճշտվի'}\nԸնդամենը՝ ${grand} ֏${hp?'':' + առաքում'}\nՎճարում՝ ${pay?pay.label:''}\n${f.note.value?'Նշում՝ '+f.note.value+'\n':''}`;
-    $('sub').disabled=true;
     try{
       await sendMail('Mclothes — նոր պատվեր '+id,f.name.value,profile.email,msg);
     }catch(err){const m=String(err&&err.message||'');
       toast(/activat/i.test(m)?'Պատվերի ընդունումը դեռ չի ակտիվացվել (խանութի էլ. փոստում հաստատման նամակ կա)։ Փորձեք մի քանի րոպեից։':'Չհաջողվեց ուղարկել պատվերը, փորձեք նորից'+(m?' ('+m.slice(0,80)+')':''));
-      $('sub').disabled=false;return}
+      f.dataset.submitting='0';submitBtn.disabled=false;submitBtn.removeAttribute('aria-busy');
+      submitBtn.textContent='Հաստատել պատվերը';return}
     cart=[];saveCart();
     if(use>0){try{const H=JSON.parse(localStorage.getItem('mc_holds')||'[]');H.push({k:profile.card,id,amount:use,b:loy.real,ts:Date.now()});localStorage.setItem('mc_holds',JSON.stringify(H))}catch(err){}}
     try{const o=JSON.parse(localStorage.getItem('mc_orders')||'[]');o.push(id);localStorage.setItem('mc_orders',JSON.stringify(o.slice(-20)))}catch(err){}
