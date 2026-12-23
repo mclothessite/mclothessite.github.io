@@ -1,5 +1,36 @@
 [
  {
+  "id": "my07uz5v9jis",
+  "createdAt": 1798035412100,
+  "name": "Polo զիպկա",
+  "price": 9900,
+  "category": "զիպկա",
+  "description": "Polo զիպկա,բամբակյա,սև",
+  "images": [],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   },
+   {
+    "size": "3XL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "mxuu9lr951lm",
   "createdAt": 1797710249061,
   "name": "Polo սվիտեր",
