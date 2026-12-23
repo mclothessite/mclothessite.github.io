@@ -242,6 +242,57 @@ body:after{content:"";position:fixed;inset:0;z-index:45;pointer-events:none;opac
 }
 @media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
 
+
+/* Winter finish: clean black masthead, product-photo snow and tiny Santa */
+header{background:rgba(9,11,10,.985)!important;border-bottom:1px solid rgba(220,190,143,.42)!important;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+header .bar{max-width:1180px;min-height:70px;padding:13px 20px}
+header .brand{font-family:Georgia,serif;font-size:27px;letter-spacing:2.8px;color:#fff!important;text-shadow:0 2px 15px rgba(220,190,143,.2)}
+header .bar>span{display:flex;align-items:center;gap:9px}
+header .btn.ghost{background:transparent!important;border:1px solid rgba(222,195,155,.38)!important;color:#f5eee3!important;border-radius:5px!important}
+header .btn.ghost:hover{background:rgba(255,255,255,.09)!important;border-color:#d8b98e!important}
+header .btn:not(.ghost){border:1px solid #e2c596!important;border-radius:5px!important;background:linear-gradient(135deg,#e5cca4,#b38b59)!important;color:#171a16!important;font-weight:800}
+.holiday-ribbon{background:#111713!important;border-bottom:1px solid rgba(214,180,126,.18);min-height:36px}
+.hero{border-radius:8px!important}
+.product-card .im{isolation:isolate}
+.product-card .im:before{
+ content:"";position:absolute;z-index:1;inset:-28% -8% 0;pointer-events:none;opacity:0;
+ background-image:
+ radial-gradient(circle,rgba(255,255,255,.98) 0 1.1px,transparent 1.8px),
+ radial-gradient(circle,rgba(255,255,255,.9) 0 1.5px,transparent 2.1px),
+ radial-gradient(circle,rgba(255,255,255,.82) 0 1px,transparent 1.7px);
+ background-size:37px 43px,59px 67px,83px 71px;
+ background-position:3px 0,18px 12px,30px 5px;
+ filter:drop-shadow(0 1px 2px rgba(20,25,22,.22));
+ animation:productSnowSettle 3.8s ease-out .35s forwards;
+}
+.product-card .im:after{z-index:2}
+.product-card .favorite-btn,.product-card .badge,.product-card .image-view{z-index:4}
+@keyframes productSnowSettle{
+ 0%{opacity:0;transform:translateY(-22%)}
+ 18%{opacity:.9}
+ 72%{opacity:.95;transform:translateY(12%)}
+ 100%{opacity:.88;transform:translateY(23%);background-position:3px 25px,18px 38px,30px 30px}
+}
+.santa-parade{position:fixed;z-index:70;left:-95px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:3px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28));animation:santaCross 19s linear 2s infinite}
+.santa-figure{font-size:34px;line-height:1;transform-origin:bottom center;animation:santaBounce .42s ease-in-out infinite alternate}
+.santa-sleigh{font-size:24px;line-height:1;transform:scaleX(-1);margin-bottom:1px}
+.santa-spark{font-size:12px;color:#d9bd8e;align-self:center;margin-left:2px}
+@keyframes santaCross{0%{left:-95px}100%{left:calc(100vw + 95px)}}
+@keyframes santaBounce{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-4px) rotate(4deg)}}
+@media(max-width:640px){
+ header .bar{min-height:62px;padding:10px 11px}
+ header .brand{font-size:22px;letter-spacing:1.8px}
+ header .bar>span{gap:5px}
+ header .bar .btn.small{font-size:10px;padding:8px 7px}
+ header .bar .btn:not(.ghost){font-size:11px;padding:9px 9px}
+ .santa-parade{bottom:calc(7px + env(safe-area-inset-bottom));animation-duration:16s}
+ .santa-figure{font-size:29px}.santa-sleigh{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .product-card .im:before,.santa-parade,.santa-figure{animation:none!important}
+ .product-card .im:before{opacity:.65;transform:translateY(20%)}
+}
+
 </style>
 </head>
 <body>
@@ -653,5 +704,6 @@ function checkout(){
 }
 load();saveCart();
 </script>
+<div class="santa-parade" aria-hidden="true"><span class="santa-spark">✦</span><span class="santa-sleigh">🛷</span><span class="santa-figure">🎅🏻</span><span class="santa-spark">✧</span></div>
 </body>
 </html>
