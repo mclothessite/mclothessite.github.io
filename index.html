@@ -455,6 +455,32 @@ body:after{opacity:.12!important;background-image:radial-gradient(2px 2px at 18p
  .winter-hero .hero-primary,.product-card,.chip{transition:none!important}
 }
 
+
+/* Palette tokens are driven by the calendar theme controller above. */
+main,.perks,.collection-head,.shop-tools{background:transparent!important;color:var(--season-ink)!important}
+header{border-color:var(--season-line)!important}
+header .brand{color:var(--season-ink)!important}
+header .btn:not(.ghost){background:var(--season-ink)!important;border-color:var(--season-ink)!important}
+header .cnt{background:var(--season-soft)!important;color:var(--season-ink)!important}
+.holiday-ribbon{background:var(--season-soft)!important;color:var(--season-ink)!important;border-color:var(--season-line)!important}
+.holiday-ribbon i,.ribbon-star,.perk-icon,.section-kicker,.collection-side{color:var(--season-accent)!important}
+.winter-hero .hero-copy{background:linear-gradient(145deg,#fff 0%,var(--season-soft) 100%)!important}
+.winter-hero h1{color:var(--season-ink)!important}
+.winter-hero h1 em{color:var(--season-accent)!important}
+.winter-hero .hero-kicker,.winter-hero .hero-dot{color:var(--season-accent)!important}
+.winter-hero .hero-dot{background:var(--season-accent)!important}
+.winter-hero .hero-primary{background:var(--season-ink)!important;border-color:var(--season-ink)!important}
+.winter-visual{background:radial-gradient(ellipse at 52% 44%,#fff 0%,var(--season-soft) 48%,var(--season-line) 100%)!important}
+.winter-visual-caption{color:var(--season-ink)!important}
+.perks{border-color:var(--season-line)!important}
+.perks b,.collection-head h2{color:var(--season-ink)!important}
+.chip.on,.filter-favs.active{background:var(--season-ink)!important;border-color:var(--season-ink)!important}
+.chip:hover,.shop-search:focus-within{border-color:var(--season-accent)!important}
+.product-card,.card{border-color:var(--season-line)!important}
+.product-card .pr,.card .pr{color:var(--season-accent)!important}
+.favorite-btn.liked{background:var(--season-ink)!important;border-color:var(--season-ink)!important}
+html:not([data-season="winter"]) body:after{display:none!important}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
@@ -531,24 +557,23 @@ body:after{opacity:.12!important;background-image:radial-gradient(2px 2px at 18p
 </div>
 
 <script>
-/* Seasonal palette controller: winter (Dec–Feb), spring (Mar–May), summer (Jun–Aug), autumn (Sep–Nov). */
+/* Seasonal palette controller: update these tokens to refresh the storefront without changing its structure. */
 window.MC_SEASONAL_THEMES = {
- winter:{ink:"#172432",accent:"#789bb8",soft:"#eaf2f8",line:"#dce6ee"},
- spring:{ink:"#26382f",accent:"#8cae98",soft:"#edf5ef",line:"#dce9df"},
- summer:{ink:"#243847",accent:"#7eaebd",soft:"#edf6f8",line:"#dcebef"},
- autumn:{ink:"#3b3028",accent:"#b28a68",soft:"#f5eee7",line:"#e9ddd1"}
+ winter:{ink:"#172432",accent:"#789bb8",soft:"#eaf2f8",line:"#dce6ee",label:"ՁՄԵՌԱՅԻՆ ՀԱՎԱՔԱԾՈՒ"},
+ spring:{ink:"#26382f",accent:"#8cae98",soft:"#edf5ef",line:"#dce9df",label:"ԳԱՐՆԱՆԱՅԻՆ ՀԱՎԱՔԱԾՈՒ"},
+ summer:{ink:"#243847",accent:"#7eaebd",soft:"#edf6f8",line:"#dcebef",label:"ԱՄԱՌԱՅԻՆ ՀԱՎԱՔԱԾՈՒ"},
+ autumn:{ink:"#3b3028",accent:"#b28a68",soft:"#f5eee7",line:"#e9ddd1",label:"ԱՇՆԱՆԱՅԻՆ ՀԱՎԱՔԱԾՈՒ"}
 };
 (function applySeasonalTheme(){
  const month=new Date().getMonth();
  const season=month===11||month<=1?"winter":month<=4?"spring":month<=7?"summer":"autumn";
  const t=window.MC_SEASONAL_THEMES[season];
  document.documentElement.dataset.season=season;
- document.documentElement.style.setProperty("--season-ink",t.ink);
- document.documentElement.style.setProperty("--season-accent",t.accent);
- document.documentElement.style.setProperty("--season-soft",t.soft);
- document.documentElement.style.setProperty("--season-line",t.line);
+ for(const key of ["ink","accent","soft","line"]) document.documentElement.style.setProperty("--season-"+key,t[key]);
+ const ribbon=document.querySelector(".holiday-ribbon");
+ if(ribbon) ribbon.innerHTML='<span class="ribbon-star">✧</span><span>'+t.label+'</span><i>·</i><span>M CLOTHES</span><i>·</i><span>EST. IN STYLE</span><span class="ribbon-star">✧</span>';
 })();
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const money=n=>Number(n).toLocaleString('hy-AM')+' ֏';
 const deliveryEstimate=()=>{
