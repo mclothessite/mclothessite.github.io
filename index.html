@@ -328,7 +328,9 @@ main,section,.hero-copy,.perks,.collection-head,.shop-tools,.drawer,.modal,.over
 .order-spinner{display:inline-block;width:15px;height:15px;margin-right:8px;vertical-align:-3px;border:2px solid rgba(0,0,0,.25);border-top-color:#090909;border-radius:50%;animation:orderSpin .65s linear infinite}
 @keyframes orderSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.order-spinner{animation-duration:1.8s}}
+.mc-qr-wrap{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}.mc-qr{width:112px;height:112px;padding:6px;background:#fff;border-radius:8px;flex:none}.mc-qr img,.mc-qr canvas{display:block!important;width:100%!important;height:100%!important}.mc-qr-wrap small{max-width:190px;line-height:1.5;opacity:.8}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
 <body>
 <header><div class="bar">
@@ -449,10 +451,12 @@ const cardHtml=(l,name,cardCode)=>`<div class="mcard"><div class="mc-top"><span>
   <div class="mc-code-label">ՔԱՐՏԻ ՀԱՄԱՐ</div>
   <div class="mc-code-row"><strong class="mc-code">${String(cardCode||'').toUpperCase().replace(/(.{4})/g,'$1 ').trim()}</strong>
     <button type="button" class="mc-copy" onclick="copyCardCode('${esc(cardCode||'')}')">Պատճենել ⧉</button></div>
+  <div class="mc-qr-wrap"><div id="mcCardQr" class="mc-qr"></div><small>Ցույց տվեք այս QR կոդը խանութի ադմինին՝ քարտը գտնելու համար։</small></div>
   <div class="mc-bal">${money(l.b)}</div><div class="mc-sub">Քարտի մնացորդ · Ստացված պատվերներ՝ ${l.n}</div></div>
   ${l.reserved?`<div class="stat warn">Պատվերում օգտագործված ${money(l.reserved)}-ը կհանվի քարտից պատվերը հաստատելուց հետո։ Հասանելի մնացորդը՝ ${money(l.b)}։</div>`:''}
   <p class="muted">Ամեն ստացված պատվերից քարտին կուտակվում է ${money(l.cashback)}։ Կուտակվածը կարող եք օգտագործել հաջորդ պատվերների վճարման համար՝ պատվերի գնի մինչև ${l.maxShare}%-ը։</p>
   ${loyLine(l)?`<div class="stat ok">${loyLine(l)}</div>`:''}`;
+function renderCardQR(code){const el=document.getElementById('mcCardQr');if(!el||!code)return;el.innerHTML='';if(!window.QRCode){setTimeout(()=>renderCardQR(code),250);return}new QRCode(el,{text:String(code).toLowerCase(),width:100,height:100,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
 async function copyCardCode(code){
   if(!code){toast('Քարտի համարը հասանելի չէ');return}
   try{
@@ -512,7 +516,7 @@ function showRegister(next){
    <label>Գաղտնաբառ՝ քարտի պաշտպանության համար * (առնվազն 4 նիշ)</label><input name="rw" type="password" minlength="4" maxlength="40" autocomplete="new-password" ${p.card?'':'required'} placeholder="${p.card?'Թողեք դատարկ՝ չփոխելու համար':''}">
    <p class="muted">Գաղտնաբառը պաշտպանում է Ձեր քարտը. առանց դրա ուրիշը, նույնիսկ իմանալով Ձեր հեռախոսը, չի կարող տեսնել կամ օգտագործել քարտի գումարը։ Գրի առեք այն. մեկ այլ սարքից մուտք գործելու համար նույն հեռախոսով և գաղտնաբառով նորից գրանցվեք։ Եթե մոռացել եք, գրեք մեզ։</p>
    <br><button class="btn" style="width:100%">${next?'Գրանցվել և շարունակել':'Պահպանել'}</button></form>`;
-  if(profile&&profile.card)loyaltyOf(profile.card).then(l=>{const b=$('loyBox');if(b)b.innerHTML=cardHtml(l,profile.name,profile.card)});
+  if(profile&&profile.card)loyaltyOf(profile.card).then(l=>{const b=$('loyBox');if(b){b.innerHTML=cardHtml(l,profile.name,profile.card);renderCardQR(profile.card)}});
   $('rgf').onsubmit=async e=>{e.preventDefault();const f=e.target,isNew=!profile,oldCard=profile&&profile.card;
     const phone=f.rp.value.trim(),pw=f.rw.value,last8=x=>String(x).replace(/\D/g,'').slice(-8);
     let card=oldCard;
