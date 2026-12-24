@@ -614,7 +614,7 @@ function openP(id){
   document.querySelectorAll('.sz').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('.sz').forEach(x=>x.classList.remove('on'));b.classList.add('on');curSize=b.dataset.s;
     const s=p.sizes.find(z=>z.size===curSize),st=$('stat');
-    st.className='stat '+(s.status==='instock'?'ok':'warn');st.textContent=s.status==='instock'?'Առկա է':PRE;$('addBtn').disabled=false});
+    st.className='stat '+(s.status==='instock'?'ok':'warn');st.innerHTML=s.status==='instock'?'Առկա է':PRE();$('addBtn').disabled=false});
   $('addBtn').onclick=()=>{addCart(p.id,curSize);closeP();openCart()};
   $('pm').classList.remove('hidden');
 }
@@ -631,7 +631,7 @@ function renderCart(){
   const total=cart.reduce((a,c)=>a+line(c).p.price*c.qty,0);
   $('dBody').innerHTML=cart.map((c,i)=>{const {p,s}=line(c);return `<div class="ci"><div class="ph" ${bg((p.images||[])[0])}></div><div class="in">
     <b>${esc(p.name)}</b><div class="muted">Չափս՝ ${esc(c.size)} · ${money(p.price)}</div>
-    <div class="badge ${s.status==='instock'?'ok':'warn'}" style="margin-top:4px">${s.status==='instock'?'Առկա է':'Պատվերով՝ 7–12 օրում'}</div>
+    <div class="badge ${s.status==='instock'?'ok':'warn'}" style="margin-top:4px">${s.status==='instock'?'Առկա է':`Պատվերով՝ 7–12 օրում<br><small style="display:block;margin-top:4px">Եթե պատվիրեք հիմա՝ մոտավոր կհասնի ${deliveryEstimate()}</small>`}</div>
     <div class="qty"><button onclick="chq(${i},-1)">−</button><span>${c.qty}</span><button onclick="chq(${i},1)">+</button><button style="margin-left:10px;width:auto;padding:0 8px" onclick="rm(${i})">Հեռացնել</button></div></div></div>`}).join('')
    +`<div class="tot"><span>Ընդամենը</span><span>${money(total)}</span></div><div id="cartCard"></div><button class="btn" style="width:100%" onclick="checkout()">Շարունակել</button>`;
   // Քարտի մնացորդը և վերջնական գումարը՝ անմիջապես զամբյուղում
@@ -715,7 +715,7 @@ function checkout(){
     const dsc=disc(),use=cardUse();
     const grand=total-dsc-use+(hp?hpPrice:0);
     const id='M'+Date.now().toString().slice(-7);
-    const items=cart.map(c=>{const {p,s}=line(c);return `• ${p.name} — չափս ${c.size} — ${c.qty} × ${p.price} ֏ — ${s.status==='instock'?'ԱՌԿԱ Է':'ՊԱՏՎԵՐՈՎ (7–12 օր)'}`}).join('\n');
+    const items=cart.map(c=>{const {p,s}=line(c);return `• ${p.name} — չափս ${c.size} — ${c.qty} × ${p.price} ֏ — ${s.status==='instock'?'ԱՌԿԱ Է':`ՊԱՏՎԵՐՈՎ (7–12 օր, մոտավոր՝ ${deliveryEstimate()})`}`}).join('\n');
     const msg=`Պատվեր ${id}\n\nՀաճախորդ՝ ${f.name.value}\nՀեռախոս՝ ${f.phone.value}\nԷլ. փոստ՝ ${profile.email}\nՍտացված պատվերներ (հավատարմություն)՝ ${loy.n}\nՔարտի մնացորդ մինչ այս պատվերը՝ ${loy.b} ֏\nՔարտի կոդ՝ ${profile.card}\n\nԱռաքում՝ ${hp?'ՀայՓոստի բաժանմունք ('+hpPrice+' ֏)':'Yandex առաքում (գինը կճշտվի ըստ հասցեի)'}\n${f.city.value}, ${f.detail.value}\n\n${items}\n\nԱպրանքներ՝ ${total} ֏\n${dsc?`ԶԵՂՉ ${loy.percent}%՝ −${dsc} ֏ (${loy.n} ստացված պատվերից հետո)\n`:''}${use?`ՔԱՐՏԻՑ ՕԳՏԱԳՈՐԾՎԱԾ՝ −${use} ֏ (հանել հաճախորդի քարտից ադմինում, պատվեր ${id})\n`:''}Առաքում՝ ${hp?hpPrice+' ֏':'կճշտվի'}\nԸնդամենը՝ ${grand} ֏${hp?'':' + առաքում'}\nՎճարում՝ ${pay?pay.label:''}\n${f.note.value?'Նշում՝ '+f.note.value+'\n':''}`;
     try{
       await sendMail('Mclothes — նոր պատվեր '+id,f.name.value,profile.email,msg);
