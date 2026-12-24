@@ -573,7 +573,7 @@ window.MC_SEASONAL_THEMES = {
  const ribbon=document.querySelector(".holiday-ribbon");
  if(ribbon) ribbon.innerHTML='<span class="ribbon-star">✧</span><span>'+t.label+'</span><i>·</i><span>M CLOTHES</span><i>·</i><span>EST. IN STYLE</span><span class="ribbon-star">✧</span>';
 })();
-const esc=const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const money=n=>Number(n).toLocaleString('hy-AM')+' ֏';
 const deliveryEstimate=()=>{
