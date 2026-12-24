@@ -449,13 +449,13 @@ const loyHtml=l=>`<div class="stat ok">Քարտի մնացորդ՝ <b>${money(l.
 const cardHtml=(l,name,cardCode)=>`<div class="mcard"><div class="mc-top"><span>Mclothes</span><span>քարտ</span></div>
   <div class="mc-name">${esc(name)}</div>
   <div class="mc-code-label">ՔԱՐՏԻ ՀԱՄԱՐ</div>
-  <div class="mc-code-row"><strong class="mc-code">${String(cardCode||'').toUpperCase().replace(/(.{4})/g,'$1 ').trim()}</strong>
-    <button type="button" class="mc-copy" onclick="copyCardCode('${esc(cardCode||'')}')">Պատճենել ⧉</button></div>
+  <div class="mc-code-row"><strong class="mc-code">${cardShortNumber(cardCode)}</strong></div>
   <div class="mc-qr-wrap"><div id="mcCardQr" class="mc-qr"></div><small>Ցույց տվեք այս QR կոդը խանութի ադմինին՝ քարտը գտնելու համար։</small></div>
   <div class="mc-bal">${money(l.b)}</div><div class="mc-sub">Քարտի մնացորդ · Ստացված պատվերներ՝ ${l.n}</div></div>
   ${l.reserved?`<div class="stat warn">Պատվերում օգտագործված ${money(l.reserved)}-ը կհանվի քարտից պատվերը հաստատելուց հետո։ Հասանելի մնացորդը՝ ${money(l.b)}։</div>`:''}
   <p class="muted">Ամեն ստացված պատվերից քարտին կուտակվում է ${money(l.cashback)}։ Կուտակվածը կարող եք օգտագործել հաջորդ պատվերների վճարման համար՝ պատվերի գնի մինչև ${l.maxShare}%-ը։</p>
   ${loyLine(l)?`<div class="stat ok">${loyLine(l)}</div>`:''}`;
+function cardShortNumber(code){const hex=String(code||'').toLowerCase().replace(/[^0-9a-f]/g,'');if(hex.length!==32)return '------';return String(parseInt(hex.slice(-8),16)%1000000).padStart(6,'0');}
 function renderCardQR(code){const el=document.getElementById('mcCardQr');if(!el||!code)return;el.innerHTML='';if(!window.QRCode){setTimeout(()=>renderCardQR(code),250);return}new QRCode(el,{text:String(code).toLowerCase(),width:100,height:100,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
 async function copyCardCode(code){
   if(!code){toast('Քարտի համարը հասանելի չէ');return}
