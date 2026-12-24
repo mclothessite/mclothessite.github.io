@@ -387,7 +387,7 @@ const money=n=>Number(n).toLocaleString('hy-AM')+' ֏';
 const deliveryEstimate=()=>{
   const now=new Date(),from=new Date(now),to=new Date(now);
   from.setDate(from.getDate()+7);to.setDate(to.getDate()+12);
-  const fmt=d=>new Intl.DateTimeFormat('hy-AM',{day:'numeric',month:'long'}).format(d);
+  const fmt=d=>new Intl.DateTimeFormat('hy-AM',{day:'numeric',month:'long',year:'numeric'}).format(d);
   return fmt(from)+'–'+fmt(to);
 };
 const PRE=()=> 'Պատվերով՝ 7–12 օրում ՀՀ-ում։ Եթե պատվիրեք հիմա՝ մոտավոր կհասնի '+deliveryEstimate()+'.';
