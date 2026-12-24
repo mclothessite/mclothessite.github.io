@@ -32,6 +32,7 @@
 .setbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
 .note{background:#fdf0dc;color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
 </style>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 </head>
 <body>
 <div id="loginView" class="login">
@@ -266,7 +267,8 @@ async function vLoyal(){
   const norm=v=>v&&typeof v==='object'?{n:Number(v.n)||0,b:Number(v.b)||0,u:Array.isArray(v.u)?v.u:[]}:{n:Number(v)||0,b:0,u:[]};
   $('view').innerHTML=`<h2 style="margin-top:0">Հաճախորդի քարտ</h2>
   <p class="muted">Երբ պատվերը <b>հասնում է</b> հաճախորդին, մուտքագրեք նրա քարտի կոդը (գրված է պատվերի նամակում) և սեղմեք «+1 ստացված պատվեր». քարտին ավելանում է ${cb} ֏։ Եթե պատվերի նամակում գրված է «ՔԱՐՏԻՑ ՕԳՏԱԳՈՐԾՎԱԾ՝ −X ֏, պատվեր M1234567», պատվերը հաստատելիս սեղմեք «Հանել քարտից», գրեք X գումարը **և պատվերի համարը**՝ այդ դեպքում հաճախորդի մոտ այդ գումարի «պահումը» կվերանա։ Հաճախորդը կարող է քարտից վճարել պատվերի մինչև ${share}%-ը։ Repository-ում պահվում են միայն ծածկագրված քարտի կոդեր (հեռախոս + հաճախորդի գաղտնաբառ), առանց համարների։ Պայմանները փոխվում են «Կարգավորումներ»-ում։</p>
-  <form id="lyf" class="row" style="align-items:flex-end"><div><label>Հաճախորդի քարտի կոդ (պատճենեք պատվերի կամ գրանցման նամակից)</label><input id="ly_p" required maxlength="40" placeholder="32 նիշանոց կոդ" style="font-family:monospace"></div><div style="flex:0"><button class="btn">Ստուգել</button></div></form>
+  <div class="row" style="align-items:flex-end"><div><label>Հաճախորդի քարտի կոդ</label><input id="ly_p" maxlength="40" placeholder="Սկանավորեք կամ գրեք 32 նիշանոց կոդը" style="font-family:monospace"></div><div style="flex:0"><button class="btn" type="button" id="ly_scan">Սկանավորել QR-ը</button></div><div style="flex:0"><button class="btn ghost" type="button" id="ly_check">Ստուգել</button></div></div>
+  <div id="ly_reader" style="display:none;max-width:420px;margin-top:12px"></div><button class="btn ghost small" type="button" id="ly_stop" style="display:none;margin-top:8px">Փակել սկանավորումը</button>
   <div id="lyres" style="margin-top:14px"></div>`;
   async function showLy(){
     const k=($('ly_p').value||'').trim().toLowerCase();if(!/^[0-9a-f]{32}$/.test(k)){toast('Կոդը 32 նիշանոց է (թվեր և a–f տառեր). պատճենեք այն նամակից');return}
@@ -281,7 +283,12 @@ async function vLoyal(){
     $('ly_plus').onclick=()=>chg(1,cb);$('ly_minus').onclick=()=>chg(-1,-cb);
     $('ly_sub').onclick=()=>{const a=amt();if(a){if(a>b&&!confirm('Գումարը մեծ է քարտի մնացորդից ('+b+' ֏)։ Մնացորդը կդառնա 0։ Շարունակե՞լ։'))return;chg(0,-a,($('ly_o').value||'').trim().toUpperCase())}};
     $('ly_add').onclick=()=>{const a=amt();if(a)chg(0,a)}}
-  $('lyf').onsubmit=e=>{e.preventDefault();showLy().catch(err=>toast(err.message))};
+  async function stopScan(){try{if(window.mcLoyaltyScanner){if(window.mcLoyaltyScanner.isScanning)await window.mcLoyaltyScanner.stop();window.mcLoyaltyScanner.clear();window.mcLoyaltyScanner=null}}catch(e){}$('ly_reader').style.display='none';$('ly_stop').style.display='none';$('ly_scan').disabled=false}
+  $('ly_scan').onclick=async()=>{if(!window.Html5Qrcode){toast('Սկաների գրադարանը չի բեռնվել. թարմացրեք էջը');return}const box=$('ly_reader');box.style.display='block';$('ly_stop').style.display='inline-block';$('ly_scan').disabled=true;try{window.mcLoyaltyScanner=new Html5Qrcode('ly_reader');await window.mcLoyaltyScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},async decoded=>{const code=String(decoded||'').trim().toLowerCase();if(!/^[0-9a-f]{32}$/.test(code)){toast('Սա Mclothes քարտի QR կոդը չէ');return}$('ly_p').value=code;await stopScan();await showLy()})}catch(err){await stopScan();toast('Տեսախցիկը չմիացավ. թույլատրեք camera access-ը և փորձեք HTTPS էջում')}};
+  $('ly_stop').onclick=stopScan;
+  $('ly_check').onclick=()=>showLy().catch(err=>toast(err.message));
+  $('ly_p').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();showLy().catch(err=>toast(err.message))}});
+  $('lyf')?.addEventListener('submit',e=>e.preventDefault());
 }
 
 // ---------- Կարգավորումներ ----------
