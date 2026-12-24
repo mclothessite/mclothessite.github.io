@@ -556,6 +556,12 @@ html:not([data-season="winter"]) body:after{display:none!important}
   <div class="drawer"><div class="hd"><span id="dTitle">Զամբյուղ</span><button class="btn ghost small" onclick="closeCart()">✕</button></div><div class="bd" id="dBody"></div></div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+const MC_FIREBASE_CONFIG={apiKey:"AIzaSyDY6hLYYkmFlyn7ou-1oPwo5cyqUA6OW-w",authDomain:"mclothes-d26b9.firebaseapp.com",projectId:"mclothes-d26b9",storageBucket:"mclothes-d26b9.firebasestorage.app",messagingSenderId:"49661076723",appId:"1:49661076723:web:b16540ecb353807e270386",measurementId:"G-F4G6GJQHBH"};
+firebase.initializeApp(MC_FIREBASE_CONFIG);window.mcAuth=firebase.auth();
+</script>
 <script>
 /* Seasonal palette controller: update these tokens to refresh the storefront without changing its structure. */
 window.MC_SEASONAL_THEMES = {
@@ -620,12 +626,8 @@ let profile=null;try{profile=JSON.parse(localStorage.getItem('mc_profile')||'nul
 // Ստացված պատվերների քանակը ադմինը գրանցում է loyalty.json-ում՝ հեռախոսի hash-ով (հեռախոսը բաց չի պահվում)
 let loyData={};
 const loyCfg=()=>({every:7,cashback:100,maxShare:50,...(cfg.loyalty||{}),percent:0}); // 10% զեղչը անջատված է (percent:0)
-// Քարտի կոդ = hash(հեռախոս + գաղտնաբառ). Առանց գաղտնաբառի ուրիշը չի կարող հաշվել Ձեր քարտի կոդը
-async function cardKey(phone,pw){
-  const d=String(phone).replace(/\D/g,'').slice(-8);if(d.length<6||!pw)return '';
-  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(d+'|'+pw),'PBKDF2',false,['deriveBits']);
-  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('mclothes-card-v2'),iterations:100000,hash:'SHA-256'},km,128));
-  return [...bits].map(b=>b.toString(16).padStart(2,'0')).join('')}
+// Քարտի կոդը կապվում է Firebase UID-ին. առանձին քարտային գաղտնաբառ պետք չէ։
+async function cardKey(uid){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mclothes-loyalty-v1|'+String(uid)));return [...new Uint8Array(h)].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('')}
 async function loyaltyOf(cardId){
   let n=0,b=0,u=[],k='';
   try{k=String(cardId||'');const v=k?loyData[k]:0;
@@ -703,31 +705,41 @@ function showTrack(prefill){
 }
 
 function showRegister(next){
-  $('drawerWrap').classList.remove('hidden');$('dTitle').textContent=profile?'Իմ հաշիվը':'Գրանցում';
-  const p=profile||{};
-  $('dBody').innerHTML=`<div id="loyBox"></div><form id="rgf"><p class="muted">Գրանցվեք մեկ անգամ՝ հաջորդ պատվերների ժամանակ տվյալները ինքնաբերաբար կլրացվեն։</p>
-   <label>Անուն Ազգանուն *</label><input name="rn" required maxlength="80" value="${esc(p.name)}">
-   <label>Էլ. փոստ *</label><input name="re" type="email" required maxlength="120" value="${esc(p.email)}">
-   <label>Հեռախոսահամար *</label><input name="rp" type="tel" required maxlength="30" value="${esc(p.phone)}" placeholder="+374 ...">
-   <label>Քաղաք / համայնք *</label><input name="rc" required maxlength="60" value="${esc(p.city)}">
-   <label>Հասցե (փողոց, տուն, բնակարան) *</label><input name="ra" required maxlength="200" value="${esc(p.address)}">
-   <label>Գաղտնաբառ՝ քարտի պաշտպանության համար * (առնվազն 4 նիշ)</label><input name="rw" type="password" minlength="4" maxlength="40" autocomplete="new-password" ${p.card?'':'required'} placeholder="${p.card?'Թողեք դատարկ՝ չփոխելու համար':''}">
-   <p class="muted">Գաղտնաբառը պաշտպանում է Ձեր քարտը. առանց դրա ուրիշը, նույնիսկ իմանալով Ձեր հեռախոսը, չի կարող տեսնել կամ օգտագործել քարտի գումարը։ Գրի առեք այն. մեկ այլ սարքից մուտք գործելու համար նույն հեռախոսով և գաղտնաբառով նորից գրանցվեք։ Եթե մոռացել եք, գրեք մեզ։</p>
-   <br><button class="btn" style="width:100%">${next?'Գրանցվել և շարունակել':'Պահպանել'}</button></form>`;
-  if(profile&&profile.card)loyaltyOf(profile.card).then(l=>{const b=$('loyBox');if(b){b.innerHTML=cardHtml(l,profile.name,profile.card);renderCardQR(profile.card)}});
-  $('rgf').onsubmit=async e=>{e.preventDefault();const f=e.target,isNew=!profile,oldCard=profile&&profile.card;
-    const phone=f.rp.value.trim(),pw=f.rw.value,last8=x=>String(x).replace(/\D/g,'').slice(-8);
-    let card=oldCard;
-    if(!card||!profile||last8(profile.phone)!==last8(phone)||pw){
-      if(pw.length<4){toast('Գաղտնաբառը պետք է լինի առնվազն 4 նիշ');return}
-      card=await cardKey(phone,pw);if(!card){toast('Ստուգեք հեռախոսահամարը');return}}
-    profile={name:f.rn.value.trim(),email:f.re.value.trim(),phone,city:f.rc.value.trim(),address:f.ra.value.trim(),card};
-    try{localStorage.setItem('mc_profile',JSON.stringify(profile))}catch(err){}
-    syncRegBtn();
-    if(true)sendMail(isNew?'Mclothes — նոր գրանցում':card!==oldCard?'Mclothes — քարտի կոդը փոխվել է':'Mclothes — հաճախորդը թարմացրեց տվյալները',profile.name,profile.email,`${isNew?'Նոր հաճախորդ':card!==oldCard?'Հաճախորդը փոխել է գաղտնաբառը/հեռախոսը (նոր քարտի կոդ)':'Հաճախորդը թարմացրել է տվյալները'}\n\nԱնուն՝ ${profile.name}\nԷլ. փոստ՝ ${profile.email}\nՀեռախոս՝ ${profile.phone}\nՀասցե՝ ${profile.city}, ${profile.address}\nՔարտի կոդ՝ ${card}${isNew?'':'\n(Հին քարտի մնացորդը փոխանցելու համար ադմինի «Քարտ» ներդիրում ավելացրեք այն նոր կոդին)'}`).catch(()=>{});
-    if(next)next();else{closeCart();toast('Տվյալները պահպանվեցին')}};
+  $('drawerWrap').classList.remove('hidden');const p=profile||{},user=window.mcAuth.currentUser;
+  $('dTitle').textContent=user&&user.emailVerified?'Իմ հաշիվը':'Մուտք / Գրանցում';
+  if(user&&!user.emailVerified){
+    $('dBody').innerHTML='<div class="stat warn">Հաստատեք ձեր էլ․ փոստը՝ '+esc(user.email)+'. Բացեք ստացած նամակը և սեղմեք հաստատման հղումը։</div><button class="btn" id="resendVerify" style="width:100%">Նորից ուղարկել հաստատման նամակը</button><button class="btn ghost" id="checkVerify" style="width:100%;margin-top:8px">Արդեն հաստատել եմ</button><button class="btn ghost" id="signOutUnverified" style="width:100%;margin-top:8px">Դուրս գալ</button>';
+    $('resendVerify').onclick=()=>user.sendEmailVerification().then(()=>toast('Հաստատման նամակն ուղարկվեց')).catch(e=>toast(mcAuthError(e)));
+    $('checkVerify').onclick=async()=>{await user.reload();if(user.emailVerified){await window.mcAuth.signOut();toast('Հաստատումը ստուգվեց։ Այժմ մուտք գործեք։');showRegister(next)}else toast('Էլ․ փոստը դեռ հաստատված չէ')};
+    $('signOutUnverified').onclick=()=>window.mcAuth.signOut().then(()=>showRegister(next));return;
+  }
+  if(user&&user.emailVerified){
+    $('dBody').innerHTML='<div class="stat ok">Մուտք եք գործել որպես '+esc(user.email)+'</div><p><b>'+esc(profile&&profile.name||user.displayName||'Mclothes հաճախորդ')+'</b></p><div id="loyBox"></div><button class="btn ghost" id="signOut" style="width:100%">Դուրս գալ</button>';
+    if(profile&&profile.card)loyaltyOf(profile.card).then(l=>{const b=$('loyBox');if(b){b.innerHTML=cardHtml(l,profile.name,profile.card);renderCardQR(profile.card)}});
+    $('signOut').onclick=async()=>{await window.mcAuth.signOut();localStorage.removeItem('mc_profile');profile=null;syncRegBtn();showRegister()};return;
+  }
+  $('dBody').innerHTML='<div id="authError" class="muted" style="color:var(--bad);margin-bottom:8px"></div><form id="rgf"><p class="muted">Գրանցվեք էլ․ փոստով կամ Google-ով։ Էլ․ փոստը հաստատելուց հետո կարող եք պատվեր կատարել։</p><label>Անուն Ազգանուն</label><input name="rn" maxlength="80" value="'+esc(p.name||'')+'" autocomplete="name"><label>Էլ․ փոստ *</label><input name="re" type="email" required maxlength="120" value="'+esc(p.email||'')+'" autocomplete="email"><label>Գաղտնաբառ *</label><input name="rw" type="password" required minlength="6" maxlength="80" autocomplete="new-password"><button class="btn" style="width:100%">Գրանցվել / Մուտք գործել</button></form><button class="btn ghost" id="googleSignIn" style="width:100%;margin-top:9px">Շարունակել Google-ով</button><p class="muted" style="font-size:12px">Եթե հաշիվ արդեն կա, մուտք գործեք նույն գաղտնաբառով։ Հեռախոսահամարն ու հասցեն կպահանջվեն միայն պատվերի ժամանակ։</p>';
+  $('rgf').onsubmit=async e=>{
+    e.preventDefault();const f=e.target,mail=f.re.value.trim(),pw=f.rw.value,name=f.rn.value.trim();$('authError').textContent='';
+    try{
+      let cred;
+      try{cred=await window.mcAuth.createUserWithEmailAndPassword(mail,pw);if(name)await cred.user.updateProfile({displayName:name});await cred.user.sendEmailVerification();await window.mcAuth.signOut();toast('Հաստատման նամակն ուղարկվեց։ Ստուգեք էլ․ փոստը։');showRegister(next);return}
+      catch(createErr){if(createErr.code!=='auth/email-already-in-use')throw createErr}
+      cred=await window.mcAuth.signInWithEmailAndPassword(mail,pw);await cred.user.reload();
+      if(!cred.user.emailVerified){await cred.user.sendEmailVerification().catch(()=>{});await window.mcAuth.signOut();toast('Նախ հաստատեք էլ․ փոստը։ Նամակն ուղարկվել է։');showRegister(next);return}
+      if(name&&!cred.user.displayName)await cred.user.updateProfile({displayName:name});await mcSetProfile(cred.user);showRegister(next);if(next){closeCart();next()}
+    }catch(err){$('authError').textContent=mcAuthError(err)}
+  };
+  $('googleSignIn').onclick=async()=>{try{const provider=new firebase.auth.GoogleAuthProvider(),cred=await window.mcAuth.signInWithPopup(provider);await mcSetProfile(cred.user);showRegister(next);if(next){closeCart();next()}}catch(err){$('authError').textContent=mcAuthError(err)}};
 }
-
+function mcAuthError(e){const m={'auth/invalid-email':'Էլ․ փոստի հասցեն սխալ է։','auth/weak-password':'Գաղտնաբառը պետք է ունենա առնվազն 6 նիշ։','auth/wrong-password':'Գաղտնաբառը սխալ է։','auth/invalid-credential':'Էլ․ փոստը կամ գաղտնաբառը սխալ է։','auth/popup-closed-by-user':'Google մուտքը փակվեց։','auth/unauthorized-domain':'Դոմենը Firebase-ում թույլատրված չէ։'};return m[e.code]||e.message||'Չհաջողվեց մուտք գործել։'}
+async function mcSetProfile(user){
+  if(!user||!user.emailVerified)return;let old=null;try{old=JSON.parse(localStorage.getItem('mc_profile')||'null')}catch(e){}
+  const card=old&&old.email===user.email&&old.card?old.card:await cardKey(user.uid);
+  profile={name:user.displayName||old&&old.name||'',email:user.email||'',phone:'',city:'',address:'',card};
+  try{localStorage.setItem('mc_profile',JSON.stringify(profile))}catch(e){}syncRegBtn();
+}
+window.mcAuth.onAuthStateChanged(async user=>{if(user){await user.reload().catch(()=>{});if(user.emailVerified)await mcSetProfile(user);else{profile=null;syncRegBtn()}}else{profile=null;syncRegBtn()}});
 async function getJSON(f,fb){try{const r=await fetch(f+'?t='+Date.now());if(!r.ok)throw 0;return await r.json()}catch(e){return fb}}
 async function load(){
   [products,cfg,loyData]=await Promise.all([getJSON('products.json',[]),getJSON('config.json',DEF_CFG),getJSON('loyalty.json',{})]);
@@ -834,7 +846,7 @@ function chq(i,d){cart[i].qty=Math.max(1,Math.min(20,cart[i].qty+d));saveCart();
 function rm(i){cart.splice(i,1);saveCart();renderCart()}
 
 function checkout(){
-  if(!profile||!profile.card){showRegister(checkout);return}
+  if(!window.mcAuth.currentUser||!window.mcAuth.currentUser.emailVerified||!profile||!profile.card){showRegister(checkout);return}
   $('dTitle').textContent='Պատվերի ձևակերպում';
   const total=cart.reduce((a,c)=>a+line(c).p.price*c.qty,0);
   const hasPre=cart.some(c=>line(c).s.status==='preorder');
