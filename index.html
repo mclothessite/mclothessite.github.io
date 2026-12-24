@@ -329,6 +329,132 @@ main,section,.hero-copy,.perks,.collection-head,.shop-tools,.drawer,.modal,.over
 @keyframes orderSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.order-spinner{animation-duration:1.8s}}
 .mc-qr-wrap{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}.mc-qr{width:112px;height:112px;padding:6px;background:#fff;border-radius:8px;flex:none}.mc-qr img{display:none!important}.mc-qr canvas{display:block!important;width:100%!important;height:100%!important}.mc-qr-wrap small{max-width:190px;line-height:1.5;opacity:.8}
+
+/* Mclothes seasonal design system — winter 2026/27 */
+:root{
+ --season-ink:#172432;--season-accent:#789bb8;--season-soft:#eaf2f8;--season-line:#dce6ee;
+ --bg:#f7f9fb;--card:#fff;--ink:#172432;--mute:#687987;--line:#dce6ee;--accent:#789bb8;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:linear-gradient(180deg,#f8fbfd 0%,#f2f6fa 100%)!important;color:#172432!important;font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans Armenian",sans-serif;line-height:1.55}
+header{background:rgba(250,253,255,.92)!important;color:#172432!important;border-bottom:1px solid #dce6ee!important;box-shadow:0 8px 28px rgba(27,48,68,.06)!important;backdrop-filter:blur(16px)}
+header .bar{max-width:1240px;min-height:72px;padding:12px 22px}
+header .brand{font-family:Georgia,serif;color:#172432!important;text-shadow:none!important;letter-spacing:2px}
+header .brand-logo{background:#fff;border:1px solid #dce6ee;box-shadow:0 4px 14px rgba(30,57,80,.08)}
+header .bar>span{gap:8px}
+header .btn.ghost{background:rgba(255,255,255,.7)!important;color:#263d50!important;border:1px solid #d7e3ec!important}
+header .btn.ghost:hover{background:#eaf2f8!important;border-color:#9bb6ca!important}
+header .btn:not(.ghost){background:#20384d!important;color:#fff!important;border:1px solid #20384d!important;box-shadow:0 5px 14px rgba(32,56,77,.13)!important}
+header .cnt{background:#dceaf4!important;color:#20384d!important}
+.holiday-ribbon{min-height:34px;background:#eaf2f8!important;color:#526c80!important;border:0!important;border-bottom:1px solid #dce6ee!important;font-size:9px;letter-spacing:.16em;padding:8px 14px}
+.holiday-ribbon i,.ribbon-star{color:#8aa9c1!important}
+main{max-width:1240px;padding:22px 22px 100px}
+main:before{display:none!important;content:none!important}
+.hero.winter-hero{display:grid;grid-template-columns:1.03fr .97fr;min-height:480px;margin:12px 0 30px;border:1px solid #dce6ee;border-radius:8px!important;overflow:hidden;background:#fff!important;box-shadow:0 18px 48px rgba(36,62,84,.08)!important}
+.winter-hero .hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(30px,5vw,68px);background:linear-gradient(145deg,#fff 0%,#f0f6fa 100%)!important;color:#172432!important}
+.winter-hero .hero-brand-lockup{margin:0 0 27px;gap:13px}
+.winter-hero .hero-logo-frame{width:74px;height:62px;padding:5px;border:1px solid #d8e4ec;border-radius:4px;background:#fff;box-shadow:0 6px 18px rgba(40,66,86,.08)}
+.winter-hero .hero-logo-frame:before{display:none}
+.winter-hero .hero-brand-caption{gap:6px;color:#6d879a!important;font-size:9px;letter-spacing:.19em}
+.winter-hero .hero-brand-caption i{background:#b9cbd9;width:32px}
+.winter-hero .hero-kicker,.winter-hero .hero-dot{color:#789bb8!important}
+.winter-hero .hero-dot{background:#789bb8!important;box-shadow:0 0 0 4px #e6f0f6}
+.winter-hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(46px,5.8vw,76px);font-weight:400;line-height:.99;letter-spacing:-.055em;color:#172432!important;margin:20px 0 17px}
+.winter-hero h1 em{font-weight:400;color:#789bb8!important}
+.winter-hero .hero-desc{max-width:390px;color:#647687!important;font-size:14px;line-height:1.9;margin-bottom:24px}
+.winter-hero .hero-primary{background:#20384d!important;color:#fff!important;border:1px solid #20384d!important;border-radius:3px!important;padding:13px 18px!important;box-shadow:none!important;text-decoration:none}
+.winter-hero .hero-primary:hover{background:#36556e!important;transform:translateY(-2px)}
+.winter-hero .hero-secondary{background:transparent!important;color:#29445a!important;border:1px solid #cbdbe6!important;border-radius:3px!important;padding:12px 17px!important}
+.winter-hero .hero-note{margin-top:24px;color:#718596!important;font-size:11px}
+.winter-hero .hero-note span{color:#8eacc2!important}
+.winter-visual{position:relative;display:grid;place-items:center;min-height:480px;overflow:hidden;background:radial-gradient(ellipse at 52% 44%,#fff 0%,#e7f0f6 38%,#cbdce8 100%)!important}
+.winter-window{position:absolute;inset:8% 12%;border:1px solid rgba(255,255,255,.9);outline:1px solid rgba(126,158,181,.2);outline-offset:9px;background:linear-gradient(90deg,transparent 49.8%,rgba(255,255,255,.55) 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.8%,rgba(255,255,255,.55) 50%,transparent 50.3%);opacity:.8}
+.winter-orbit{position:absolute;border:1px solid rgba(255,255,255,.82);border-radius:50%;width:min(58vw,390px);aspect-ratio:1;box-shadow:0 0 70px rgba(255,255,255,.35),inset 0 0 50px rgba(255,255,255,.22)}
+.winter-orbit-two{width:min(42vw,280px);border-color:rgba(255,255,255,.6);transform:rotate(35deg) scaleX(.7)}
+.winter-snowflake{position:relative;z-index:1;font-family:Georgia,serif;font-size:clamp(120px,19vw,235px);font-weight:200;line-height:1;color:rgba(255,255,255,.88);text-shadow:0 12px 50px rgba(83,121,151,.18);animation:winterDrift 9s ease-in-out infinite}
+.winter-visual-caption{position:absolute;left:25px;right:25px;bottom:22px;display:flex;justify-content:space-between;gap:10px;color:#607d93;font-size:8px;font-weight:700;letter-spacing:.17em}
+.winter-visual-mark{position:absolute;top:24px;right:28px;color:rgba(255,255,255,.85);font:italic 28px Georgia,serif}
+@keyframes winterDrift{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+.perks{border-color:#dce6ee!important;margin-bottom:52px!important}
+.perks b{color:#263e52}.perks small{color:#8192a0}
+.perk-icon{color:#789bb8!important}
+.collection-head h2{color:#172432!important;font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
+.section-kicker,.collection-side{color:#7892a7!important}
+.chips{scrollbar-width:none}
+.chip{background:#fff!important;color:#52697b!important;border:1px solid #dce6ee!important;border-radius:3px!important;transition:background .2s,border-color .2s,transform .2s}
+.chip:hover{border-color:#9cb6c9!important;transform:translateY(-1px)}
+.chip.on{background:#20384d!important;color:#fff!important;border-color:#20384d!important}
+.shop-tools{border-color:#dce6ee!important}
+.shop-search{background:#fff!important;border-color:#dce6ee!important;border-radius:4px!important}
+.shop-search:focus-within{border-color:#8eabc1!important;box-shadow:0 0 0 3px rgba(120,155,184,.12)!important}
+.shop-search>span{color:#789bb8!important}
+.shop-search input,.shop-controls select{background:transparent!important;color:#263e52!important}
+.shop-controls select{background:#fff!important;border:1px solid #dce6ee!important;border-radius:3px!important}
+.filter-favs{background:#fff!important;color:#536b7d!important;border-color:#dce6ee!important;border-radius:3px!important}
+.filter-favs.active{background:#20384d!important;color:#fff!important;border-color:#20384d!important}
+.product-card,.card{background:#fff!important;border:1px solid #e1e9ef!important;border-radius:4px!important;box-shadow:0 5px 20px rgba(32,56,77,.045)!important}
+.product-card:hover,.card:hover{box-shadow:0 14px 30px rgba(32,56,77,.10)!important;transform:translateY(-4px)!important}
+.product-card .im{background-color:#edf3f7!important}
+.product-card .tx{background:#fff!important}
+.product-card .nm{color:#263b4e!important}
+.product-card .pr,.card .pr{color:#587b98!important}
+.product-category{color:#8298a9!important}
+.favorite-btn{background:rgba(255,255,255,.94)!important;border-color:rgba(255,255,255,.9)!important;color:#38536a!important}
+.favorite-btn.liked{background:#20384d!important;color:#fff!important;border-color:#20384d!important}
+.product-card .im:before{display:none!important;animation:none!important}
+.product-card .im:after{opacity:0;transition:opacity .3s}
+.product-card:hover .im:after{opacity:.18}
+.btn{border-radius:3px}
+.drawer{background:#fff!important;color:#172432!important;border-left:1px solid #dce6ee!important}
+.drawer .hd{border-color:#e4ebf1!important}
+.drawer .bd{color:#263b4e}
+.modal{background:#fff!important;color:#172432!important;border:1px solid #dce6ee!important}
+.overlay{background:rgba(19,37,52,.38)!important}
+input,select,textarea{background:#fff;color:#263b4e;border-color:#dce6ee}
+.stat.ok{background:#e9f3ed;color:#31624b}.stat.warn{background:#f7f1e5;color:#816536}
+body:after{opacity:.12!important;background-image:radial-gradient(2px 2px at 18px 24px,rgba(255,255,255,.98) 98%,transparent),radial-gradient(1.5px 1.5px at 72px 80px,rgba(120,155,184,.42) 98%,transparent),radial-gradient(1.5px 1.5px at 130px 40px,rgba(255,255,255,.9) 98%,transparent)!important;background-size:180px 190px,240px 230px,280px 210px!important;animation:holidaySnow 32s linear infinite!important}
+.santa-parade{display:none!important}
+@media(max-width:760px){
+ main{padding:12px 13px 80px}
+ .hero.winter-hero{grid-template-columns:1fr;min-height:0;margin:7px 0 22px}
+ .winter-hero .hero-copy{padding:30px 24px 28px}
+ .winter-hero .hero-brand-lockup{margin-bottom:22px}
+ .winter-hero h1{font-size:clamp(47px,12vw,65px);margin:18px 0 14px}
+ .winter-hero .hero-desc{font-size:13px;max-width:330px}
+ .winter-visual{min-height:290px}
+ .winter-orbit{width:min(70vw,280px)}
+ .winter-orbit-two{width:min(52vw,210px)}
+ .winter-snowflake{font-size:clamp(130px,36vw,190px)}
+ .winter-visual-caption{left:17px;right:17px;bottom:17px}
+ .perks{margin-bottom:37px!important;gap:7px;padding:14px 0}
+ .perks>div{gap:6px;justify-content:flex-start}
+ .perk-icon{font-size:16px}
+ .perks b{font-size:10px}.perks small{font-size:9px}
+ .collection-head{align-items:flex-end}
+ .collection-head h2{font-size:25px}
+ .collection-side{font-size:8px}
+ header .bar{min-height:62px;padding:9px 11px}
+ header .brand-logo{width:46px;height:38px}
+ header .bar>span{gap:5px}
+ header .bar .btn.small{font-size:10px;padding:8px 7px}
+ header .bar .btn:not(.ghost){font-size:11px;padding:9px 9px}
+}
+@media(max-width:390px){
+ header .bar{padding-left:8px;padding-right:8px}
+ header .bar>span{gap:4px}
+ header .bar .btn.small{font-size:9px;padding:7px 5px}
+ header .bar .btn:not(.ghost){font-size:10px;padding:8px 7px}
+ .winter-hero .hero-copy{padding:27px 19px}
+ .winter-hero .hero-brand-caption{font-size:8px}
+ .perks small{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .winter-snowflake{animation:none}
+ body:after{animation:none!important}
+ .winter-hero .hero-primary,.product-card,.chip{transition:none!important}
+}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
@@ -342,6 +468,30 @@ main,section,.hero-copy,.perks,.collection-head,.shop-tools,.drawer,.modal,.over
 </div>
 <main>
   
+  <section class="hero winter-hero" aria-label="Mclothes ձմեռային հավաքածու">
+    <div class="hero-copy">
+      <div class="hero-brand-lockup">
+        <div class="hero-logo-frame"><img src="data:image/webp;base64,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" alt="Mclothes"></div>
+        <div class="hero-brand-caption"><span>M CLOTHES</span><i></i><span>WINTER EDITION · 2026/27</span></div>
+      </div>
+      <span class="hero-kicker"><span class="hero-dot"></span> ՁՄԵՌԱՅԻՆ ՀԱՎԱՔԱԾՈՒ</span>
+      <h1>Ձմեռը՝<br><em>քո ոճով։</em></h1>
+      <p class="hero-desc">Բացահայտիր սեզոնի ընտրված հագուստը։ Մաքուր գծեր, հարմարավետություն և ոճ՝ ամեն օրվա համար։</p>
+      <div class="hero-actions">
+        <a class="btn hero-primary" href="#grid">Դիտել հավաքածուն <span aria-hidden="true">↗</span></a>
+        <button class="btn ghost hero-secondary" type="button" onclick="showRegister()">Իմ հաշիվը</button>
+      </div>
+      <p class="hero-note"><span>✧</span> Առաքում ամբողջ Հայաստանում</p>
+    </div>
+    <div class="hero-visual winter-visual" aria-hidden="true">
+      <div class="winter-window"></div>
+      <div class="winter-orbit winter-orbit-one"></div>
+      <div class="winter-orbit winter-orbit-two"></div>
+      <div class="winter-snowflake">✳</div>
+      <div class="winter-visual-caption"><span>THE WINTER EDIT</span><span>№ 01 — 2026/27</span></div>
+      <div class="winter-visual-mark">M.</div>
+    </div>
+  </section>
   <div class="perks" aria-label="Խանութի առավելությունները">
     <div><span class="perk-icon">✳</span><span><b>Ընտրված ոճ</b><small>Ամեն օրվա համար</small></span></div>
     <div><span class="perk-icon">↗</span><span><b>Առաքում ՀՀ-ում</b><small>ՀայՓոստ կամ Yandex</small></span></div>
@@ -381,6 +531,23 @@ main,section,.hero-copy,.perks,.collection-head,.shop-tools,.drawer,.modal,.over
 </div>
 
 <script>
+/* Seasonal palette controller: winter (Dec–Feb), spring (Mar–May), summer (Jun–Aug), autumn (Sep–Nov). */
+window.MC_SEASONAL_THEMES = {
+ winter:{ink:"#172432",accent:"#789bb8",soft:"#eaf2f8",line:"#dce6ee"},
+ spring:{ink:"#26382f",accent:"#8cae98",soft:"#edf5ef",line:"#dce9df"},
+ summer:{ink:"#243847",accent:"#7eaebd",soft:"#edf6f8",line:"#dcebef"},
+ autumn:{ink:"#3b3028",accent:"#b28a68",soft:"#f5eee7",line:"#e9ddd1"}
+};
+(function applySeasonalTheme(){
+ const month=new Date().getMonth();
+ const season=month===11||month<=1?"winter":month<=4?"spring":month<=7?"summer":"autumn";
+ const t=window.MC_SEASONAL_THEMES[season];
+ document.documentElement.dataset.season=season;
+ document.documentElement.style.setProperty("--season-ink",t.ink);
+ document.documentElement.style.setProperty("--season-accent",t.accent);
+ document.documentElement.style.setProperty("--season-soft",t.soft);
+ document.documentElement.style.setProperty("--season-line",t.line);
+})();
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const money=n=>Number(n).toLocaleString('hy-AM')+' ֏';
@@ -740,6 +907,5 @@ function checkout(){
 }
 load();saveCart();
 </script>
-<div class="santa-parade" aria-hidden="true"><span class="santa-spark">✦</span><span class="santa-sleigh">🛷</span><span class="santa-figure">🎅🏻</span><span class="santa-spark">✧</span></div>
 </body>
 </html>
