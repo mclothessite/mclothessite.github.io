@@ -583,7 +583,7 @@ function renderGrid(){
         <button type="button" class="favorite-btn ${liked?'liked':''}" aria-label="${liked?'Հեռացնել ընտրվածներից':'Ավելացնել ընտրվածներին'}" aria-pressed="${liked}" onclick="toggleFavorite('${esc(p.id)}',event)">${liked?'♥':'♡'}</button>
         <span class="image-view">Դիտել ապրանքը <b>↗</b></span>
       </div>
-      <div class="tx"><div class="product-category">${esc(p.category||'M CLOTHES')}</div><div class="nm">${esc(p.name)}</div><div class="product-bottom"><div class="pr">${money(p.price)}</div><span class="product-arrow" aria-hidden="true">↗</span></div></div>
+      <div class="tx"><div class="product-category">${esc(p.category||'M CLOTHES')}</div><div class="nm">${esc(p.name)}</div>${allPre?`<div style="margin-top:7px;color:#8a6a49;font-size:10px;line-height:1.45">7–12 օրում · Հիմա պատվիրելու դեպքում՝ մոտ. ${deliveryEstimate()}</div>`:'' }<div class="product-bottom"><div class="pr">${money(p.price)}</div><span class="product-arrow" aria-hidden="true">↗</span></div></div>
     </article>`;
   }).join('');
 }
