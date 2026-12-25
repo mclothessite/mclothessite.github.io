@@ -1,5 +1,45 @@
 [
  {
+  "id": "my2v3lzqleee",
+  "createdAt": 1798195378454,
+  "name": "Polo շալվար",
+  "price": 9000,
+  "category": "շալվար",
+  "description": "Polo շալվար baggy",
+  "images": [
+   "images/my2v2skmde8t.jpg",
+   "images/my2v2quj6m3g.jpg",
+   "images/my2v2u3vkxu2.jpg",
+   "images/my2v2vi2kgzl.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "S",
+    "status": "preorder"
+   },
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   },
+   {
+    "size": "3XL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "my0k1mui7m01",
   "createdAt": 1798055878123,
   "name": "Burberry ժակետ",
