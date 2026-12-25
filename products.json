@@ -1,5 +1,31 @@
 [
  {
+  "id": "my39mgp77hgo",
+  "createdAt": 1798219772683,
+  "name": "Baggy շալվար",
+  "price": 11900,
+  "category": "շալվար",
+  "description": "Baggy շալվար,թրենդային",
+  "images": [
+   "images/my39m63s15hn.jpg",
+   "images/my39m8w7jz93.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "my2v3lzqleee",
   "createdAt": 1798195378454,
   "name": "Polo շալվար",
