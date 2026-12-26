@@ -481,13 +481,31 @@ header .cnt{background:var(--season-soft)!important;color:var(--season-ink)!impo
 .favorite-btn.liked{background:var(--season-ink)!important;border-color:var(--season-ink)!important}
 html:not([data-season="winter"]) body:after{display:none!important}
 
+
+/* Customer order history — dark, compact and mobile friendly */
+.my-orders-intro{color:#a99b89;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 16px}
+.my-order-card{background:linear-gradient(145deg,#171717,#222);color:#f5f1e9;border:1px solid #3b352e;border-radius:13px;padding:15px;margin:12px 0;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.my-order-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.my-order-top small{display:block;color:#a99b89;font-size:9px;letter-spacing:.14em;margin-bottom:4px}
+.my-order-top b{font-size:17px;letter-spacing:.04em}
+.my-order-status{font-size:10px;font-weight:750;padding:6px 9px;border-radius:99px;white-space:nowrap}
+.my-order-status.pending{background:#49371f;color:#f2cc91}
+.my-order-status.shipped{background:#203a4a;color:#b8ddf4}
+.my-order-status.received{background:#1f4430;color:#b9ebc9}
+.my-order-date{font-size:11px;color:#a99b89;margin-top:8px}
+.my-order-items{border-top:1px solid #3a342e;border-bottom:1px solid #3a342e;margin:12px 0;padding:9px 0}
+.my-order-line,.my-order-total{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:12px;padding:5px 0}
+.my-order-line span{color:#ddd5ca;min-width:0}
+.my-order-line b{white-space:nowrap;color:#e5c99d}
+.my-order-total{font-size:14px;font-weight:750;color:#fff}
+.my-order-tracking{margin-top:8px;padding:9px;background:#292720;border-radius:8px;color:#d9c7ad;font-size:12px;overflow-wrap:anywhere}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
 <body>
 <header><div class="bar">
   <div class="brand"><img class="brand-logo" src="data:image/webp;base64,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" alt="Mclothes լոգո"></div>
-  <span><button class="btn ghost small" onclick="showTrack()">Հետևել պատվերին</button> <button class="btn ghost small" id="regBtn" onclick="showRegister()">Գրանցում</button><button class="btn" onclick="openCart()">Զամբյուղ<span class="cnt" id="cnt">0</span></button></span>
+  <span><button class="btn ghost small" onclick="showMyOrders()">Իմ պատվերները</button> <button class="btn ghost small" onclick="showTrack()">Հետևել պատվերին</button> <button class="btn ghost small" id="regBtn" onclick="showRegister()">Գրանցում</button><button class="btn" onclick="openCart()">Զամբյուղ<span class="cnt" id="cnt">0</span></button></span>
 </div></header>
 <div class="holiday-ribbon" aria-label="Ամանորյա շնորհավորանք">
   <span class="ribbon-star">✦</span><span>ՏՈՆԱԿԱՆ ՏՐԱՄԱԴՐՈՒԹՅՈՒՆ</span><i>✧</i><span>ՔՈ ՆՈՐ ՏԱՐՎԱ ԿԵՐՊԱՐԸ՝ M CLOTHES-ԻՑ</span><i>✧</i><span>ԲԱՐԻ ԳԱԼՈՒՍՏ 2027</span><span class="ribbon-star">✦</span>
@@ -671,6 +689,30 @@ async function copyCardCode(code){
 }
 const syncRegBtn=()=>{const b=$('regBtn');if(b)b.textContent=profile?'Իմ հաշիվը':'Գրանցում'};
 // ---- Պատվերին հետևել (բեռնակրման համարը ադմինը ավելացնում է tracking.json-ում) ----
+// ---- Իմ պատվերները. պահվում են տվյալ հաճախորդի այս սարքի/բրաուզերի մեջ ----
+function myOrdersKey(){return 'mc_order_details_'+String(profile&&profile.email||'').trim().toLowerCase()}
+function saveMyOrder(order){
+  if(!profile||!profile.email)return;
+  try{const key=myOrdersKey(),list=JSON.parse(localStorage.getItem(key)||'[]');list.unshift(order);localStorage.setItem(key,JSON.stringify(list.slice(0,50)))}catch(e){}
+}
+async function showMyOrders(){
+  $('drawerWrap').classList.remove('hidden');$('dTitle').textContent='Իմ պատվերները';
+  if(!window.mcAuth.currentUser||!window.mcAuth.currentUser.emailVerified||!profile){
+    $('dBody').innerHTML='<div class="empty">Պատվերները տեսնելու համար նախ մուտք գործեք ձեր հաշիվ։<button class="btn" style="width:100%;margin-top:14px" onclick="showRegister(showMyOrders)">Մուտք գործել</button></div>';return;
+  }
+  let list=[];try{list=JSON.parse(localStorage.getItem(myOrdersKey())||'[]')}catch(e){}
+  if(!list.length){$('dBody').innerHTML='<div class="empty">Դեռ պատվերներ չունեք։<p class="muted">Ձեր կատարած պատվերները կհայտնվեն այստեղ։</p></div>';return}
+  const tracking=await getJSON('tracking.json',{});
+  $('dBody').innerHTML='<div class="my-orders-intro">Ձեր պատվերների պատմությունը</div>'+list.map(o=>{
+    const t=tracking[o.id]||{},received=!!t.received,shipped=!!t.tracking;
+    const status=received?'<span class="my-order-status received">Ստացված է ✓</span>':shipped?'<span class="my-order-status shipped">Ուղարկված է</span>':'<span class="my-order-status pending">Դեռ ստացված չէ</span>';
+    return '<article class="my-order-card"><div class="my-order-top"><div><small>ՊԱՏՎԵՐԻ ՀԱՄԱՐ</small><b>'+esc(o.id)+'</b></div>'+status+'</div>'+
+      '<div class="my-order-date">'+esc(o.date||'')+'</div><div class="my-order-items">'+(o.items||[]).map(i=>'<div class="my-order-line"><span>'+esc(i.name)+' · '+esc(i.size)+' × '+esc(i.qty)+'</span><b>'+money(i.price*i.qty)+'</b></div>').join('')+'</div>'+
+      '<div class="my-order-total"><span>Ընդամենը</span><b>'+money(o.total)+'</b></div>'+
+      (t.tracking?'<div class="my-order-tracking">Բեռնակրման համար՝ <b>'+esc(t.tracking)+'</b></div>':'')+
+      '</article>';
+  }).join('');
+}
 function showTrack(prefill){
   $('drawerWrap').classList.remove('hidden');$('dTitle').textContent='Հետևել պատվերին';
   let last='';try{last=(JSON.parse(localStorage.getItem('mc_orders')||'[]')).slice(-1)[0]||''}catch(e){}
@@ -927,6 +969,7 @@ function checkout(){
       toast(/activat/i.test(m)?'Պատվերի ընդունումը դեռ չի ակտիվացվել (խանութի էլ. փոստում հաստատման նամակ կա)։ Փորձեք մի քանի րոպեից։':'Չհաջողվեց ուղարկել պատվերը, փորձեք նորից'+(m?' ('+m.slice(0,80)+')':''));
       f.dataset.submitting='0';submitBtn.disabled=false;submitBtn.removeAttribute('aria-busy');
       submitBtn.textContent='Հաստատել պատվերը';return}
+    saveMyOrder({id,date:new Date().toLocaleString('hy-AM'),items:cart.map(c=>{const {p}=line(c);return{name:p.name,size:c.size,qty:c.qty,price:Number(p.price)||0}}),total:grand});
     cart=[];saveCart();
     if(use>0){try{const H=JSON.parse(localStorage.getItem('mc_holds')||'[]');H.push({k:profile.card,id,amount:use,b:loy.real,ts:Date.now()});localStorage.setItem('mc_holds',JSON.stringify(H))}catch(err){}}
     try{const o=JSON.parse(localStorage.getItem('mc_orders')||'[]');o.push(id);localStorage.setItem('mc_orders',JSON.stringify(o.slice(-20)))}catch(err){}
