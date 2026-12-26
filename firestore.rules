@@ -6,6 +6,25 @@ service cloud.firestore {
         && request.auth.token.email == 'karapetyanmakich8@gmail.com'
         && request.auth.token.email_verified == true;
     }
+    function isVerifiedOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true;
+    }
+
+    // Քարտի համարը և QR-ի ներքին նույնացուցիչը՝ հաճախորդի UID-ի ներքո։
+    match /users/{userId} {
+      allow read: if isVerifiedOwner(userId) || isAdmin();
+      allow create, update: if isVerifiedOwner(userId)
+        && request.resource.data.keys().hasOnly(['cardCode', 'cardId'])
+        && request.resource.data.keys().hasAll(['cardCode', 'cardId'])
+        && request.resource.data.cardCode is string
+        && request.resource.data.cardCode.matches('^[0-9]{6}$')
+        && request.resource.data.cardId is string
+        && request.resource.data.cardId.matches('^[0-9a-f]{32}$');
+      allow delete: if false;
+    }
+
     // Allows the admin collectionGroup('orders') query.
     match /{path=**}/orders/{orderId} {
       allow read: if isAdmin();
@@ -23,13 +42,8 @@ service cloud.firestore {
     }
 
     match /users/{userId}/orders/{orderId} {
-      function isVerifiedOwner() {
-        return request.auth != null
-          && request.auth.uid == userId
-          && request.auth.token.email_verified == true;
-      }
-      allow read: if isVerifiedOwner() || isAdmin();
-      allow create: if isVerifiedOwner()
+      allow read: if isVerifiedOwner(userId) || isAdmin();
+      allow create: if isVerifiedOwner(userId)
         && request.resource.data.keys().hasOnly(['id','date','createdAt','items','total'])
         && request.resource.data.keys().hasAll(['id','date','createdAt','items','total'])
         && request.resource.data.id == orderId
