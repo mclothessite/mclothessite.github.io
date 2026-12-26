@@ -33,6 +33,9 @@
 .note{background:#fdf0dc;color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
 </style>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
 <body>
 <div id="loginView" class="login">
@@ -57,6 +60,7 @@
     <button class="tab on" data-t="products">Ապրանքներ</button>
     <button class="tab" data-t="media">Նկարներ</button>
     <button class="tab" data-t="track">Բեռնակրում</button>
+    <button class="tab" data-t="orders">Պատվերներ</button>
     <button class="tab" data-t="loyal">Քարտ</button>
     <button class="tab" data-t="settings">Կարգավորումներ</button>
   </div>
@@ -74,6 +78,10 @@ const bg=u=>u?`style="background-image:url('${esc(u)}')"`:'';
 const STD_SIZES=['XS','S','M','L','XL','XXL'];
 const DEF_PAY=[{id:'cod',label:'Վճարում ստանալիս',details:'Կանխիկ՝ առաքիչին կամ ՀայՓոստի բաժանմունքում',enabled:true},
  {id:'card',label:'Քարտային փոխանցում',details:'',enabled:true},{id:'idram',label:'Idram',details:'',enabled:true},{id:'telcell',label:'Telcell Wallet',details:'',enabled:false}];
+const MC_FIREBASE_CONFIG={apiKey:"AIzaSyDY6hLYYkmFlyn7ou-1oPwo5cyqUA6OW-w",authDomain:"mclothes-d26b9.firebaseapp.com",projectId:"mclothes-d26b9",storageBucket:"mclothes-d26b9.firebasestorage.app",messagingSenderId:"49661076723",appId:"1:49661076723:web:b16540ecb353807e270386",measurementId:"G-F4G6GJQHBH"};
+firebase.initializeApp(MC_FIREBASE_CONFIG);
+const ADMIN_EMAIL="karapetyanmakich8@gmail.com";
+let adminFirebaseUser=null;
 let G=null,tab='products',products=[],media=[];
 try{localStorage.removeItem('mc_gh')}catch(e){}
 try{G=JSON.parse(sessionStorage.getItem('mc_gh')||'null')}catch(e){}
@@ -156,7 +164,7 @@ $('sf').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';
 function logout(){G=null;try{sessionStorage.removeItem('mc_gh')}catch(e){}location.reload()}
 function start(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');show(tab)}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));show(tab)});
-function show(t){({products:vProducts,media:vMedia,track:vTrack,loyal:vLoyal,settings:vSettings})[t]().catch(err=>{$('view').innerHTML=`<p style="color:var(--bad)">${esc(err.message)}</p>`;if(err.status===401)logout()})}
+function show(t){({products:vProducts,media:vMedia,track:vTrack,orders:vOrders,loyal:vLoyal,settings:vSettings})[t]().catch(err=>{$('view').innerHTML=`<p style="color:var(--bad)">${esc(err.message)}</p>`;if(err.status===401)logout()})}
 
 // ---------- Նկարներ ----------
 function compress(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
@@ -242,6 +250,23 @@ async function editProduct(id){
     catch(e){$('ferr').textContent=e.message;$('fsave').disabled=false}};
 }
 function closeM(){$('modal').classList.add('hidden')}
+
+// Firebase-ով բոլոր պատվերների կառավարում
+async function vOrders(){
+  if(adminFirebaseUser&&adminFirebaseUser.email===ADMIN_EMAIL){await renderAdminOrders();return}
+  $('view').innerHTML='<h2>Բոլոր պատվերները</h2><p class="muted">Մուտք գործեք ադմինի Firebase հաշվով։</p><div class="setbox"><label>Ադմինի էլ․ փոստ</label><input value="'+ADMIN_EMAIL+'" readonly><label>Firebase գաղտնաբառ</label><input id="admPass" type="password" autocomplete="current-password"><button class="btn" id="admLogin" style="margin-top:10px">Մուտք գործել</button><p id="admErr" class="muted"></p></div>';
+  $('admLogin').onclick=async()=>{try{const c=await firebase.auth().signInWithEmailAndPassword(ADMIN_EMAIL,$('admPass').value);await c.user.reload();if(!c.user.emailVerified||c.user.email!==ADMIN_EMAIL){await firebase.auth().signOut();throw new Error('Ադմինի էլ․ փոստը պետք է հաստատված լինի։')}adminFirebaseUser=c.user;await renderAdminOrders()}catch(e){$('admErr').textContent=e.code==='auth/user-not-found'?'Այս հասցեով Firebase Authentication հաշիվ չկա։ Նախ գրանցեք այն։':e.code==='auth/invalid-credential'||e.code==='auth/wrong-password'?'Գաղտնաբառը սխալ է։':e.message}};
+}
+async function renderAdminOrders(){
+  $('view').innerHTML='<h2>Բոլոր պատվերները</h2><p class="muted">Բեռնվում են…</p>';
+  try{
+    const snap=await firebase.firestore().collectionGroup('orders').orderBy('createdAt','desc').limit(200).get();
+    const opts=[['received-order','Պատվերը ստացվել է'],['on-the-way','Ճանապարհին է'],['in-armenia','Հայաստանում է'],['delivering','Առաքվում է ձեզ մոտ'],['ready','Պատրաստ է ստացման'],['received','Ստացված է']];
+    $('view').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><h2>Բոլոր պատվերները ('+snap.size+')</h2><button class="btn ghost small" id="ordRefresh">Թարմացնել</button></div><p class="muted">Կարգավիճակի փոփոխությունը կերևա հաճախորդի «Իմ պատվերները» բաժնում։</p><div class="plist">'+snap.docs.map(d=>{const o=d.data(),st=o.status||'received-order';return '<div class="pitem" style="display:block"><b>'+esc(o.id||d.id)+'</b> · '+money(o.total||0)+'<div class="muted">'+esc(o.date||'')+'</div><div style="margin:8px 0">'+(o.items||[]).map(x=>esc(x.name)+' · '+esc(x.size)+' × '+esc(x.qty)).join('<br>')+'</div><label>Կարգավիճակ</label><select class="ordStatus" data-path="'+esc(d.ref.path)+'">'+opts.map(x=>'<option value="'+x[0]+'" '+(st===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select><button class="btn small ordSave" data-path="'+esc(d.ref.path)+'" style="margin-top:8px">Պահպանել</button></div>'}).join('')||'<p class="muted">Պատվերներ դեռ չկան։</p>'+'</div>';
+    $('ordRefresh').onclick=renderAdminOrders;
+    $('view').querySelectorAll('.ordSave').forEach(b=>b.onclick=async()=>{const s=$('view').querySelector('.ordStatus[data-path="'+b.dataset.path+'"]');b.disabled=true;try{await firebase.firestore().doc(b.dataset.path).update({status:s.value,statusUpdatedAt:Date.now()});toast('Կարգավիճակը պահպանվեց')}catch(e){toast('Սխալ․ '+e.message)}finally{b.disabled=false}});
+  }catch(e){$('view').innerHTML='<h2>Պատվերներ</h2><p style="color:var(--bad)">Բեռնումը չհաջողվեց։ Ստուգեք Firestore Rules-ը։ '+esc(e.message)+'</p>'}
+}
 
 // ---------- Բեռնակրման համարներ ----------
 async function vTrack(){
