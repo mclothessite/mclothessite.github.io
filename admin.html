@@ -268,7 +268,8 @@ function renderAdminEmailVerification(user){
 async function renderAdminOrders(){
   $('view').innerHTML='<h2>Բոլոր պատվերները</h2><p class="muted">Բեռնվում են…</p>';
   try{
-    const snap=await firebase.firestore().collectionGroup('orders').orderBy('createdAt','desc').limit(200).get();
+    const snap=await firebase.firestore().collectionGroup('orders').limit(200).get();
+    snap.docs.sort((a,b)=>{const val=d=>{const v=d.data().createdAt;if(v&&typeof v.toMillis==='function')return v.toMillis();if(v&&typeof v.seconds==='number')return v.seconds*1000;const n=Number(v);return Number.isFinite(n)?n:(Date.parse(v)||0)};return val(b)-val(a)});
     const opts=[['received-order','Պատվերը ստացվել է'],['on-the-way','Ճանապարհին է'],['in-armenia','Հայաստանում է'],['delivering','Առաքվում է ձեզ մոտ'],['ready','Պատրաստ է ստացման'],['received','Ստացված է']];
     $('view').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><h2>Բոլոր պատվերները ('+snap.size+')</h2><button class="btn ghost small" id="ordRefresh">Թարմացնել</button></div><p class="muted">Կարգավիճակի փոփոխությունը կերևա հաճախորդի «Իմ պատվերները» բաժնում։</p><div class="plist">'+snap.docs.map(d=>{const o=d.data(),st=o.status||'received-order';return '<div class="pitem" style="display:block"><b>'+esc(o.id||d.id)+'</b> · '+money(o.total||0)+'<div class="muted">'+esc(o.date||'')+'</div><div style="margin:8px 0">'+(o.items||[]).map(x=>esc(x.name)+' · '+esc(x.size)+' × '+esc(x.qty)).join('<br>')+'</div><label>Կարգավիճակ</label><select class="ordStatus" data-path="'+esc(d.ref.path)+'">'+opts.map(x=>'<option value="'+x[0]+'" '+(st===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select><button class="btn small ordSave" data-path="'+esc(d.ref.path)+'" style="margin-top:8px">Պահպանել</button></div>'}).join('')||'<p class="muted">Պատվերներ դեռ չկան։</p>'+'</div>';
     $('ordRefresh').onclick=renderAdminOrders;
