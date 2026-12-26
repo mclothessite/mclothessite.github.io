@@ -253,9 +253,17 @@ function closeM(){$('modal').classList.add('hidden')}
 
 // Firebase-ով բոլոր պատվերների կառավարում
 async function vOrders(){
+  const current=firebase.auth().currentUser;
+  if(current&&current.email===ADMIN_EMAIL){await current.reload();if(current.emailVerified){adminFirebaseUser=current;await renderAdminOrders();return}else{renderAdminEmailVerification(current);return}}
   if(adminFirebaseUser&&adminFirebaseUser.email===ADMIN_EMAIL){await renderAdminOrders();return}
   $('view').innerHTML='<h2>Բոլոր պատվերները</h2><p class="muted">Մուտք գործեք ադմինի Firebase հաշվով։</p><div class="setbox"><label>Ադմինի էլ․ փոստ</label><input value="'+ADMIN_EMAIL+'" readonly><label>Firebase գաղտնաբառ</label><input id="admPass" type="password" autocomplete="current-password"><button class="btn" id="admLogin" style="margin-top:10px">Մուտք գործել</button><p id="admErr" class="muted"></p></div>';
-  $('admLogin').onclick=async()=>{try{const c=await firebase.auth().signInWithEmailAndPassword(ADMIN_EMAIL,$('admPass').value);await c.user.reload();if(!c.user.emailVerified||c.user.email!==ADMIN_EMAIL){await firebase.auth().signOut();throw new Error('Ադմինի էլ․ փոստը պետք է հաստատված լինի։')}adminFirebaseUser=c.user;await renderAdminOrders()}catch(e){$('admErr').textContent=e.code==='auth/user-not-found'?'Այս հասցեով Firebase Authentication հաշիվ չկա։ Նախ գրանցեք այն։':e.code==='auth/invalid-credential'||e.code==='auth/wrong-password'?'Գաղտնաբառը սխալ է։':e.message}};
+  $('admLogin').onclick=async()=>{try{const c=await firebase.auth().signInWithEmailAndPassword(ADMIN_EMAIL,$('admPass').value);await c.user.reload();if(c.user.email!==ADMIN_EMAIL){await firebase.auth().signOut();throw new Error('Սխալ ադմինի էլ․ փոստ։')}if(!c.user.emailVerified){renderAdminEmailVerification(c.user);return}adminFirebaseUser=c.user;await renderAdminOrders()}catch(e){$('admErr').textContent=e.code==='auth/user-not-found'?'Այս հասցեով Firebase Authentication հաշիվ չկա։ Նախ գրանցեք այն։':e.code==='auth/invalid-credential'||e.code==='auth/wrong-password'?'Գաղտնաբառը սխալ է։':e.message}};
+}
+function renderAdminEmailVerification(user){
+  adminFirebaseUser=null;
+  $('view').innerHTML='<h2>Ադմինի էլ․ փոստի հաստատում</h2><div class="setbox"><p><b>'+esc(user.email)+'</b></p><p style="color:#b45309">Email verified: <b>false</b> — էլ․ փոստը դեռ հաստատված չէ։</p><p class="muted">Սեղմեք ներքևի կոճակը։ Firebase-ը հաստատման նամակ կուղարկի այս հասցեին։ Բացեք նամակը և սեղմեք հաստատման հղումը։ Հետո վերադարձեք այստեղ։</p><button class="btn" id="sendAdminVerify">Ուղարկել հաստատման նամակ</button> <button class="btn ghost" id="checkAdminVerify">Ես արդեն հաստատել եմ</button><p id="verifyMsg" class="muted"></p></div>';
+  $('sendAdminVerify').onclick=async()=>{const b=$('sendAdminVerify');b.disabled=true;try{await user.sendEmailVerification();$('verifyMsg').textContent='Հաստատման նամակն ուղարկվեց։ Ստուգեք նաև Spam թղթապանակը։'}catch(e){$('verifyMsg').textContent='Չհաջողվեց ուղարկել․ '+e.message}finally{b.disabled=false}};
+  $('checkAdminVerify').onclick=async()=>{try{await user.reload();const fresh=firebase.auth().currentUser;if(fresh&&fresh.emailVerified){adminFirebaseUser=fresh;await renderAdminOrders()}else{$('verifyMsg').textContent='Դեռ հաստատված չէ։ Բացեք նամակի հղումը, ապա կրկին սեղմեք այս կոճակը։'}}catch(e){$('verifyMsg').textContent=e.message}};
 }
 async function renderAdminOrders(){
   $('view').innerHTML='<h2>Բոլոր պատվերները</h2><p class="muted">Բեռնվում են…</p>';
