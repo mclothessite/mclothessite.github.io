@@ -1,5 +1,26 @@
 [
  {
+  "id": "my4c8e5jer7u",
+  "createdAt": 1798284621223,
+  "name": "Burberry գլխարկ",
+  "price": 4900,
+  "category": "գլխարկ",
+  "description": "Burberry ձմեռային գլխարկներ",
+  "images": [
+   "images/my4c7mr5gfqf.jpg",
+   "images/my4c7on46bv6.jpg",
+   "images/my4c7qbinzil.jpg",
+   "images/my4c7tmlzxes.jpg",
+   "images/my4c7s287phy.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "Ստանդարտ",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "my39mgp77hgo",
   "createdAt": 1798219772683,
   "name": "Baggy շալվար",
