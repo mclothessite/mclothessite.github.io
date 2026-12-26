@@ -306,7 +306,7 @@ async function vLoyal(){
   <div id="lyres" style="margin-top:14px"></div>`;
   async function showLy(){
     const entered=($('ly_p').value||'').trim().toLowerCase();const data=(await readFile('loyalty.json',{})).data||{};let k=entered;
-    if(/^\\d{6}$/.test(entered)){
+    if(/^\d{6}$/.test(entered)){
       const au=firebase.auth().currentUser;
       if(!au||au.email!==ADMIN_EMAIL||!au.emailVerified){toast('6-նիշ համարով որոնելու համար նախ «Պատվերներ» բաժնում մուտք գործեք Firebase ադմինի հաշվով։');return}
       const snap=await firebase.firestore().collection('users').where('cardCode','==',entered).limit(2).get();
