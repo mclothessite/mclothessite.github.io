@@ -6,6 +6,22 @@ service cloud.firestore {
         && request.auth.token.email == 'karapetyanmakich8@gmail.com'
         && request.auth.token.email_verified == true;
     }
+    // Allows the admin collectionGroup('orders') query.
+    match /{path=**}/orders/{orderId} {
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['status', 'statusUpdatedAt'])
+        && request.resource.data.status in [
+          'received-order',
+          'on-the-way',
+          'in-armenia',
+          'delivering',
+          'ready',
+          'received'
+        ];
+    }
+
     match /users/{userId}/orders/{orderId} {
       function isVerifiedOwner() {
         return request.auth != null
