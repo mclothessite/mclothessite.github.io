@@ -506,7 +506,7 @@ html:not([data-season="winter"]) body:after{display:none!important}
 </head>
 <body>
 <header><div class="bar">
-  <span><button class="btn ghost small" onclick="showMyOrders()">Իմ պատվերները</button> <button class="btn ghost small" onclick="showTrack()">Հետևել պատվերին</button> <button class="btn ghost small" id="regBtn" onclick="showRegister()">Գրանցում</button><button class="btn" onclick="openCart()">Զամբյուղ<span class="cnt" id="cnt">0</span></button></span>
+  <span><button class="btn ghost small" onclick="showMyOrders()">Իմ պատվերները</button> <button class="btn ghost small" id="regBtn" onclick="showRegister()">Գրանցում</button><button class="btn" onclick="openCart()">Զամբյուղ<span class="cnt" id="cnt">0</span></button></span>
 </div></header>
 <div class="holiday-ribbon" aria-label="Ամանորյա շնորհավորանք">
   <span class="ribbon-star">✦</span><span>ՏՈՆԱԿԱՆ ՏՐԱՄԱԴՐՈՒԹՅՈՒՆ</span><i>✧</i><span>ՔՈ ՆՈՐ ՏԱՐՎԱ ԿԵՐՊԱՐԸ՝ M CLOTHES-ԻՑ</span><i>✧</i><span>ԲԱՐԻ ԳԱԼՈՒՍՏ 2027</span><span class="ribbon-star">✦</span>
@@ -755,38 +755,6 @@ async function showMyOrders(){
       '</article>';
   }).join('');
 }
-function showTrack(prefill){
-  $('drawerWrap').classList.remove('hidden');$('dTitle').textContent='Հետևել պատվերին';
-  let last='';try{last=(JSON.parse(localStorage.getItem('mc_orders')||'[]')).slice(-1)[0]||''}catch(e){}
-  const v=typeof prefill==='string'?prefill:last;
-  $('dBody').innerHTML=`<form id="trf"><p class="muted">Մուտքագրեք պատվերի համարը (այն երևում է պատվիրելուց հետո)։</p>
-   <label>Պատվերի համար</label><input name="oid" required maxlength="20" placeholder="M1234567" value="${esc(v)}">
-   <br><br><button class="btn" style="width:100%">Ստուգել</button></form><div id="trres" style="margin-top:16px"></div>`;
-  $('trf').onsubmit=async e=>{e.preventDefault();const id=e.target.oid.value.trim().toUpperCase();
-    const T=await getJSON('tracking.json',{});const t=T[id];
-    try{const lk='mc_trmail_'+id,prev=+localStorage.getItem(lk)||0;
-      if(Date.now()-prev>10*60*1000){localStorage.setItem(lk,Date.now());
-        const pr=profile||{};
-        sendMail('Mclothes — հետևում են պատվերին '+id,pr.name||'Հյուր',pr.email||'',`Հաճախորդը ստուգել է պատվերի կարգավիճակը\n\nՊատվեր՝ ${id}\nԲեռնակրման համար՝ ${t&&t.tracking?t.tracking:'դեռ չկա'}\nԱնուն՝ ${pr.name||'(չգրանցված)'}\nԷլ. փոստ՝ ${pr.email||'-'}\nՀեռախոս՝ ${pr.phone||'-'}`).catch(()=>{})}}catch(err){}
-    const trk=t&&t.tracking?`<div class="stat ok">Ձեր պատվերը ուղարկված է։</div>
-      <p>Բեռնակրման համար՝ <b style="font-size:18px">${esc(t.tracking)}</b> <button type="button" class="btn ghost small" id="trcp">Պատճենել</button></p>
-      <p>Պատվերին հետևելու համար բեռնակրման համարը գրեք <b>onex.am</b> կայքում։</p>
-      <a class="btn" target="_blank" rel="noopener" href="https://onex.am">Բացել onex.am</a>`
-     :`<div class="stat warn">Այս պատվերի համար բեռնակրման համար դեռ չկա։ Երբ պատվերը ուղարկենք, համարը կերևա այստեղ։ Եթե վստահ եք, որ համարը ճիշտ է, գրեք մեզ։</div>`;
-    let rated=0;try{rated=+localStorage.getItem('mc_rate_'+id)||0}catch(err){}
-    const rate=t&&t.received?(rated?`<div class="stat ok" style="margin-top:12px">Շնորհակալություն գնահատականի համար՝ ${'★'.repeat(rated)}${'☆'.repeat(5-rated)}</div>`
-      :`<div style="margin-top:14px"><div class="stat ok">Պատվերը ստացված է։ Գնահատեք մեզ</div><div id="stars" style="font-size:36px;cursor:pointer;letter-spacing:4px;margin:8px 0">${[1,2,3,4,5].map(i=>`<span data-v="${i}">☆</span>`).join('')}</div>
-      <textarea id="rcm" maxlength="500" placeholder="Մեկնաբանություն (ցանկության դեպքում)" style="width:100%;min-height:60px"></textarea><br><br><button class="btn" id="rsend" style="width:100%" disabled>Ուղարկել գնահատականը</button></div>`):'';
-    $('trres').innerHTML=trk+rate;
-    let st=0;const sp=$('stars');
-    if(sp){sp.onclick=ev=>{const v=+ev.target.dataset.v;if(!v)return;st=v;sp.querySelectorAll('span').forEach(x=>x.textContent=+x.dataset.v<=v?'★':'☆');$('rsend').disabled=false};
-      $('rsend').onclick=async()=>{$('rsend').disabled=true;const pr=profile||{};
-        try{await sendMail('Mclothes — գնահատական '+st+'/5 — պատվեր '+id,pr.name||'Հյուր',pr.email||'',`Գնահատական՝ ${'★'.repeat(st)}${'☆'.repeat(5-st)} (${st}/5)\nՊատվեր՝ ${id}\nԱնուն՝ ${pr.name||'-'}\nԷլ. փոստ՝ ${pr.email||'-'}\nՀեռախոս՝ ${pr.phone||'-'}\nՄեկնաբանություն՝ ${$('rcm').value||'-'}`);
-          try{localStorage.setItem('mc_rate_'+id,st)}catch(err){}
-          $('trres').innerHTML=`<div class="stat ok">Շնորհակալություն գնահատականի համար՝ ${'★'.repeat(st)}${'☆'.repeat(5-st)}</div>`;toast('Գնահատականը ուղարկվեց')}
-        catch(err){toast('Չհաջողվեց ուղարկել, փորձեք նորից');$('rsend').disabled=false}}}
-    const cp=$('trcp');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(t.tracking);toast('Պատճենվեց')}catch(err){}}};
-}
 
 function showRegister(next){
   $('drawerWrap').classList.remove('hidden');const p=profile||{},user=window.mcAuth.currentUser;
@@ -1024,7 +992,7 @@ function checkout(){
       ${use?`<p class="stat ok">Քարտից օգտագործվեց ${money(use)}։ Այս գումարը այլևս հասանելի չէ նոր պատվերների համար և քարտից կհանվի պատվերը հաստատելուց հետո։</p>`:''}
       <p class="muted">Պատվերը հասնելուց հետո Ձեր քարտին կավելանա ${money(loy.cashback)}։</p>
       ${hasPre?`<p class="stat warn">${PRE()}։</p>`:''}
-      <p class="muted">Գրի առեք պատվերի համարը։ Երբ պատվերը ուղարկենք, «Հետևել պատվերին» կոճակով կտեսնեք բեռնակրման համարը և կկարողանաք հետևել onex.am կայքում։</p>
+      <p class="muted">Պատվերի ընթացքին կարող եք հետևել «Իմ պատվերները» բաժնում։</p>
       ${wa}<button class="btn" style="margin-top:10px" onclick="closeCart()">Փակել</button></div>`;
   };
 }
