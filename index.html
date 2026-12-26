@@ -576,6 +576,7 @@ html:not([data-season="winter"]) body:after{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const MC_FIREBASE_CONFIG={apiKey:"AIzaSyDY6hLYYkmFlyn7ou-1oPwo5cyqUA6OW-w",authDomain:"mclothes-d26b9.firebaseapp.com",projectId:"mclothes-d26b9",storageBucket:"mclothes-d26b9.firebasestorage.app",messagingSenderId:"49661076723",appId:"1:49661076723:web:b16540ecb353807e270386",measurementId:"G-F4G6GJQHBH"};
 firebase.initializeApp(MC_FIREBASE_CONFIG);window.mcAuth=firebase.auth();
@@ -689,21 +690,60 @@ async function copyCardCode(code){
 }
 const syncRegBtn=()=>{const b=$('regBtn');if(b)b.textContent=profile?'Իմ հաշիվը':'Գրանցում'};
 // ---- Պատվերին հետևել (բեռնակրման համարը ադմինը ավելացնում է tracking.json-ում) ----
-// ---- Իմ պատվերները. պահվում են տվյալ հաճախորդի այս սարքի/բրաուզերի մեջ ----
+// ---- Իմ պատվերները. համաժամեցվում են Firebase-ի հետ բոլոր սարքերի համար ----
 function myOrdersKey(){return 'mc_order_details_'+String(profile&&profile.email||'').trim().toLowerCase()}
-function saveMyOrder(order){
-  if(!profile||!profile.email)return;
-  try{const key=myOrdersKey(),list=JSON.parse(localStorage.getItem(key)||'[]');list.unshift(order);localStorage.setItem(key,JSON.stringify(list.slice(0,50)))}catch(e){}
+function localMyOrders(){
+  try{return JSON.parse(localStorage.getItem(myOrdersKey())||'[]')}catch(e){return []}
+}
+function cacheMyOrders(list){
+  try{localStorage.setItem(myOrdersKey(),JSON.stringify(list.slice(0,50)))}catch(e){}
+}
+async function saveMyOrder(order){
+  const user=window.mcAuth.currentUser;
+  if(!user||!user.emailVerified)return false;
+  const record={...order,createdAt:order.createdAt||Date.now()};
+  try{
+    await firebase.firestore().collection('users').doc(user.uid).collection('orders').doc(String(record.id)).set(record);
+    const cached=localMyOrders().filter(x=>x.id!==record.id);cached.unshift(record);cacheMyOrders(cached);
+    return true;
+  }catch(e){
+    console.error('Mclothes order sync failed:',e);
+    const cached=localMyOrders().filter(x=>x.id!==record.id);cached.unshift(record);cacheMyOrders(cached);
+    return false;
+  }
 }
 async function showMyOrders(){
   $('drawerWrap').classList.remove('hidden');$('dTitle').textContent='Իմ պատվերները';
   if(!window.mcAuth.currentUser||!window.mcAuth.currentUser.emailVerified||!profile){
     $('dBody').innerHTML='<div class="empty">Պատվերները տեսնելու համար նախ մուտք գործեք ձեր հաշիվ։<button class="btn" style="width:100%;margin-top:14px" onclick="showRegister(showMyOrders)">Մուտք գործել</button></div>';return;
   }
-  let list=[];try{list=JSON.parse(localStorage.getItem(myOrdersKey())||'[]')}catch(e){}
-  if(!list.length){$('dBody').innerHTML='<div class="empty">Դեռ պատվերներ չունեք։<p class="muted">Ձեր կատարած պատվերները կհայտնվեն այստեղ։</p></div>';return}
+  $('dBody').innerHTML='<p class="muted">Պատվերները բեռնվում են…</p>';
+  const user=window.mcAuth.currentUser;
+  let list=[],online=true;
+  try{
+    const ref=firebase.firestore().collection('users').doc(user.uid).collection('orders');
+    let snap=await ref.orderBy('createdAt','desc').limit(50).get();
+    const cloudIds=new Set(snap.docs.map(d=>d.id));
+    // Այս սարքում նախկինում պահված պատվերները մեկ անգամ տեղափոխում ենք ընդհանուր բազա։
+    for(const old of localMyOrders()){
+      if(old&&old.id&&!cloudIds.has(String(old.id))){
+        const migrated={...old,createdAt:old.createdAt||0};
+        await ref.doc(String(old.id)).set(migrated);
+        cloudIds.add(String(old.id));
+      }
+    }
+    if(localMyOrders().length)snap=await ref.orderBy('createdAt','desc').limit(50).get();
+    list=snap.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    cacheMyOrders(list);
+  }catch(e){
+    online=false;console.error('Mclothes order history unavailable:',e);
+    list=localMyOrders();
+  }
+  if(!list.length){
+    $('dBody').innerHTML='<div class="empty">'+(online?'Դեռ պատվերներ չունեք։':'Պատվերների առցանց բազան դեռ միացված չէ։')+'<p class="muted">'+(online?'Ձեր կատարած պատվերները կհայտնվեն այստեղ։':'Փորձեք ավելի ուշ։')+'</p></div>';return;
+  }
   const tracking=await getJSON('tracking.json',{});
-  $('dBody').innerHTML='<div class="my-orders-intro">Ձեր պատվերների պատմությունը</div>'+list.map(o=>{
+  $('dBody').innerHTML=(online?'':'<div class="stat warn">Ցանցային համաժամեցումը դեռ հասանելի չէ․ ցուցադրվում են միայն այս սարքում պահված պատվերները։</div>')+'<div class="my-orders-intro">Ձեր պատվերների պատմությունը</div>'+list.map(o=>{
     const t=tracking[o.id]||{},received=!!t.received,shipped=!!t.tracking;
     const status=received?'<span class="my-order-status received">Ստացված է ✓</span>':shipped?'<span class="my-order-status shipped">Ուղարկված է</span>':'<span class="my-order-status pending">Դեռ ստացված չէ</span>';
     return '<article class="my-order-card"><div class="my-order-top"><div><small>ՊԱՏՎԵՐԻ ՀԱՄԱՐ</small><b>'+esc(o.id)+'</b></div>'+status+'</div>'+
@@ -969,7 +1009,7 @@ function checkout(){
       toast(/activat/i.test(m)?'Պատվերի ընդունումը դեռ չի ակտիվացվել (խանութի էլ. փոստում հաստատման նամակ կա)։ Փորձեք մի քանի րոպեից։':'Չհաջողվեց ուղարկել պատվերը, փորձեք նորից'+(m?' ('+m.slice(0,80)+')':''));
       f.dataset.submitting='0';submitBtn.disabled=false;submitBtn.removeAttribute('aria-busy');
       submitBtn.textContent='Հաստատել պատվերը';return}
-    saveMyOrder({id,date:new Date().toLocaleString('hy-AM'),items:cart.map(c=>{const {p}=line(c);return{name:p.name,size:c.size,qty:c.qty,price:Number(p.price)||0}}),total:grand});
+    const orderSynced=await saveMyOrder({id,date:new Date().toLocaleString('hy-AM'),createdAt:Date.now(),items:cart.map(c=>{const {p}=line(c);return{name:p.name,size:c.size,qty:c.qty,price:Number(p.price)||0}}),total:grand});
     cart=[];saveCart();
     if(use>0){try{const H=JSON.parse(localStorage.getItem('mc_holds')||'[]');H.push({k:profile.card,id,amount:use,b:loy.real,ts:Date.now()});localStorage.setItem('mc_holds',JSON.stringify(H))}catch(err){}}
     try{const o=JSON.parse(localStorage.getItem('mc_orders')||'[]');o.push(id);localStorage.setItem('mc_orders',JSON.stringify(o.slice(-20)))}catch(err){}
@@ -977,6 +1017,7 @@ function checkout(){
     $('dTitle').textContent='Շնորհակալություն';
     $('dBody').innerHTML=`<div style="text-align:center;padding:40px 0"><div style="font-size:54px">✓</div><h3>Պատվեր ${esc(id)} ընդունված է</h3>
       <p class="muted">Շուտով կապ կհաստատենք Ձեզ հետ։ Գումար՝ ${money(grand)}${hp?'':' + Yandex առաքման արժեքը (կճշտվի հասցեի հիման վրա)'}</p>
+      ${orderSynced?'':'<p class="stat warn">Պատվերն ընդունվել է, բայց պատվերների պատմությունը դեռ չի համաժամացվել։ Կապվեք խանութի հետ։</p>'}
       ${dsc?`<p class="stat ok">Կիրառվեց ${loy.percent}% զեղչ (−${money(dsc)})։</p>`:''}
       ${use?`<p class="stat ok">Քարտից օգտագործվեց ${money(use)}։ Այս գումարը այլևս հասանելի չէ նոր պատվերների համար և քարտից կհանվի պատվերը հաստատելուց հետո։</p>`:''}
       <p class="muted">Պատվերը հասնելուց հետո Ձեր քարտին կավելանա ${money(loy.cashback)}։</p>
