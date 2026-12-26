@@ -1,25 +1,30 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'karapetyanmakich8@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
     match /users/{userId}/orders/{orderId} {
       function isVerifiedOwner() {
         return request.auth != null
           && request.auth.uid == userId
           && request.auth.token.email_verified == true;
       }
-
-      allow read: if isVerifiedOwner();
-
+      allow read: if isVerifiedOwner() || isAdmin();
       allow create: if isVerifiedOwner()
-        && request.resource.data.keys().hasOnly(['id', 'date', 'createdAt', 'items', 'total'])
-        && request.resource.data.keys().hasAll(['id', 'date', 'createdAt', 'items', 'total'])
+        && request.resource.data.keys().hasOnly(['id','date','createdAt','items','total'])
+        && request.resource.data.keys().hasAll(['id','date','createdAt','items','total'])
         && request.resource.data.id == orderId
         && request.resource.data.items is list
         && request.resource.data.items.size() <= 50
         && request.resource.data.total is number
         && request.resource.data.total >= 0;
-
-      allow update, delete: if false;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','statusUpdatedAt'])
+        && request.resource.data.status in ['received-order','on-the-way','in-armenia','delivering','ready','received'];
+      allow delete: if false;
     }
   }
 }
