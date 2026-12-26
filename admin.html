@@ -306,7 +306,20 @@ async function vLoyal(){
   <div id="lyres" style="margin-top:14px"></div>`;
   async function showLy(){
     const entered=($('ly_p').value||'').trim().toLowerCase();const data=(await readFile('loyalty.json',{})).data||{};let k=entered;
-    if(/^\d{6}$/.test(entered)){const matches=Object.keys(data).filter(code=>/^[0-9a-f]{32}$/.test(code)&&String(parseInt(code.slice(-8),16)%1000000).padStart(6,'0')===entered);if(matches.length===0){toast('Այս 6-նիշ համարով քարտ չի գտնվել։ Եթե քարտը դեռ գրանցված պատվեր չունի, անհրաժեշտ է QR-ով սկանավորել։');return}if(matches.length>1){toast('Այս 6-նիշ համարը կրկնվում է։ Օգտագործեք QR սկանավորումը։');return}k=matches[0]}else if(!/^[0-9a-f]{32}$/.test(entered)){toast('Գրեք քարտի 6-նիշ համարը կամ սկանավորեք QR-ը');return}
+    if(/^\\d{6}$/.test(entered)){
+      const au=firebase.auth().currentUser;
+      if(!au||au.email!==ADMIN_EMAIL||!au.emailVerified){toast('6-նիշ համարով որոնելու համար նախ «Պատվերներ» բաժնում մուտք գործեք Firebase ադմինի հաշվով։');return}
+      const snap=await firebase.firestore().collection('users').where('cardCode','==',entered).limit(2).get();
+      if(snap.size>1){toast('Այս 6-նիշ համարը կրկնվում է։ Օգտագործեք QR սկանավորումը։');return}
+      if(snap.size===1){k=String(snap.docs[0].data().cardId||'').toLowerCase()}
+      else{
+        // Հին քարտերի հետ համատեղելիություն՝ մինչև հաճախորդը նորից մուտք գործի կայք։
+        const legacy=Object.keys(data).filter(code=>/^[0-9a-f]{32}$/.test(code)&&String(parseInt(code.slice(-8),16)%1000000).padStart(6,'0')===entered);
+        if(legacy.length!==1){toast('Այս 6-նիշ համարով քարտ չի գտնվել։ Հաճախորդը պետք է մեկ անգամ մուտք գործի կայք՝ քարտը գրանցելու համար։');return}
+        k=legacy[0];
+      }
+      if(!/^[0-9a-f]{32}$/.test(k)){toast('Քարտի տվյալները սխալ են։ Փորձեք QR սկանավորումը։');return}
+    }else if(!/^[0-9a-f]{32}$/.test(entered)){toast('Գրեք քարտի 6-նիշ համարը կամ սկանավորեք QR-ը');return}
     const {n,b}=norm(data[k]),active=n%every===every-1;
     $('lyres').innerHTML=`<div class="setbox"><b>Ստացված պատվերներ՝ ${n}</b> · <b>Քարտի մնացորդ՝ ${money(b)}</b>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="ly_plus">+1 ստացված պատվեր (+${cb} ֏ քարտին)</button><button class="btn ghost" id="ly_minus">−1 պատվեր</button></div>
