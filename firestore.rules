@@ -41,16 +41,40 @@ service cloud.firestore {
         ];
     }
 
+    match /news/{newsId} {
+      allow read: if resource.data.active == true;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['title','body','active','createdAt','updatedAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 3000
+        && request.resource.data.active is bool;
+      allow update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['title','body','active','createdAt','updatedAt']);
+      allow delete: if isAdmin();
+    }
+
     match /users/{userId}/orders/{orderId} {
       allow read: if isVerifiedOwner(userId) || isAdmin();
       allow create: if isVerifiedOwner(userId)
-        && request.resource.data.keys().hasOnly(['id','date','createdAt','items','total'])
+        && request.resource.data.keys().hasOnly(['id','date','createdAt','items','total','subtotal','discount','loyaltyUsed','shippingCost','customerName','customerPhone','customerEmail','city','address','deliveryMethod','paymentMethod','note'])
         && request.resource.data.keys().hasAll(['id','date','createdAt','items','total'])
         && request.resource.data.id == orderId
         && request.resource.data.items is list
         && request.resource.data.items.size() <= 50
         && request.resource.data.total is number
-        && request.resource.data.total >= 0;
+        && request.resource.data.total >= 0
+        && (!('customerName' in request.resource.data) || request.resource.data.customerName is string)
+        && (!('customerPhone' in request.resource.data) || request.resource.data.customerPhone is string)
+        && (!('customerEmail' in request.resource.data) || request.resource.data.customerEmail is string)
+        && (!('city' in request.resource.data) || request.resource.data.city is string)
+        && (!('address' in request.resource.data) || request.resource.data.address is string)
+        && (!('deliveryMethod' in request.resource.data) || request.resource.data.deliveryMethod is string)
+        && (!('paymentMethod' in request.resource.data) || request.resource.data.paymentMethod is string)
+        && (!('note' in request.resource.data) || request.resource.data.note is string);
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','statusUpdatedAt'])
         && request.resource.data.status in ['received-order','on-the-way','in-armenia','delivering','ready','received'];
