@@ -666,10 +666,10 @@ const loyLine=l=>!(l.percent>0)?'':l.active?`<b>Ձեր հաջորդ պատվեր
   :`Ամեն ${l.every}-րդ պատվերը ${l.percent}% զեղչով է։ Զեղչից առաջ մնացել է ${l.left} պատվեր։`;
 const loyHtml=l=>`<div class="stat ok">Քարտի մնացորդ՝ <b>${money(l.b)}</b> · Ստացված պատվերներ՝ <b>${l.n}</b>${l.reserved?`<br>Պատվերում օգտագործված՝ ${money(l.reserved)} (կհանվի պատվերը հաստատելուց հետո)`:''}${loyLine(l)?'<br>'+loyLine(l):''}</div>`;
 // Քարտը՝ գրանցված անունով
-const cardHtml=(l,name,cardCode)=>`<div class="mcard"><div class="mc-top"><span>Mclothes</span><span>քարտ</span></div>
+const cardHtml=(l,name,cardCode,cardNumber)=>`<div class="mcard"><div class="mc-top"><span>Mclothes</span><span>քարտ</span></div>
   <div class="mc-name">${esc(name)}</div>
   <div class="mc-code-label">ՔԱՐՏԻ ՀԱՄԱՐ</div>
-  <div class="mc-code-row"><strong class="mc-code">${cardShortNumber(cardCode)}</strong></div>
+  <div class="mc-code-row"><strong class="mc-code">${/^\\d{6}$/.test(String(cardNumber||''))?cardNumber:cardShortNumber(cardCode)}</strong></div>
   <div class="mc-qr-wrap"><div id="mcCardQr" class="mc-qr"></div><small>Ցույց տվեք այս QR կոդը խանութի ադմինին՝ քարտը գտնելու համար։</small></div>
   <div class="mc-bal">${money(l.b)}</div><div class="mc-sub">Քարտի մնացորդ · Ստացված պատվերներ՝ ${l.n}</div></div>
   ${l.reserved?`<div class="stat warn">Պատվերում օգտագործված ${money(l.reserved)}-ը կհանվի քարտից պատվերը հաստատելուց հետո։ Հասանելի մնացորդը՝ ${money(l.b)}։</div>`:''}
@@ -767,7 +767,7 @@ function showRegister(next){
   }
   if(user&&user.emailVerified){
     $('dBody').innerHTML='<div class="stat ok">Մուտք եք գործել որպես '+esc(user.email)+'</div><p><b>'+esc(profile&&profile.name||user.displayName||'Mclothes հաճախորդ')+'</b></p><div id="loyBox"></div><button class="btn ghost" id="signOut" style="width:100%">Դուրս գալ</button>';
-    if(profile&&profile.card)loyaltyOf(profile.card).then(l=>{const b=$('loyBox');if(b){b.innerHTML=cardHtml(l,profile.name,profile.card);renderCardQR(profile.card)}});
+    if(profile&&profile.card)loyaltyOf(profile.card).then(l=>{const b=$('loyBox');if(b){b.innerHTML=cardHtml(l,profile.name,profile.card,profile.cardNumber);renderCardQR(profile.card)}});
     $('signOut').onclick=async()=>{await window.mcAuth.signOut();localStorage.removeItem('mc_profile');profile=null;syncRegBtn();showRegister()};return;
   }
   $('dBody').innerHTML='<div id="authError" class="muted" style="color:var(--bad);margin-bottom:8px"></div><form id="rgf"><p class="muted">Գրանցվեք էլ․ փոստով կամ Google-ով։ Էլ․ փոստը հաստատելուց հետո կարող եք պատվեր կատարել։</p><label>Անուն Ազգանուն</label><input name="rn" maxlength="80" value="'+esc(p.name||'')+'" autocomplete="name"><label>Էլ․ փոստ *</label><input name="re" type="email" required maxlength="120" value="'+esc(p.email||'')+'" autocomplete="email"><label>Գաղտնաբառ *</label><input name="rw" type="password" required minlength="6" maxlength="80" autocomplete="new-password"><button class="btn" style="width:100%">Գրանցվել / Մուտք գործել</button></form><button class="btn ghost" id="googleSignIn" style="width:100%;margin-top:9px">Շարունակել Google-ով</button><p class="muted" style="font-size:12px">Եթե հաշիվ արդեն կա, մուտք գործեք նույն գաղտնաբառով։ Հեռախոսահամարն ու հասցեն կպահանջվեն միայն պատվերի ժամանակ։</p>';
@@ -788,8 +788,13 @@ function mcAuthError(e){const m={'auth/invalid-email':'Էլ․ փոստի հաս
 async function mcSetProfile(user){
   if(!user||!user.emailVerified)return;let old=null;try{old=JSON.parse(localStorage.getItem('mc_profile')||'null')}catch(e){}
   const card=old&&old.email===user.email&&old.card?old.card:await cardKey(user.uid);
-  profile={name:user.displayName||old&&old.name||'',email:user.email||'',phone:'',city:'',address:'',card};
-  try{localStorage.setItem('mc_profile',JSON.stringify(profile))}catch(e){}syncRegBtn();
+  const cardNumber=old&&old.email===user.email&&/^\\d{6}$/.test(String(old.cardNumber||''))?String(old.cardNumber):cardShortNumber(card);
+  profile={name:user.displayName||old&&old.name||'',email:user.email||'',phone:'',city:'',address:'',card,cardNumber};
+  try{localStorage.setItem('mc_profile',JSON.stringify(profile))}catch(e){}
+  // Քարտի վեցանիշ համարը պահվում է Firebase-ում, որպեսզի ադմինը գտնի այն նաև մինչև առաջին պատվերը։
+  try{await firebase.firestore().collection('users').doc(user.uid).set({cardCode:cardNumber,cardId:card},{merge:true})}
+  catch(e){console.warn('Mclothes card registration sync failed:',e)}
+  syncRegBtn();
 }
 window.mcAuth.onAuthStateChanged(async user=>{if(user){await user.reload().catch(()=>{});if(user.emailVerified)await mcSetProfile(user);else{profile=null;syncRegBtn()}}else{profile=null;syncRegBtn()}});
 async function getJSON(f,fb){try{const r=await fetch(f+'?t='+Date.now());if(!r.ok)throw 0;return await r.json()}catch(e){return fb}}
@@ -972,7 +977,7 @@ function checkout(){
     const grand=total-dsc-use+(hp?hpPrice:0);
     const id='M'+Date.now().toString().slice(-7);
     const items=cart.map(c=>{const {p,s}=line(c);return `• ${p.name} — չափս ${c.size} — ${c.qty} × ${p.price} ֏ — ${s.status==='instock'?'ԱՌԿԱ Է':`ՊԱՏՎԵՐՈՎ (7–12 օր, մոտավոր՝ ${deliveryEstimate()})`}`}).join('\n');
-    const msg=`Պատվեր ${id}\n\nՀաճախորդ՝ ${f.name.value}\nՀեռախոս՝ ${f.phone.value}\nԷլ. փոստ՝ ${profile.email}\nՍտացված պատվերներ (հավատարմություն)՝ ${loy.n}\nՔարտի մնացորդ մինչ այս պատվերը՝ ${loy.b} ֏\nՔարտի կոդ՝ ${profile.card}\n\nԱռաքում՝ ${hp?'ՀայՓոստի բաժանմունք ('+hpPrice+' ֏)':'Yandex առաքում (գինը կճշտվի ըստ հասցեի)'}\n${f.city.value}, ${f.detail.value}\n\n${items}\n\nԱպրանքներ՝ ${total} ֏\n${dsc?`ԶԵՂՉ ${loy.percent}%՝ −${dsc} ֏ (${loy.n} ստացված պատվերից հետո)\n`:''}${use?`ՔԱՐՏԻՑ ՕԳՏԱԳՈՐԾՎԱԾ՝ −${use} ֏ (հանել հաճախորդի քարտից ադմինում, պատվեր ${id})\n`:''}Առաքում՝ ${hp?hpPrice+' ֏':'կճշտվի'}\nԸնդամենը՝ ${grand} ֏${hp?'':' + առաքում'}\nՎճարում՝ ${pay?pay.label:''}\n${f.note.value?'Նշում՝ '+f.note.value+'\n':''}`;
+    const msg=`Պատվեր ${id}\n\nՀաճախորդ՝ ${f.name.value}\nՀեռախոս՝ ${f.phone.value}\nԷլ. փոստ՝ ${profile.email}\nՍտացված պատվերներ (հավատարմություն)՝ ${loy.n}\nՔարտի մնացորդ մինչ այս պատվերը՝ ${loy.b} ֏\nՔարտի համար՝ ${profile.cardNumber||cardShortNumber(profile.card)}\nՔարտի QR կոդ՝ ${profile.card}\n\nԱռաքում՝ ${hp?'ՀայՓոստի բաժանմունք ('+hpPrice+' ֏)':'Yandex առաքում (գինը կճշտվի ըստ հասցեի)'}\n${f.city.value}, ${f.detail.value}\n\n${items}\n\nԱպրանքներ՝ ${total} ֏\n${dsc?`ԶԵՂՉ ${loy.percent}%՝ −${dsc} ֏ (${loy.n} ստացված պատվերից հետո)\n`:''}${use?`ՔԱՐՏԻՑ ՕԳՏԱԳՈՐԾՎԱԾ՝ −${use} ֏ (հանել հաճախորդի քարտից ադմինում, պատվեր ${id})\n`:''}Առաքում՝ ${hp?hpPrice+' ֏':'կճշտվի'}\nԸնդամենը՝ ${grand} ֏${hp?'':' + առաքում'}\nՎճարում՝ ${pay?pay.label:''}\n${f.note.value?'Նշում՝ '+f.note.value+'\n':''}`;
     try{
       await sendMail('Mclothes — նոր պատվեր '+id,f.name.value,profile.email,msg);
     }catch(err){const m=String(err&&err.message||'');
