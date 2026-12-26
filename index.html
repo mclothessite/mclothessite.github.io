@@ -501,12 +501,13 @@ html:not([data-season="winter"]) body:after{display:none!important}
 .my-order-line b{white-space:nowrap;color:#e5c99d}
 .my-order-total{font-size:14px;font-weight:750;color:#fff}
 .my-order-tracking{margin-top:8px;padding:9px;background:#292720;border-radius:8px;color:#d9c7ad;font-size:12px;overflow-wrap:anywhere}
+#newsBell{white-space:nowrap}#newsCount[hidden]{display:none}#newsCount{background:#b64b4b!important;color:#fff!important;margin-left:5px}@media(max-width:760px){#newsBell{font-size:10px;padding:8px 7px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
 <body>
 <header><div class="bar">
-  <span><button class="btn ghost small" onclick="showMyOrders()">Իմ պատվերները</button> <button class="btn ghost small" id="regBtn" onclick="showRegister()">Գրանցում</button><button class="btn" onclick="openCart()">Զամբյուղ<span class="cnt" id="cnt">0</span></button></span>
+  <span><button class="btn ghost small" id="newsBell" type="button" onclick="openNews()" aria-label="Նորություններ">♧ Նորություններ <span class="cnt" id="newsCount" hidden>0</span></button><button class="btn ghost small" onclick="showMyOrders()">Իմ պատվերները</button> <button class="btn ghost small" id="regBtn" onclick="showRegister()">Գրանցում</button><button class="btn" onclick="openCart()">Զամբյուղ<span class="cnt" id="cnt">0</span></button></span>
 </div></header>
 <div class="holiday-ribbon" aria-label="Ամանորյա շնորհավորանք">
   <span class="ribbon-star">✦</span><span>ՏՈՆԱԿԱՆ ՏՐԱՄԱԴՐՈՒԹՅՈՒՆ</span><i>✧</i><span>ՔՈ ՆՈՐ ՏԱՐՎԱ ԿԵՐՊԱՐԸ՝ M CLOTHES-ԻՑ</span><i>✧</i><span>ԲԱՐԻ ԳԱԼՈՒՍՏ 2027</span><span class="ribbon-star">✦</span>
@@ -568,6 +569,7 @@ html:not([data-season="winter"]) body:after{display:none!important}
   <div class="empty hidden" id="empty">Ապրանքներ դեռ չկան</div>
 </main>
 
+<div id="newsModal" class="overlay hidden" style="z-index:90" onclick="if(event.target===this)closeNews()"><div class="modal" style="width:min(620px,94vw);max-height:85vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0">Mclothes-ի նորություններ</h2><button class="btn ghost small" type="button" onclick="closeNews()">✕</button></div><div id="newsContent" style="margin-top:16px"><p class="muted">Բեռնվում է…</p></div></div></div>
 <div id="pm" class="overlay hidden" onclick="if(event.target===this)closeP()"><div class="modal" id="pmBody"></div></div>
 
 <div id="drawerWrap" class="hidden">
@@ -756,6 +758,13 @@ async function showMyOrders(){
   }).join('');
 }
 
+let newsCache=[];
+const NEWS_SEEN_KEY='mc_news_seen_at';
+function renderNewsBadge(){const seen=Number(localStorage.getItem(NEWS_SEEN_KEY)||0),unread=newsCache.filter(n=>Number(n.createdAt||0)>seen).length;const b=$('newsCount');if(!b)return;b.textContent=unread>99?'99+':String(unread);b.hidden=!unread}
+async function refreshNewsBadge(){try{const snap=await firebase.firestore().collection('news').orderBy('createdAt','desc').limit(30).get();newsCache=snap.docs.map(d=>({id:d.id,...d.data()})).filter(n=>n.active!==false);renderNewsBadge()}catch(e){console.warn('Mclothes news unavailable:',e)}}
+async function openNews(){const modal=$('newsModal'),content=$('newsContent');modal.classList.remove('hidden');content.innerHTML='<p class="muted">Բեռնվում է…</p>';try{const snap=await firebase.firestore().collection('news').orderBy('createdAt','desc').limit(30).get();newsCache=snap.docs.map(d=>({id:d.id,...d.data()})).filter(n=>n.active!==false);content.innerHTML=newsCache.length?newsCache.map(n=>'<article style="padding:14px 0;border-bottom:1px solid var(--line)"><div style="font-size:11px;color:var(--mute);margin-bottom:5px">'+new Date(Number(n.createdAt)||Date.now()).toLocaleDateString('hy-AM')+'</div><h3 style="margin:0 0 7px">'+esc(n.title||'Նորություն')+'</h3><div style="white-space:pre-wrap;line-height:1.7">'+esc(n.body||'')+'</div></article>').join(''):'<div class="empty">Այս պահին նորություններ չկան։</div>';localStorage.setItem(NEWS_SEEN_KEY,String(Date.now()));renderNewsBadge()}catch(e){content.innerHTML='<p class="muted">Նորությունները չհաջողվեց բեռնել։ Փորձեք մի փոքր ուշ։</p>';console.error(e)}}
+function closeNews(){$('newsModal').classList.add('hidden')}
+
 function showRegister(next){
   $('drawerWrap').classList.remove('hidden');const p=profile||{},user=window.mcAuth.currentUser;
   $('dTitle').textContent=user&&user.emailVerified?'Իմ հաշիվը':'Մուտք / Գրանցում';
@@ -801,6 +810,7 @@ async function getJSON(f,fb){try{const r=await fetch(f+'?t='+Date.now());if(!r.o
 async function load(){
   [products,cfg,loyData]=await Promise.all([getJSON('products.json',[]),getJSON('config.json',DEF_CFG),getJSON('loyalty.json',{})]);
   syncRegBtn();
+  refreshNewsBadge();
   cart=cart.filter(c=>{const pr=products.find(x=>x.id===c.productId);return pr&&pr.sizes.some(z=>z.size===c.size)});
   saveCart();renderGrid();
   if(cfg.tawk&&/^[\w\/-]+$/.test(cfg.tawk)){const s=document.createElement('script');s.async=true;s.src='https://embed.tawk.to/'+cfg.tawk;s.charset='UTF-8';s.setAttribute('crossorigin','*');document.head.appendChild(s)}
@@ -984,7 +994,7 @@ function checkout(){
       toast(/activat/i.test(m)?'Պատվերի ընդունումը դեռ չի ակտիվացվել (խանութի էլ. փոստում հաստատման նամակ կա)։ Փորձեք մի քանի րոպեից։':'Չհաջողվեց ուղարկել պատվերը, փորձեք նորից'+(m?' ('+m.slice(0,80)+')':''));
       f.dataset.submitting='0';submitBtn.disabled=false;submitBtn.removeAttribute('aria-busy');
       submitBtn.textContent='Հաստատել պատվերը';return}
-    const orderSynced=await saveMyOrder({id,date:new Date().toLocaleString('hy-AM'),createdAt:Date.now(),items:cart.map(c=>{const {p}=line(c);return{name:p.name,size:c.size,qty:c.qty,price:Number(p.price)||0}}),total:grand});
+    const orderSynced=await saveMyOrder({id,date:new Date().toLocaleString('hy-AM'),createdAt:Date.now(),items:cart.map(c=>{const {p}=line(c);return{name:p.name,size:c.size,qty:c.qty,price:Number(p.price)||0}}),subtotal:total,discount:dsc,loyaltyUsed:use,shippingCost:hp?hpPrice:null,total:grand,customerName:f.name.value.trim(),customerPhone:f.phone.value.trim(),customerEmail:profile.email,city:f.city.value.trim(),address:f.detail.value.trim(),deliveryMethod:hp?'ՀայՓոստի բաժանմունք':'Yandex առաքում',paymentMethod:pay?pay.label:'',note:f.note.value.trim()});
     cart=[];saveCart();
     if(use>0){try{const H=JSON.parse(localStorage.getItem('mc_holds')||'[]');H.push({k:profile.card,id,amount:use,b:loy.real,ts:Date.now()});localStorage.setItem('mc_holds',JSON.stringify(H))}catch(err){}}
     try{const o=JSON.parse(localStorage.getItem('mc_orders')||'[]');o.push(id);localStorage.setItem('mc_orders',JSON.stringify(o.slice(-20)))}catch(err){}
