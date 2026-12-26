@@ -745,8 +745,9 @@ async function showMyOrders(){
   }
   const tracking=await getJSON('tracking.json',{});
   $('dBody').innerHTML=(online?'':'<div class="stat warn">Ցանցային համաժամեցումը դեռ հասանելի չէ․ ցուցադրվում են միայն այս սարքում պահված պատվերները։</div>')+'<div class="my-orders-intro">Ձեր պատվերների պատմությունը</div>'+list.map(o=>{
-    const t=tracking[o.id]||{},received=!!t.received,shipped=!!t.tracking;
-    const status=received?'<span class="my-order-status received">Ստացված է ✓</span>':shipped?'<span class="my-order-status shipped">Ուղարկված է</span>':'<span class="my-order-status pending">Դեռ ստացված չէ</span>';
+    const t=tracking[o.id]||{},state=o.status||(t.received?'received':t.tracking?'on-the-way':'received-order');
+    const labels={'received-order':'Պատվերը ստացվել է','on-the-way':'Ճանապարհին է','in-armenia':'Հայաստանում է','delivering':'Առաքվում է ձեզ մոտ','ready':'Պատրաստ է ստացման','received':'Ստացված է ✓'};
+    const status='<span class="my-order-status '+(state==='received'?'received':state==='received-order'?'pending':'shipped')+'">'+esc(labels[state]||'Պատվերը մշակվում է')+'</span>';
     return '<article class="my-order-card"><div class="my-order-top"><div><small>ՊԱՏՎԵՐԻ ՀԱՄԱՐ</small><b>'+esc(o.id)+'</b></div>'+status+'</div>'+
       '<div class="my-order-date">'+esc(o.date||'')+'</div><div class="my-order-items">'+(o.items||[]).map(i=>'<div class="my-order-line"><span>'+esc(i.name)+' · '+esc(i.size)+' × '+esc(i.qty)+'</span><b>'+money(i.price*i.qty)+'</b></div>').join('')+'</div>'+
       '<div class="my-order-total"><span>Ընդամենը</span><b>'+money(o.total)+'</b></div>'+
