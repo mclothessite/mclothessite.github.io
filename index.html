@@ -669,7 +669,7 @@ const loyHtml=l=>`<div class="stat ok">Քարտի մնացորդ՝ <b>${money(l.
 const cardHtml=(l,name,cardCode,cardNumber)=>`<div class="mcard"><div class="mc-top"><span>Mclothes</span><span>քարտ</span></div>
   <div class="mc-name">${esc(name)}</div>
   <div class="mc-code-label">ՔԱՐՏԻ ՀԱՄԱՐ</div>
-  <div class="mc-code-row"><strong class="mc-code">${/^\\d{6}$/.test(String(cardNumber||''))?cardNumber:cardShortNumber(cardCode)}</strong></div>
+  <div class="mc-code-row"><strong class="mc-code">${/^\d{6}$/.test(String(cardNumber||''))?cardNumber:cardShortNumber(cardCode)}</strong></div>
   <div class="mc-qr-wrap"><div id="mcCardQr" class="mc-qr"></div><small>Ցույց տվեք այս QR կոդը խանութի ադմինին՝ քարտը գտնելու համար։</small></div>
   <div class="mc-bal">${money(l.b)}</div><div class="mc-sub">Քարտի մնացորդ · Ստացված պատվերներ՝ ${l.n}</div></div>
   ${l.reserved?`<div class="stat warn">Պատվերում օգտագործված ${money(l.reserved)}-ը կհանվի քարտից պատվերը հաստատելուց հետո։ Հասանելի մնացորդը՝ ${money(l.b)}։</div>`:''}
@@ -788,7 +788,7 @@ function mcAuthError(e){const m={'auth/invalid-email':'Էլ․ փոստի հաս
 async function mcSetProfile(user){
   if(!user||!user.emailVerified)return;let old=null;try{old=JSON.parse(localStorage.getItem('mc_profile')||'null')}catch(e){}
   const card=old&&old.email===user.email&&old.card?old.card:await cardKey(user.uid);
-  const cardNumber=old&&old.email===user.email&&/^\\d{6}$/.test(String(old.cardNumber||''))?String(old.cardNumber):cardShortNumber(card);
+  const cardNumber=old&&old.email===user.email&&/^\d{6}$/.test(String(old.cardNumber||''))?String(old.cardNumber):cardShortNumber(card);
   profile={name:user.displayName||old&&old.name||'',email:user.email||'',phone:'',city:'',address:'',card,cardNumber};
   try{localStorage.setItem('mc_profile',JSON.stringify(profile))}catch(e){}
   // Քարտի վեցանիշ համարը պահվում է Firebase-ում, որպեսզի ադմինը գտնի այն նաև մինչև առաջին պատվերը։
