@@ -1,5 +1,38 @@
 [
  {
+  "id": "my7a966ss9a8",
+  "createdAt": 1798462696853,
+  "name": "Polo USA սվիտեր",
+  "price": 8900,
+  "category": "սվիտեր",
+  "description": "Polo USA բամբակյա սվիտեր 🇺🇸",
+  "images": [
+   "images/my7a753jxh1i.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "my78gn23p68q",
   "createdAt": 1798459686075,
   "name": "Nike շալվարներ",
