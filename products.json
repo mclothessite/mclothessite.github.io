@@ -1,5 +1,34 @@
 [
  {
+  "id": "my7agd3s1c6m",
+  "createdAt": 1798463032408,
+  "name": "Polo ժակետ",
+  "price": 9900,
+  "category": "ժակետ",
+  "description": "Polo մոխրագույն ժակետ,բամբակյա",
+  "images": [
+   "images/my7afwkpya1j.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "my7abfc39the",
   "createdAt": 1798462802019,
   "name": "Polo USA սվիտեր",
