@@ -1,5 +1,44 @@
 [
  {
+  "id": "my78e9oiwghs",
+  "createdAt": 1798459575427,
+  "name": "Polo շալվարներ",
+  "price": 9900,
+  "category": "շալվար",
+  "description": "Polo baggy շալվարներ",
+  "images": [
+   "images/my78czsyh5ns.jpg",
+   "images/my78cxy67wx7.jpg",
+   "images/my78cw4i1fgi.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "S",
+    "status": "preorder"
+   },
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "my4ngvyuulr8",
   "createdAt": 1798303493334,
   "name": "Moncler գլխարկ",
