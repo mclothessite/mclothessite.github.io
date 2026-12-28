@@ -1,5 +1,43 @@
 [
  {
+  "id": "my78gn23p68q",
+  "createdAt": 1798459686075,
+  "name": "Nike շալվարներ",
+  "price": 9900,
+  "category": "շալվար",
+  "description": "Nike baggy շալվարներ",
+  "images": [
+   "images/my78g51fh9is.jpg",
+   "images/my78g8g3zj87.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "S",
+    "status": "preorder"
+   },
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "my78e9oiwghs",
   "createdAt": 1798459575427,
   "name": "Polo շալվարներ",
