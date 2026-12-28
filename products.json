@@ -1,5 +1,38 @@
 [
  {
+  "id": "my7abfc39the",
+  "createdAt": 1798462802019,
+  "name": "Polo USA սվիտեր 🇺🇸",
+  "price": 8900,
+  "category": "սվիտեր",
+  "description": "Polo USA սպիտակ սվիտեր,բամբակյա",
+  "images": [
+   "images/my7aazhp8xur.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "my7a966ss9a8",
   "createdAt": 1798462696853,
   "name": "Polo USA սվիտեր",
