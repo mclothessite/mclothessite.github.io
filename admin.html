@@ -311,8 +311,10 @@ async function vSlips(){
       const allSnap=await firebase.firestore().collection('users').doc(userId).collection('orders').orderBy('createdAt','desc').get();
       const publicOrders=allSnap.docs.map(d=>{const v=d.data();return{id:String(v.id||d.id),date:String(v.date||''),createdAt:Number(v.createdAt||0),items:Array.isArray(v.items)?v.items.map(x=>({name:String(x.name||''),size:String(x.size||''),qty:Number(x.qty||1)})):[],total:Number(v.total||0),status:String(v.status||'received-order'),statusUpdatedAt:Number(v.statusUpdatedAt||0)};});
       if(!publicOrders.length)throw new Error('Այս հաճախորդի պատվերները չեն գտնվել');
-      const token=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
-      await firebase.firestore().collection('publicCustomerViews').doc(token).set({uid:userId,orders:publicOrders,createdAt:Date.now()});
+      const publicViews=firebase.firestore().collection('publicCustomerViews');
+      const existingView=await publicViews.where('uid','==',userId).limit(1).get();
+      const token=existingView.empty?Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join(''):existingView.docs[0].id;
+      await publicViews.doc(token).set({uid:userId,orders:publicOrders,updatedAt:Date.now()});
       const url=new URL('order-status.html',location.origin+location.pathname.replace(/admin\.html.*$/,''));
       url.searchParams.set('t',token);
       const qrUrl=url.toString();
