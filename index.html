@@ -808,7 +808,7 @@ async function mcSetProfile(user){
   catch(e){console.warn('Mclothes card registration sync failed:',e)}
   syncRegBtn();
 }
-window.mcAuth.onAuthStateChanged(async user=>{if(user){await user.reload().catch(()=>{});if(user.emailVerified)await mcSetProfile(user);else{profile=null;syncRegBtn()}}else{profile=null;syncRegBtn()}});
+window.mcAuth.onAuthStateChanged(async user=>{if(user){await user.reload().catch(()=>{});if(user.emailVerified){await mcSetProfile(user);if(new URLSearchParams(location.search).get('open')==='orders')showMyOrders()}else{profile=null;syncRegBtn();if(new URLSearchParams(location.search).get('open')==='orders')showMyOrders()}}else{profile=null;syncRegBtn();if(new URLSearchParams(location.search).get('open')==='orders')showMyOrders()}});
 async function getJSON(f,fb){try{const r=await fetch(f+'?t='+Date.now());if(!r.ok)throw 0;return await r.json()}catch(e){return fb}}
 async function load(){
   [products,cfg,loyData]=await Promise.all([getJSON('products.json',[]),getJSON('config.json',DEF_CFG),getJSON('loyalty.json',{})]);
