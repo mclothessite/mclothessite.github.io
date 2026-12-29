@@ -918,7 +918,7 @@ function rm(i){cart.splice(i,1);saveCart();renderCart()}
 function checkout(){
   if(!window.mcAuth.currentUser||!window.mcAuth.currentUser.emailVerified||!profile||!profile.card){showRegister(checkout);return}
   $('dTitle').textContent='Պատվերի ձևակերպում';
-  const total=cart.reduce((a,c)=>a+line(c).p.price*c.qty,0);
+  const total=cart.reduce((a,c)=>a+salePrice(line(c).p)*c.qty,0);
   const hasPre=cart.some(c=>line(c).s.status==='preorder');
   const pays=payments();
   const dc=cfg.delivery||{};
