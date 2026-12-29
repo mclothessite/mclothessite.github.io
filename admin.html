@@ -225,7 +225,7 @@ async function editProduct(id){
   const sizeList=[...STD_SIZES,...p.sizes.map(s=>s.size).filter(s=>!STD_SIZES.includes(s))];
   $('modalBody').innerHTML=`<button class="x" onclick="closeM()">×</button><h2 style="margin-top:0">${id?'Խմբագրել ապրանքը':'Նոր ապրանք'}</h2>
   <label>Անուն *</label><input id="fn" value="${esc(p.name)}" maxlength="120">
-  <div class="row"><div><label>Գին (֏) *</label><input id="fp" type="number" min="0" value="${esc(p.price)}"></div><div><label>Զեղչված գին (֏)</label><input id="fsaleprice" type="number" min="0" max="${esc(p.price)}" step="1" value="${esc(Number(p.discount)>0?Math.round(Number(p.price)*(1-Number(p.discount)/100)):"")}" placeholder="օր.՝ 6900"></div></div><div><label>Կատեգորիա</label><input id="fc" value="${esc(p.category)}" maxlength="40" placeholder="օր.՝ Վերնաշապիկ"></div></div>
+  <div class="row"><div><label>Գին (֏) *</label><input id="fp" type="number" min="0" value="${esc(p.price)}"></div><div><label>Զեղչ (%)</label><input id="fdiscount" type="number" min="0" max="90" step="0.1" value="${esc(Number(p.discount)>0?p.discount:"")}" placeholder="օր.՝ 30"></div></div><div><label>Կատեգորիա</label><input id="fc" value="${esc(p.category)}" maxlength="40" placeholder="օր.՝ Վերնաշապիկ"></div></div>
   <label>Նկարագրություն</label><textarea id="fd" maxlength="2000">${esc(p.description)}</textarea>
   <label>Նկարներ (սեղմեք՝ ընտրելու համար, թիվը ցույց է տալիս հերթականությունը, առաջինը գլխավորն է)</label>
   <button class="btn ghost small" id="fup">+ Վերբեռնել նոր նկար</button>
@@ -252,7 +252,7 @@ async function editProduct(id){
     if(!price||price<0)return $('ferr').textContent='Լրացրեք գինը';
     if(!sizes.length)return $('ferr').textContent='Նշեք առնվազն մեկ չափս և դրա կարգավիճակը';
     $('fsave').disabled=true;$('ferr').textContent='';
-    const salePrice=Math.round(Number($("fsaleprice").value)||0);\n    if(salePrice>0&&salePrice>=price)return $("ferr").textContent="Զեղչված գինը պետք է փոքր լինի սկզբնական գնից";\n    const discount=salePrice>0?Math.min(90,Math.max(0,Number(((1-salePrice/price)*100).toFixed(4)))):0;
+    const discount=Math.min(90,Math.max(0,Number($("fdiscount").value)||0));
     const rec={name,price,discount,category:$('fc').value.trim(),description:$('fd').value.trim(),images:sel,sizes};
     try{
       await updateFile('products.json',[],ps=>id?ps.map(x=>x.id===id?{...x,...rec}:x):[{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),createdAt:Date.now(),...rec},...ps],id?'Ապրանքի փոփոխություն':'Նոր ապրանք');
