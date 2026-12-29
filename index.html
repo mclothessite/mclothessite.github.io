@@ -853,7 +853,7 @@ function renderGrid(){
     const image=(p.images||[])[0]||'';
     return `<article class="card product-card" tabindex="0" role="button" aria-label="${esc(p.name)} — ${money(salePrice(p))}" onclick="openP('${esc(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openP('${esc(p.id)}')}">
       <div class="im" ${bg(image)}>
-        ${allPre?'<span class="badge dark">Պատվերով</span>':'<span class="badge stock-badge">Առկա է</span>'}
+        ${allPre?'<span class="badge dark">Պատվերով</span>':'<span class="badge stock-badge">Առկա է</span>'}${Number(p.discount)>0?`<span class="sale-tag">−${Math.min(90,Math.max(0,Number(p.discount)||0))}% ԶԵՂՉ</span>`:'' }
         <button type="button" class="favorite-btn ${liked?'liked':''}" aria-label="${liked?'Հեռացնել ընտրվածներից':'Ավելացնել ընտրվածներին'}" aria-pressed="${liked}" onclick="toggleFavorite('${esc(p.id)}',event)">${liked?'♥':'♡'}</button>
         <span class="image-view">Դիտել ապրանքը <b>↗</b></span>
       </div>
