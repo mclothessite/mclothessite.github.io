@@ -80,7 +80,13 @@ const STD_SIZES=['XS','S','M','L','XL','XXL'];
 const DEF_PAY=[{id:'cod',label:'Վճարում ստանալիս',details:'Կանխիկ՝ առաքիչին կամ ՀայՓոստի բաժանմունքում',enabled:true},
  {id:'card',label:'Քարտային փոխանցում',details:'',enabled:true},{id:'idram',label:'Idram',details:'',enabled:true},{id:'telcell',label:'Telcell Wallet',details:'',enabled:false}];
 const MC_FIREBASE_CONFIG={apiKey:"AIzaSyDY6hLYYkmFlyn7ou-1oPwo5cyqUA6OW-w",authDomain:"mclothes-d26b9.firebaseapp.com",projectId:"mclothes-d26b9",storageBucket:"mclothes-d26b9.firebasestorage.app",messagingSenderId:"49661076723",appId:"1:49661076723:web:b16540ecb353807e270386",measurementId:"G-F4G6GJQHBH"};
-firebase.initializeApp(MC_FIREBASE_CONFIG);
+let firebaseReady=false;
+try{
+  if(window.firebase){
+    if(!firebase.apps.length)firebase.initializeApp(MC_FIREBASE_CONFIG);
+    firebaseReady=true;
+  }
+}catch(firebaseInitError){console.warn('Firebase-ը չբեռնվեց․ ադմինի հիմնական բաժինները կաշխատեն առանց դրա։',firebaseInitError)}
 const ADMIN_EMAIL="karapetyanmakich8@gmail.com";
 let adminFirebaseUser=null;
 let G=null,tab='products',products=[],media=[];
@@ -325,6 +331,7 @@ async function vLoyal(){
   async function showLy(){
     const entered=($('ly_p').value||'').trim().toLowerCase();const data=(await readFile('loyalty.json',{})).data||{};let k=entered;
     if(/^\d{6}$/.test(entered)){
+      if(!firebaseReady){toast('Firebase-ը չի բեռնվել։ Թարմացրեք էջը և փորձեք նորից։');return}
       const au=firebase.auth().currentUser;
       if(!au||au.email!==ADMIN_EMAIL||!au.emailVerified){toast('6-նիշ համարով որոնելու համար նախ «Պատվերներ» բաժնում մուտք գործեք Firebase ադմինի հաշվով։');return}
       const snap=await firebase.firestore().collection('users').where('cardCode','==',entered).limit(2).get();
