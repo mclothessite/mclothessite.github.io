@@ -41,6 +41,13 @@ service cloud.firestore {
         ];
     }
 
+    // QR-ով հասանելի է միայն կոնկրետ պատվիրվածի սահմանափակ, ոչ անձնական տվյալներով տեսքը։
+    match /publicOrderViews/{token} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update, delete: if isAdmin();
+    }
+
     match /news/{newsId} {
       allow read: if isAdmin() || resource.data.active == true;
       allow create: if isAdmin()
