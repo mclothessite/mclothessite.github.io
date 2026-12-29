@@ -1,5 +1,47 @@
 [
  {
+  "id": "my8z8mhi43jq",
+  "createdAt": 1798565127895,
+  "name": "USA զիպկա",
+  "price": 9900,
+  "discount": 30.3,
+  "category": "զիպկա",
+  "description": "Usa դրոշով զիպկա,բամբակյա,մոխրագույն🇺🇸",
+  "images": [
+   "images/my8z7ceuumsl.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   },
+   {
+    "size": "3XL",
+    "status": "preorder"
+   },
+   {
+    "size": "4XL",
+    "status": "preorder"
+   },
+   {
+    "size": "5XL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "my8tk1vb43fl",
   "createdAt": 1798555583351,
   "name": "Polo զիպկա",
