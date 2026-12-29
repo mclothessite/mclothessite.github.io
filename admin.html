@@ -33,6 +33,7 @@
 .note{background:#fdf0dc;color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
 </style>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -63,6 +64,7 @@
     <button class="tab" data-t="orders">Պատվերներ</button>
     <button class="tab" data-t="news">Նորություններ</button>
     <button class="tab" data-t="loyal">Քարտ</button>
+    <button class="tab" data-t="slips">Թերթիկներ</button>
     <button class="tab" data-t="settings">Կարգավորումներ</button>
   </div>
   <div class="wrap" id="view"></div>
@@ -173,7 +175,7 @@ $('sf').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';
 function logout(){G=null;try{sessionStorage.removeItem('mc_gh')}catch(e){}location.reload()}
 function start(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');show(tab)}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));show(tab)});
-function show(t){({products:vProducts,media:vMedia,track:vTrack,orders:vOrders,news:vNews,loyal:vLoyal,settings:vSettings})[t]().catch(err=>{$('view').innerHTML=`<p style="color:var(--bad)">${esc(err.message)}</p>`;if(err.status===401)logout()})}
+function show(t){({products:vProducts,media:vMedia,track:vTrack,orders:vOrders,news:vNews,loyal:vLoyal,slips:vSlips,settings:vSettings})[t]().catch(err=>{$('view').innerHTML=`<p style="color:var(--bad)">${esc(err.message)}</p>`;if(err.status===401)logout()})}
 
 // ---------- Նկարներ ----------
 function compress(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
@@ -285,6 +287,43 @@ async function renderAdminOrders(){
     $('ordRefresh').onclick=renderAdminOrders;
     $('view').querySelectorAll('.ordSave').forEach(b=>b.onclick=async()=>{const s=$('view').querySelector('.ordStatus[data-path="'+b.dataset.path+'"]');b.disabled=true;try{await firebase.firestore().doc(b.dataset.path).update({status:s.value,statusUpdatedAt:Date.now()});toast('Կարգավիճակը պահպանվեց')}catch(e){toast('Սխալ․ '+e.message)}finally{b.disabled=false}});
   }catch(e){$('view').innerHTML='<h2>Պատվերներ</h2><p style="color:var(--bad)">Բեռնումը չհաջողվեց։ Ստուգեք Firestore Rules-ը։ '+esc(e.message)+'</p>'}
+}
+
+// ---------- Պատվերի թերթիկներ ----------
+async function vSlips(){
+  const user=firebase.auth().currentUser;
+  if(!user||user.email!==ADMIN_EMAIL){$('view').innerHTML='<h2>Պատվերի թերթիկներ</h2><p class="muted">Նախ մուտք գործեք ադմինի Firebase հաշվով՝ «Պատվերներ» բաժնում։</p><button class="btn" id="slipLogin">Բացել Պատվերներ բաժինը</button>';$('slipLogin').onclick=()=>{tab='orders';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t==='orders'));show('orders')};return}
+  await user.reload();if(!user.emailVerified){renderAdminEmailVerification(user);return}
+  $('view').innerHTML='<h2>Պատվերի թերթիկներ</h2><p class="muted">Բեռնվում են պատվերները…</p>';
+  const snap=await firebase.firestore().collectionGroup('orders').limit(200).get();
+  const docs=snap.docs.sort((a,b)=>Number(b.data().createdAt||0)-Number(a.data().createdAt||0));
+  if(!docs.length){$('view').innerHTML='<h2>Պատվերի թերթիկներ</h2><p class="muted">Պատվերներ դեռ չկան։</p>';return}
+  window.mcSlipOrders=docs.map(d=>({path:d.ref.path,...d.data()}));
+  $('view').innerHTML='<h2>Պատվերի թերթիկներ</h2><p class="muted">Ընտրեք պատվերը և ստեղծեք առանձին QR-ով թերթիկ։ QR-ը բացում է միայն տվյալ պատվերի ընթացքը՝ առանց գրանցման։ Թերթիկում անձնական տվյալներ չեն ցուցադրվում։</p><div class="setbox"><label>Պատվեր</label><select id="slipOrder" style="width:100%">'+window.mcSlipOrders.map((o,i)=>'<option value="'+i+'">'+esc(o.id||'Պատվեր')+' · '+esc(o.customerName||'Հաճախորդ')+' · '+money(o.total||0)+'</option>').join('')+'</select><button class="btn" id="makeSlip" style="margin-top:12px">Ստեղծել թերթիկ</button><p id="slipMsg" class="muted"></p></div><div id="slipPreview" style="margin-top:18px"></div>';
+  $('makeSlip').onclick=async()=>{
+    const o=window.mcSlipOrders[Number($('slipOrder').value)];
+    if(!o)return;
+    const btn=$('makeSlip');btn.disabled=true;$('slipMsg').textContent='Ստեղծվում է անվտանգ հղում…';
+    try{
+      const bytes=crypto.getRandomValues(new Uint8Array(24));
+      const token=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+      const publicData={orderId:String(o.id||''),date:String(o.date||''),items:(o.items||[]).map(x=>({name:String(x.name||''),size:String(x.size||''),qty:Number(x.qty)||1})),total:Number(o.total)||0,status:String(o.status||'received-order'),createdAt:Date.now()};
+      await firebase.firestore().collection('publicOrderViews').doc(token).set(publicData);
+      const url=location.origin+location.pathname.replace(/admin\.html.*$/,'')+'order-status.html?t='+token;
+      const box=document.createElement('div');box.className='setbox';box.style.maxWidth='440px';box.style.margin='0 auto';box.style.textAlign='center';
+      box.innerHTML='<div style="font-family:Georgia,serif;font-size:26px;font-weight:bold;letter-spacing:2px">M CLOTHES</div><div style="font-size:12px;letter-spacing:3px;margin:8px 0 18px">ՇՆՈՐՀԱԿԱԼ ԵՆՔ ՁԵՐ ՊԱՏՎԵՐԻ ՀԱՄԱՐ</div><div style="font-size:17px;font-weight:700">Պատվեր '+esc(o.id||'')+'</div><p class="muted">Սկանավորեք QR կոդը՝ պատվերի ընթացքին հետևելու համար</p><div id="slipQr" style="display:flex;justify-content:center;margin:16px auto"></div><div style="font-size:12px;color:#777">Mclothes · Ձեր ոճը՝ մեր հոգածությամբ</div><button class="btn" id="downloadSlip" style="margin-top:14px">Ներբեռնել PNG թերթիկը</button><p class="muted" style="font-size:11px;word-break:break-all">'+esc(url)+'</p>';
+      $('slipPreview').replaceChildren(box);
+      if(!window.QRCode)throw new Error('QR գրադարանը չբեռնվեց։ Թարմացրեք էջը։');
+      new QRCode(box.querySelector('#slipQr'),{text:url,width:180,height:180,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+      box.querySelector('#downloadSlip').onclick=()=>{
+        const qr=box.querySelector('#slipQr canvas')||box.querySelector('#slipQr img');
+        const qsrc=qr.tagName==='CANVAS'?qr.toDataURL('image/png'):qr.src;
+        const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,900,1200);x.fillStyle='#171717';x.textAlign='center';x.font='bold 54px Georgia';x.fillText('M CLOTHES',450,150);x.font='bold 30px Arial';x.fillText('ՇՆՈՐՀԱԿԱԼ ԵՆՔ ՁԵՐ ՊԱՏՎԵՐԻ ՀԱՄԱՐ',450,235);x.font='bold 34px Arial';x.fillText('Պատվեր '+String(o.id||''),450,330);x.font='25px Arial';x.fillStyle='#555';x.fillText('Սկանավորեք QR կոդը՝ պատվերի ընթացքին հետևելու համար',450,400);x.drawImage(img,315,455,270,270);x.font='22px Arial';x.fillStyle='#555';x.fillText('Mclothes · Ձեր ոճը՝ մեր հոգածությամբ',450,830);x.font='16px Arial';x.fillText('Պահպանեք այս թերթիկը մինչև պատվերի ստացումը',450,880);const a=document.createElement('a');a.download='mclothes-order-'+String(o.id||'slip')+'.png';a.href=c.toDataURL('image/png');a.click()};img.src=qsrc;
+      };
+      $('slipMsg').textContent='Թերթիկը պատրաստ է։ QR հղումը ստեղծվել է։';
+    }catch(e){$('slipMsg').textContent='Սխալ՝ '+e.message}
+    finally{btn.disabled=false}
+  };
 }
 
 // ---------- Նորություններ ----------
