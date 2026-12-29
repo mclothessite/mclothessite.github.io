@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#171717"><title>Mclothes — Պատվերի ընթացք</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ef;color:#222;font-family:Arial,sans-serif}.wrap{max-width:520px;margin:7vh auto;padding:18px}.card{background:#fff;border:1px solid #e8e3dc;border-radius:16px;padding:26px;box-shadow:0 8px 30px #00000008}.brand{text-align:center;font: bold 26px Georgia;letter-spacing:3px}.sub{text-align:center;color:#888;font-size:11px;letter-spacing:2px;margin:8px 0 28px}.muted{color:#777;font-size:13px;line-height:1.6}.status{padding:13px;border-radius:10px;background:#f2eee7;font-weight:700;margin:16px 0}.line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}.total{font-weight:700;font-size:18px;margin-top:18px;display:flex;justify-content:space-between}.err{text-align:center;padding:32px 8px;color:#8a4b38}
+</style><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script></head>
+<body><main class="wrap"><section class="card"><div class="brand">M CLOTHES</div><div class="sub">ՊԱՏՎԵՐԻ ԸՆԹԱՑՔ</div><div id="content" class="muted" style="text-align:center">Բեռնվում է…</div></section><p class="muted" style="text-align:center;margin-top:18px">Mclothes · Շնորհակալ ենք մեզ ընտրելու համար</p></main>
+<script>
+const cfg={apiKey:"AIzaSyDY6hLYYkmFlyn7ou-1oPwo5cyqUA6OW-w",authDomain:"mclothes-d26b9.firebaseapp.com",projectId:"mclothes-d26b9",storageBucket:"mclothes-d26b9.firebasestorage.app",messagingSenderId:"49661076723",appId:"1:49661076723:web:b16540ecb353807e270386"};
+firebase.initializeApp(cfg);
+const labels={'received-order':'Պատվերը ստացվել է','on-the-way':'Ճանապարհին է','in-armenia':'Հայաստանում է','delivering':'Առաքվում է ձեզ մոտ','ready':'Պատրաստ է ստացման','received':'Ստացված է ✓'};
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(async()=>{
+ const token=new URLSearchParams(location.search).get('t');
+ const el=document.getElementById('content');
+ if(!token||!/^[a-f0-9]{48}$/.test(token)){el.innerHTML='<div class="err">Հղումը սխալ է կամ ամբողջական չէ։</div>';return}
+ try{
+  const d=await firebase.firestore().collection('publicOrderViews').doc(token).get();
+  if(!d.exists){el.innerHTML='<div class="err">Այս պատվերի հղումը չի գտնվել։ Խնդրում ենք կապվել Mclothes-ի հետ։</div>';return}
+  const o=d.data(),status=labels[o.status]||'Պատվերը մշակվում է';
+  el.innerHTML='<div style="text-align:center"><div style="font-size:12px;color:#999">ՊԱՏՎԵՐԻ ՀԱՄԱՐ</div><div style="font-size:24px;font-weight:700;margin:5px 0 12px">'+safe(o.orderId)+'</div><div class="status">'+safe(status)+'</div><div class="muted">'+safe(o.date||'')+'</div></div><h3 style="font-size:15px;margin:26px 0 8px">Պատվերի կազմը</h3>'+(Array.isArray(o.items)?o.items.map(x=>'<div class="line"><span>'+safe(x.name)+' · '+safe(x.size)+'</span><b>× '+safe(x.qty)+'</b></div>').join(''):'')+'<div class="total"><span>Ընդամենը</span><span>'+Number(o.total||0).toLocaleString('hy-AM')+' ֏</span></div><p class="muted" style="margin-top:24px">Այս էջը ցույց է տալիս միայն այս պատվերի ընթացքը։ Գրանցվել կամ մուտք գործել պետք չէ։</p>';
+ }catch(e){el.innerHTML='<div class="err">Տվյալները բեռնել չհաջողվեց։ Փորձեք մի փոքր ուշ։</div>'}
+})();
+</script></body></html>
