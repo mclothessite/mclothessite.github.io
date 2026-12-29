@@ -18,6 +18,7 @@
 <meta name="theme-color" content="#171a16">
 <link rel="stylesheet" href="style.css">
 <style>
+.sale-old{display:inline-block;margin-right:7px;color:#938a80;text-decoration:line-through;font-size:.82em;font-weight:500}.sale-new{color:#d64b4b;font-weight:850}.sale-percent{display:inline-block;margin-left:7px;padding:3px 6px;background:#8f242b;color:#fff;font-size:9px;font-weight:800;vertical-align:middle}.sale-tag{position:absolute;z-index:2;top:10px;left:10px;padding:6px 9px;background:#8f242b;color:#fff;font-size:10px;font-weight:850}.product-detail-price{font-size:20px;font-weight:700}
 header{position:sticky;top:0;background:rgba(250,248,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
 .bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
 .brand{font-size:26px;font-weight:800;letter-spacing:.5px}
@@ -604,6 +605,8 @@ window.MC_SEASONAL_THEMES = {
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const money=n=>Number(n).toLocaleString('hy-AM')+' ֏';
+const salePrice=p=>Math.max(0,Math.round(Number(p.price||0)*(1-Math.min(90,Math.max(0,Number(p.discount)||0))/100)));
+const priceHtml=p=>Number(p.discount)>0?`<span class="sale-old">${money(p.price)}</span><span class="sale-new">${money(salePrice(p))}</span><span class="sale-percent">−${Math.min(90,Math.max(0,Number(p.discount)||0))}%</span>`:money(p.price);
 const deliveryEstimate=()=>{
   const now=new Date(),from=new Date(now),to=new Date(now);
   from.setDate(from.getDate()+7);to.setDate(to.getDate()+12);
@@ -834,8 +837,8 @@ function renderGrid(){
     return categoryMatch&&(!query||text.includes(query))&&(!showFavorites||favorites.includes(p.id));
   });
   if(sortMode==='newest')list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  if(sortMode==='price-low')list.sort((a,b)=>Number(a.price)-Number(b.price));
-  if(sortMode==='price-high')list.sort((a,b)=>Number(b.price)-Number(a.price));
+  if(sortMode==='price-low')list.sort((a,b)=>salePrice(a)-salePrice(b));
+  if(sortMode==='price-high')list.sort((a,b)=>salePrice(b)-salePrice(a));
   if(sortMode==='name')list.sort((a,b)=>String(a.name).localeCompare(String(b.name),'hy'));
   $('resultCount').textContent=`${list.length} ապրանք՝ ${products.length}-ից`;
   $('favCount').textContent=favorites.length;
@@ -848,13 +851,13 @@ function renderGrid(){
     const allPre=p.sizes.every(s=>s.status==='preorder');
     const liked=favorites.includes(p.id);
     const image=(p.images||[])[0]||'';
-    return `<article class="card product-card" tabindex="0" role="button" aria-label="${esc(p.name)} — ${money(p.price)}" onclick="openP('${esc(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openP('${esc(p.id)}')}">
+    return `<article class="card product-card" tabindex="0" role="button" aria-label="${esc(p.name)} — ${money(salePrice(p))}" onclick="openP('${esc(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openP('${esc(p.id)}')}">
       <div class="im" ${bg(image)}>
         ${allPre?'<span class="badge dark">Պատվերով</span>':'<span class="badge stock-badge">Առկա է</span>'}
         <button type="button" class="favorite-btn ${liked?'liked':''}" aria-label="${liked?'Հեռացնել ընտրվածներից':'Ավելացնել ընտրվածներին'}" aria-pressed="${liked}" onclick="toggleFavorite('${esc(p.id)}',event)">${liked?'♥':'♡'}</button>
         <span class="image-view">Դիտել ապրանքը <b>↗</b></span>
       </div>
-      <div class="tx"><div class="product-category">${esc(p.category||'M CLOTHES')}</div><div class="nm">${esc(p.name)}</div>${allPre?`<div style="margin-top:7px;color:#8a6a49;font-size:10px;line-height:1.45">7–12 օրում · Հիմա պատվիրելու դեպքում՝ մոտ. ${deliveryEstimate()}</div>`:'' }<div class="product-bottom"><div class="pr">${money(p.price)}</div><span class="product-arrow" aria-hidden="true">↗</span></div></div>
+      <div class="tx"><div class="product-category">${esc(p.category||'M CLOTHES')}</div><div class="nm">${esc(p.name)}</div>${allPre?`<div style="margin-top:7px;color:#8a6a49;font-size:10px;line-height:1.45">7–12 օրում · Հիմա պատվիրելու դեպքում՝ մոտ. ${deliveryEstimate()}</div>`:'' }<div class="product-bottom"><div class="pr">${priceHtml(p)}</div><span class="product-arrow" aria-hidden="true">↗</span></div></div>
     </article>`;
   }).join('');
 }
@@ -877,7 +880,7 @@ function openP(id){
   const p=curP,imgs=(p.images&&p.images.length)?p.images:[''];
   $('pmBody').innerHTML=`<button class="x" onclick="closeP()">×</button><div class="pgal">
     <div><div class="pmain" id="pmain" ${bg(imgs[0])}></div>${imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<div class="${i?'':'on'}" ${bg(u)} onclick="pick(${i},this)"></div>`).join('')}</div>`:''}</div>
-    <div><h2 style="margin:0 0 4px">${esc(p.name)}</h2><div style="font-size:20px;font-weight:700">${money(p.price)}</div>
+    <div><h2 style="margin:0 0 4px">${esc(p.name)}</h2><div class="product-detail-price">${priceHtml(p)}</div>
     ${p.description?`<p class="muted" style="white-space:pre-wrap">${esc(p.description)}</p>`:''}
     <label>Չափս</label><div class="sizes">${p.sizes.map(s=>`<button class="sz" data-s="${esc(s.size)}">${esc(s.size)}<small>${s.status==='instock'?'առկա է':'պատվերով'}</small></button>`).join('')}</div>
     <div id="stat" class="stat muted">Ընտրեք չափսը</div>
@@ -899,9 +902,9 @@ function line(c){const p=products.find(x=>x.id===c.productId),s=p.sizes.find(z=>
 function renderCart(){
   $('dTitle').textContent='Զամբյուղ';
   if(!cart.length){$('dBody').innerHTML='<div class="empty">Զամբյուղը դատարկ է</div>';return}
-  const total=cart.reduce((a,c)=>a+line(c).p.price*c.qty,0);
+  const total=cart.reduce((a,c)=>a+salePrice(line(c).p)*c.qty,0);
   $('dBody').innerHTML=cart.map((c,i)=>{const {p,s}=line(c);return `<div class="ci"><div class="ph" ${bg((p.images||[])[0])}></div><div class="in">
-    <b>${esc(p.name)}</b><div class="muted">Չափս՝ ${esc(c.size)} · ${money(p.price)}</div>
+    <b>${esc(p.name)}</b><div class="muted">Չափս՝ ${esc(c.size)} · ${priceHtml(p)}</div>
     <div class="badge ${s.status==='instock'?'ok':'warn'}" style="margin-top:4px">${s.status==='instock'?'Առկա է':`Պատվերով՝ 7–12 օրում<br><small style="display:block;margin-top:4px">Եթե պատվիրեք հիմա՝ մոտավոր կհասնի ${deliveryEstimate()}</small>`}</div>
     <div class="qty"><button onclick="chq(${i},-1)">−</button><span>${c.qty}</span><button onclick="chq(${i},1)">+</button><button style="margin-left:10px;width:auto;padding:0 8px" onclick="rm(${i})">Հեռացնել</button></div></div></div>`}).join('')
    +`<div class="tot"><span>Ընդամենը</span><span>${money(total)}</span></div><div id="cartCard"></div><button class="btn" style="width:100%" onclick="checkout()">Շարունակել</button>`;
@@ -986,7 +989,7 @@ function checkout(){
     const dsc=disc(),use=cardUse();
     const grand=total-dsc-use+(hp?hpPrice:0);
     const id='M'+Date.now().toString().slice(-7);
-    const items=cart.map(c=>{const {p,s}=line(c);return `• ${p.name} — չափս ${c.size} — ${c.qty} × ${p.price} ֏ — ${s.status==='instock'?'ԱՌԿԱ Է':`ՊԱՏՎԵՐՈՎ (7–12 օր, մոտավոր՝ ${deliveryEstimate()})`}`}).join('\n');
+    const items=cart.map(c=>{const {p,s}=line(c);return `• ${p.name} — չափս ${c.size} — ${c.qty} × ${salePrice(p)} ֏${Number(p.discount)>0?` (սկզբնական ${p.price} ֏, զեղչ՝ ${p.discount}%)`:``} — ${s.status==='instock'?'ԱՌԿԱ Է':`ՊԱՏՎԵՐՈՎ (7–12 օր, մոտավոր՝ ${deliveryEstimate()})`}`}).join('\n');
     const msg=`Պատվեր ${id}\n\nՀաճախորդ՝ ${f.name.value}\nՀեռախոս՝ ${f.phone.value}\nԷլ. փոստ՝ ${profile.email}\nՍտացված պատվերներ (հավատարմություն)՝ ${loy.n}\nՔարտի մնացորդ մինչ այս պատվերը՝ ${loy.b} ֏\nՔարտի համար՝ ${profile.cardNumber||cardShortNumber(profile.card)}\nՔարտի QR կոդ՝ ${profile.card}\n\nԱռաքում՝ ${hp?'ՀայՓոստի բաժանմունք ('+hpPrice+' ֏)':'Yandex առաքում (գինը կճշտվի ըստ հասցեի)'}\n${f.city.value}, ${f.detail.value}\n\n${items}\n\nԱպրանքներ՝ ${total} ֏\n${dsc?`ԶԵՂՉ ${loy.percent}%՝ −${dsc} ֏ (${loy.n} ստացված պատվերից հետո)\n`:''}${use?`ՔԱՐՏԻՑ ՕԳՏԱԳՈՐԾՎԱԾ՝ −${use} ֏ (հանել հաճախորդի քարտից ադմինում, պատվեր ${id})\n`:''}Առաքում՝ ${hp?hpPrice+' ֏':'կճշտվի'}\nԸնդամենը՝ ${grand} ֏${hp?'':' + առաքում'}\nՎճարում՝ ${pay?pay.label:''}\n${f.note.value?'Նշում՝ '+f.note.value+'\n':''}`;
     try{
       await sendMail('Mclothes — նոր պատվեր '+id,f.name.value,profile.email,msg);
@@ -994,7 +997,7 @@ function checkout(){
       toast(/activat/i.test(m)?'Պատվերի ընդունումը դեռ չի ակտիվացվել (խանութի էլ. փոստում հաստատման նամակ կա)։ Փորձեք մի քանի րոպեից։':'Չհաջողվեց ուղարկել պատվերը, փորձեք նորից'+(m?' ('+m.slice(0,80)+')':''));
       f.dataset.submitting='0';submitBtn.disabled=false;submitBtn.removeAttribute('aria-busy');
       submitBtn.textContent='Հաստատել պատվերը';return}
-    const orderSynced=await saveMyOrder({id,date:new Date().toLocaleString('hy-AM'),createdAt:Date.now(),items:cart.map(c=>{const {p}=line(c);return{name:p.name,size:c.size,qty:c.qty,price:Number(p.price)||0}}),subtotal:total,discount:dsc,loyaltyUsed:use,shippingCost:hp?hpPrice:null,total:grand,customerName:f.name.value.trim(),customerPhone:f.phone.value.trim(),customerEmail:profile.email,city:f.city.value.trim(),address:f.detail.value.trim(),deliveryMethod:hp?'ՀայՓոստի բաժանմունք':'Yandex առաքում',paymentMethod:pay?pay.label:'',note:f.note.value.trim()});
+    const orderSynced=await saveMyOrder({id,date:new Date().toLocaleString('hy-AM'),createdAt:Date.now(),items:cart.map(c=>{const {p}=line(c);return{name:p.name,size:c.size,qty:c.qty,price:salePrice(p),originalPrice:Number(p.price)||0,productDiscount:Number(p.discount)||0}}),subtotal:total,discount:dsc,loyaltyUsed:use,shippingCost:hp?hpPrice:null,total:grand,customerName:f.name.value.trim(),customerPhone:f.phone.value.trim(),customerEmail:profile.email,city:f.city.value.trim(),address:f.detail.value.trim(),deliveryMethod:hp?'ՀայՓոստի բաժանմունք':'Yandex առաքում',paymentMethod:pay?pay.label:'',note:f.note.value.trim()});
     cart=[];saveCart();
     if(use>0){try{const H=JSON.parse(localStorage.getItem('mc_holds')||'[]');H.push({k:profile.card,id,amount:use,b:loy.real,ts:Date.now()});localStorage.setItem('mc_holds',JSON.stringify(H))}catch(err){}}
     try{const o=JSON.parse(localStorage.getItem('mc_orders')||'[]');o.push(id);localStorage.setItem('mc_orders',JSON.stringify(o.slice(-20)))}catch(err){}
