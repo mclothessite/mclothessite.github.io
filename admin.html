@@ -33,9 +33,9 @@
 .note{background:#fdf0dc;color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
 </style>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
 <body>
 <div id="loginView" class="login">
@@ -81,12 +81,14 @@ const DEF_PAY=[{id:'cod',label:'Վճարում ստանալիս',details:'Կան
  {id:'card',label:'Քարտային փոխանցում',details:'',enabled:true},{id:'idram',label:'Idram',details:'',enabled:true},{id:'telcell',label:'Telcell Wallet',details:'',enabled:false}];
 const MC_FIREBASE_CONFIG={apiKey:"AIzaSyDY6hLYYkmFlyn7ou-1oPwo5cyqUA6OW-w",authDomain:"mclothes-d26b9.firebaseapp.com",projectId:"mclothes-d26b9",storageBucket:"mclothes-d26b9.firebasestorage.app",messagingSenderId:"49661076723",appId:"1:49661076723:web:b16540ecb353807e270386",measurementId:"G-F4G6GJQHBH"};
 let firebaseReady=false;
-try{
-  if(window.firebase){
-    if(!firebase.apps.length)firebase.initializeApp(MC_FIREBASE_CONFIG);
-    firebaseReady=true;
-  }
-}catch(firebaseInitError){console.warn('Firebase-ը չբեռնվեց․ ադմինի հիմնական բաժինները կաշխատեն առանց դրա։',firebaseInitError)}
+window.addEventListener('DOMContentLoaded',()=>{
+  try{
+    if(window.firebase){
+      if(!firebase.apps.length)firebase.initializeApp(MC_FIREBASE_CONFIG);
+      firebaseReady=true;
+    }
+  }catch(firebaseInitError){console.warn('Firebase-ը չբեռնվեց․ ադմինի հիմնական բաժինները կաշխատեն առանց դրա։',firebaseInitError)}
+});
 const ADMIN_EMAIL="karapetyanmakich8@gmail.com";
 let adminFirebaseUser=null;
 let G=null,tab='products',products=[],media=[];
