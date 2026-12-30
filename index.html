@@ -544,6 +544,28 @@ header .cnt{background:#f8dce0!important;color:#8f1021!important}
 @media(max-width:760px){.holiday-ribbon{height:34px;min-height:34px}.winter-visual{min-height:290px}.winter-visual:after{transform-origin:center}}
 @media(prefers-reduced-motion:reduce){.holiday-ribbon .ribbon-track,.winter-visual:before,.winter-visual:after{animation:none!important}}
 
+
+/* Final adjustment: fully red hero poster + brighter realistic sale-side burst */
+.hero.winter-hero{background:#a20d25!important;border:0!important;box-shadow:0 18px 48px rgba(105,0,20,.24)!important;overflow:hidden}
+.winter-hero .hero-copy{background:linear-gradient(135deg,#8f071d 0%,#bd1732 55%,#8d071c 100%)!important;color:#fff!important}
+.winter-hero .hero-brand-caption,.winter-hero .hero-kicker,.winter-hero .hero-desc,.winter-hero .hero-note{color:#ffe8eb!important}
+.winter-hero .hero-dot{background:#ffd6a0!important;box-shadow:0 0 0 4px rgba(255,255,255,.15)!important}
+.winter-hero h1,.winter-hero h1 em{color:#fff!important}
+.winter-hero .hero-primary{background:#fff!important;color:#980d25!important;border-color:#fff!important}
+.winter-hero .hero-secondary{color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+.winter-hero .hero-logo-frame{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.35)!important}
+.winter-hero .hero-logo-frame img{filter:brightness(0) invert(1)}
+.winter-hero .winter-visual{background:radial-gradient(ellipse at 50% 48%,#ed344b 0%,#b50d2a 55%,#720017 100%)!important}
+.winter-visual-caption,.winter-visual-mark{color:#fff!important}
+.winter-visual .winter-window,.winter-visual .winter-orbit{border-color:rgba(255,255,255,.24)!important}
+.winter-visual:before{background-image:radial-gradient(3px 3px at 18% 10%,#fff 98%,transparent),radial-gradient(2px 2px at 35% 22%,#ffe7a8 98%,transparent),radial-gradient(3px 3px at 61% 8%,#fff 98%,transparent),radial-gradient(2px 2px at 78% 28%,#ffd5dc 98%,transparent),radial-gradient(2px 2px at 88% 12%,#fff 98%,transparent)!important}
+.holiday-ribbon{position:relative!important}
+.holiday-ribbon:after{content:"";position:absolute;z-index:4;right:12%;top:50%;width:30px;height:30px;pointer-events:none;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 3%,#fff8d6 4% 8%,#ffcb61 10% 13%,rgba(255,170,54,.65) 18%,transparent 67%);box-shadow:0 0 9px 4px rgba(255,210,105,.8),0 0 24px 10px rgba(255,73,83,.75);animation:mcSaleBlast 2.7s ease-out infinite}
+.holiday-ribbon:before{content:"";position:absolute;z-index:4;right:calc(12% - 32px);top:50%;width:94px;height:94px;pointer-events:none;transform:translateY(-50%);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,171,0) 0deg 7deg,rgba(255,224,146,.98) 7.5deg 8.5deg,rgba(255,236,171,0) 9deg 18deg);mask:radial-gradient(circle,transparent 0 13%,#000 16% 24%,transparent 29% 100%);-webkit-mask:radial-gradient(circle,transparent 0 13%,#000 16% 24%,transparent 29% 100%);animation:mcSaleRays 2.7s ease-out infinite}
+@keyframes mcSaleBlast{0%,10%{opacity:0;scale:.1}18%{opacity:1;scale:1.05}35%{opacity:.85;scale:1.35}60%,100%{opacity:0;scale:1.8}}
+@keyframes mcSaleRays{0%,12%{opacity:0;scale:.1;rotate:0deg}22%{opacity:1;scale:1;rotate:22deg}58%,100%{opacity:0;scale:1.55;rotate:70deg}}
+@media(max-width:760px){.holiday-ribbon:before{right:calc(10% - 30px);width:72px;height:72px}.holiday-ribbon:after{right:10%;width:24px;height:24px}}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
