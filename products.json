@@ -461,7 +461,7 @@
   "id": "my4c8e5jer7u",
   "createdAt": 1798284621223,
   "name": "Burberry գլխարկ",
-  "price": 5000,
+  "price": 4900,
   "category": "գլխարկ",
   "description": "Burberry ձմեռային գլխարկներ",
   "images": [
@@ -474,9 +474,10 @@
   "sizes": [
    {
     "size": "Ստանդարտ",
-    "status": "preorder"
+    "status": "instock"
    }
-  ]
+  ],
+  "discount": 0
  },
  {
   "id": "my39mgp77hgo",
