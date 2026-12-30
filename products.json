@@ -1,5 +1,44 @@
 [
  {
+  "id": "myaq9i2azs2z",
+  "createdAt": 1798670984626,
+  "name": "Lacoste զիպկա",
+  "price": 10900,
+  "discount": 0,
+  "category": "զիպկա",
+  "description": "Lacoste զիպկաներ,բամբակյա 🐊",
+  "images": [
+   "images/myaq93vahk9u.jpg",
+   "images/myaq95qrfosd.jpg",
+   "images/myaq97a6i38l.jpg",
+   "images/myaq98ow6avr.jpg",
+   "images/myaq9aeux5qp.jpg",
+   "images/myaq9bwyvy9w.jpg"
+  ],
+  "sizes": [
+   {
+    "size": "S",
+    "status": "preorder"
+   },
+   {
+    "size": "M",
+    "status": "preorder"
+   },
+   {
+    "size": "L",
+    "status": "preorder"
+   },
+   {
+    "size": "XL",
+    "status": "preorder"
+   },
+   {
+    "size": "XXL",
+    "status": "preorder"
+   }
+  ]
+ },
+ {
   "id": "my8z8mhi43jq",
   "createdAt": 1798565127895,
   "name": "USA զիպկա",
