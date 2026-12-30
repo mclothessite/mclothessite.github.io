@@ -611,6 +611,16 @@ header .cnt{background:#f8dce0!important;color:#8f1021!important}
 @keyframes mcTearLeft{0%,10%{transform:translateX(0) rotateY(0) rotate(0)}20%{transform:translateX(-17%) rotateY(-13deg) rotate(-4deg)}28%,64%{transform:translateX(-58%) rotateY(-24deg) rotate(-9deg)}76%,100%{transform:translateX(0) rotateY(0) rotate(0)}}
 @keyframes mcTearRight{0%,10%{transform:translateX(0) rotateY(0) rotate(0)}20%{transform:translateX(17%) rotateY(13deg) rotate(4deg)}28%,64%{transform:translateX(58%) rotateY(24deg) rotate(9deg)}76%,100%{transform:translateX(0) rotateY(0) rotate(0)}}
 @media(max-width:760px){.mc-tear-scene{width:min(90%,300px);height:min(90%,300px);bottom:28px}}
+
+/* Alternate reveal: chroma-key the existing Grinch photo, keep its real silhouette */
+.mc-tear-scene{width:min(94%,390px);height:min(94%,390px);bottom:12px;filter:drop-shadow(0 22px 30px rgba(35,0,0,.48))}
+.mc-grinch-reveal{inset:-3%;clip-path:polygon(47% 0,54% 4%,50% 9%,58% 14%,51% 20%,60% 26%,52% 32%,62% 39%,53% 46%,62% 53%,52% 60%,61% 68%,51% 75%,59% 82%,50% 90%,55% 96%,51% 100%,0 100%,0 0)}
+.mc-grinch-reveal img{width:100%;height:100%;object-fit:contain!important;object-position:center bottom!important;filter:drop-shadow(0 12px 15px rgba(30,0,0,.35));}
+.mc-paper{background-image:linear-gradient(112deg,rgba(255,255,255,.3),transparent 20%,rgba(70,0,8,.18) 63%,rgba(255,120,130,.15)),repeating-linear-gradient(3deg,rgba(255,255,255,.045) 0 1px,rgba(70,0,0,.045) 1px 2px),linear-gradient(145deg,#ff293f 0%,#e00022 48%,#8e0018 100%)!important}
+.mc-paper-left,.mc-paper-right{backface-visibility:hidden;will-change:transform;filter:drop-shadow(0 7px 7px rgba(30,0,0,.3))}
+.mc-tear-shadow{background:radial-gradient(ellipse at center,transparent 35%,rgba(35,0,0,.42) 100%);mix-blend-mode:multiply}
+@media(max-width:760px){.mc-tear-scene{width:min(92%,310px);height:min(92%,310px);bottom:20px}}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
@@ -1129,5 +1139,51 @@ function checkout(){
 }
 load();saveCart();
 </script>
+
+<script>
+/* Remove only the saturated green-screen background from the existing Grinch image. */
+(function(){
+  const img=document.querySelector('.mc-grinch-reveal img');
+  if(!img || img.dataset.keyed==='1') return;
+  img.dataset.keyed='1';
+  const keyGreen=()=>{
+    try{
+      const w=img.naturalWidth,h=img.naturalHeight;
+      if(!w||!h) return;
+      const canvas=document.createElement('canvas');
+      canvas.width=w;canvas.height=h;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      ctx.drawImage(img,0,0,w,h);
+      const frame=ctx.getImageData(0,0,w,h),p=frame.data;
+      for(let i=0;i<p.length;i+=4){
+        const r=p[i],g=p[i+1],b=p[i+2];
+        const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+        let hue=0;
+        if(d){
+          if(max===g) hue=60*(((b-r)/d)+2);
+          else if(max===r) hue=60*(((g-b)/d)%6);
+          else hue=60*(((r-g)/d)+4);
+          if(hue<0) hue+=360;
+        }
+        const greenDominant=g>r*1.16 && g>b*1.12 && g>72;
+        if(greenDominant && hue>96){
+          const keep=Math.max(0,Math.min(1,(116-hue)/17));
+          p[i+3]=Math.round(p[i+3]*keep);
+          if(keep>0 && keep<1){
+            const neutral=(r+b)/2;
+            p[i+1]=Math.min(g,Math.round(neutral+24));
+          }
+        }
+      }
+      ctx.putImageData(frame,0,0);
+      img.src=canvas.toDataURL('image/png');
+      img.classList.add('mc-background-removed');
+    }catch(e){ /* Keep the original image if canvas processing is unavailable. */ }
+  };
+  if(img.complete && img.naturalWidth) keyGreen();
+  else img.addEventListener('load',keyGreen,{once:true});
+})();
+</script>
+
 </body>
 </html>
