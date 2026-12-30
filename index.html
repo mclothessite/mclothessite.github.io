@@ -566,6 +566,22 @@ header .cnt{background:#f8dce0!important;color:#8f1021!important}
 @keyframes mcSaleRays{0%,12%{opacity:0;scale:.1;rotate:0deg}22%{opacity:1;scale:1;rotate:22deg}58%,100%{opacity:0;scale:1.55;rotate:70deg}}
 @media(max-width:760px){.holiday-ribbon:before{right:calc(10% - 30px);width:72px;height:72px}.holiday-ribbon:after{right:10%;width:24px;height:24px}}
 
+
+/* Animated holiday visitor: hand, Grinch peek, glance both ways, retreat */
+.mc-grinch-scene{position:absolute;z-index:6;left:50%;bottom:42px;width:230px;height:255px;transform:translateX(-50%);pointer-events:none}
+.mc-grinch-sack{position:absolute;z-index:3;bottom:0;left:28px;width:174px;height:91px;border:3px solid #ffd0a0;border-radius:48% 48% 18% 18% / 36% 36% 18% 18%;background:linear-gradient(145deg,#c72a43,#78091c 78%);box-shadow:inset 0 9px 16px rgba(255,255,255,.16),0 10px 25px rgba(50,0,10,.28)}
+.mc-grinch-sack:before{content:"";position:absolute;left:12px;right:12px;top:-10px;height:24px;border:3px solid #ffd0a0;border-bottom:0;border-radius:50% 50% 0 0;background:#a50f27}
+.mc-grinch-sack span{position:absolute;left:0;right:0;bottom:17px;text-align:center;color:#ffe6c7;font:italic 27px Georgia,serif}
+.mc-grinch-head{position:absolute;z-index:4;width:154px;height:146px;left:39px;bottom:57px;transform:translateY(155px) scale(.8);transform-origin:50% 100%;animation:mcGrinchPeek 10s ease-in-out infinite;filter:drop-shadow(0 7px 8px rgba(40,0,8,.28))}
+.mc-grinch-head svg{width:100%;height:100%;overflow:visible}
+.mc-grinch-arm{position:absolute;z-index:5;width:100px;height:140px;left:4px;bottom:50px;transform:translateY(155px) rotate(-18deg);transform-origin:70% 100%;animation:mcGrinchHand 10s ease-in-out infinite;filter:drop-shadow(0 5px 5px rgba(40,0,8,.2))}
+.mc-grinch-arm svg{width:100%;height:100%}
+@keyframes mcGrinchPeek{0%,12%{transform:translateY(155px) scale(.8) rotate(0)}24%{transform:translateY(0) scale(1) rotate(0)}34%{transform:translateY(0) scale(1) rotate(10deg)}43%{transform:translateY(0) scale(1) rotate(-11deg)}53%,62%{transform:translateY(0) scale(1) rotate(0)}72%,100%{transform:translateY(155px) scale(.8) rotate(0)}}
+@keyframes mcGrinchHand{0%,10%{transform:translateY(155px) rotate(-18deg)}22%{transform:translateY(8px) rotate(8deg)}31%{transform:translateY(0) rotate(-14deg)}39%{transform:translateY(0) rotate(18deg)}48%{transform:translateY(0) rotate(-10deg)}59%{transform:translateY(0) rotate(8deg)}72%,100%{transform:translateY(155px) rotate(-18deg)}}
+.winter-visual-caption,.winter-visual-mark{z-index:8}
+@media(max-width:760px){.mc-grinch-scene{bottom:39px;transform:translateX(-50%) scale(.78);transform-origin:bottom center}}
+@media(prefers-reduced-motion:reduce){.mc-grinch-head,.mc-grinch-arm{animation:none!important;transform:translateY(0)!important}}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
@@ -598,6 +614,18 @@ header .cnt{background:#f8dce0!important;color:#8f1021!important}
       <div class="winter-orbit winter-orbit-one"></div>
       <div class="winter-orbit winter-orbit-two"></div>
       <div class="winter-snowflake">✳</div>
+      <div class="mc-grinch-scene" aria-hidden="true">
+        <div class="mc-grinch-arm"><svg viewBox="0 0 110 150" role="presentation"><path d="M57 145 C48 117 43 96 48 73 C50 57 43 46 31 38 C19 30 15 19 22 12 C29 5 38 11 42 19 C38 5 47 0 55 7 C61 12 58 23 58 26 C64 12 75 13 79 22 C82 30 73 42 68 49 C82 41 94 48 89 59 C85 68 70 73 67 84 C63 101 78 121 84 145Z" fill="#65b83d" stroke="#367d29" stroke-width="3" stroke-linejoin="round"/><path d="M23 20 Q30 27 39 27 M57 25 Q64 31 72 28" fill="none" stroke="#a8e46e" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <div class="mc-grinch-head"><svg viewBox="0 0 180 170" role="presentation">
+          <path d="M19 78 Q4 58 18 48 Q8 28 31 29 Q34 7 57 20 Q75 0 91 17 Q113 2 127 23 Q153 13 153 39 Q177 45 160 67 Q177 86 157 101 Q164 128 140 130 Q126 157 105 143 Q83 166 67 145 Q40 158 34 133 Q8 132 22 108 Q2 94 19 78Z" fill="#68bd3e" stroke="#367b2a" stroke-width="3"/>
+          <path d="M30 68 Q52 49 79 66 Q56 79 34 79Z" fill="#b4e66b"/><path d="M99 66 Q127 48 151 66 Q130 81 105 78Z" fill="#b4e66b"/>
+          <ellipse cx="61" cy="78" rx="12" ry="17" fill="#fff"/><ellipse cx="124" cy="78" rx="12" ry="17" fill="#fff"/><ellipse cx="65" cy="81" rx="5" ry="9" fill="#382d1c"/><ellipse cx="120" cy="81" rx="5" ry="9" fill="#382d1c"/>
+          <path d="M44 55 Q62 43 79 55 M104 54 Q125 42 142 55" fill="none" stroke="#285e23" stroke-width="7" stroke-linecap="round"/>
+          <path d="M75 105 Q88 97 101 104 Q112 111 129 101 Q123 128 100 130 Q80 128 75 105Z" fill="#f1d6a2" stroke="#315d25" stroke-width="3"/><path d="M82 113 Q101 119 122 110" fill="none" stroke="#713b27" stroke-width="3" stroke-linecap="round"/>
+          <path d="M32 97 Q20 91 17 82 M147 98 Q159 89 161 79" fill="none" stroke="#a6e66a" stroke-width="5" stroke-linecap="round"/>
+        </svg></div>
+        <div class="mc-grinch-sack"><span>M.</span></div>
+      </div>
       <div class="winter-visual-caption"><span>THE WINTER EDIT</span><span>№ 01 — 2026/27</span></div>
       <div class="winter-visual-mark">M.</div>
     </div>
