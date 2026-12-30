@@ -621,6 +621,11 @@ header .cnt{background:#f8dce0!important;color:#8f1021!important}
 .mc-tear-shadow{background:radial-gradient(ellipse at center,transparent 35%,rgba(35,0,0,.42) 100%);mix-blend-mode:multiply}
 @media(max-width:760px){.mc-tear-scene{width:min(92%,310px);height:min(92%,310px);bottom:20px}}
 
+
+/* Fix: show the complete Grinch image behind the two torn paper flaps */
+.mc-grinch-reveal{clip-path:none!important;inset:0!important;overflow:visible!important}
+.mc-grinch-reveal img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
