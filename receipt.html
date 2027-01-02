@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MClothes · Պատվերի կտրոն</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f2f2;color:#111;font-family:Arial,sans-serif;padding:22px}.receipt{max-width:460px;margin:24px auto;background:#fff;border:1px solid #ddd;border-radius:14px;padding:26px;box-shadow:0 8px 30px #00012}h1{text-align:center;font-size:24px;margin:8px 0}h2{text-align:center;letter-spacing:2px;margin:0 0 8px}.muted{text-align:center;color:#666;font-size:13px}.num{text-align:center;font-weight:800;font-size:20px;margin:18px 0}.items{white-space:pre-wrap;border-top:1px dashed #aaa;border-bottom:1px dashed #aaa;padding:16px 0;line-height:1.6}.total{font-size:20px;font-weight:800;text-align:right;margin-top:18px}.btn{display:block;width:100%;padding:13px;border:0;border-radius:8px;background:#111;color:white;font-weight:700;font-size:15px;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="receipt" id="receipt">
+<h2>MCLOTHES</h2><p class="muted">ՊԱՏՎԵՐԻ ԷԼԵԿՏՐՈՆԱՅԻՆ ԿՏՐՈՆ</p>
+<div id="content"><p class="muted">Կտրոնը բեռնվում է…</p></div>
+<button class="btn" onclick="window.print()">Տպել կտրոնը</button>
+</main>
+<script>
+(function(){
+ const root=document.getElementById('content');
+ try{
+  const raw=location.hash.slice(1);
+  if(!raw)throw new Error('missing');
+  const data=JSON.parse(decodeURIComponent(escape(atob(raw))));
+  const clean=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  root.innerHTML='<div class="num">Պատվեր № '+clean(data.id)+'</div><p>Հաճախորդ՝ '+clean(data.name)+'</p><p>Հեռախոս՝ '+clean(data.phone)+'</p><div class="items">'+clean(data.items)+'</div><div class="total">Ընդամենը՝ '+clean(data.total)+'</div><p class="muted">Շնորհակալ ենք, որ ընտրել եք MClothes-ը։</p>';
+ }catch(e){root.innerHTML='<h1>Կտրոնը հասանելի չէ</h1><p class="muted">Սքանավորեք պատվերի նոր QR կոդը կամ կապվեք MClothes-ի հետ։</p>';}
+})();
+</script>
+</body>
+</html>
