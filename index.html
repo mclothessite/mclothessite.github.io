@@ -1158,12 +1158,6 @@ function checkout(){
       <p class="muted">Պատվերը հասնելուց հետո Ձեր քարտին կավելանա ${money(loy.cashback)}։</p>
       ${hasPre?`<p class="stat warn">${PRE()}։</p>`:''}
       <p class="muted">Պատվերի ընթացքին կարող եք հետևել «Իմ պատվերները» բաժնում։</p>
-      ${wa}<button class="btn" style="margin-top:10px" onclick="closeCart()">Փակել</button></div>`;      ${orderSynced?'':'<p class="stat warn">Պատվերն ընդունվել է, բայց պատվերների պատմությունը դեռ չի համաժամացվել։ Կապվեք խանութի հետ։</p>'}
-      ${dsc?`<p class="stat ok">Կիրառվեց ${loy.percent}% զեղչ (−${money(dsc)})։</p>`:''}
-      ${use?`<p class="stat ok">Քարտից օգտագործվեց ${money(use)}։ Այս գումարը այլևս հասանելի չէ նոր պատվերների համար և քարտից կհանվի պատվերը հաստատելուց հետո։</p>`:''}
-      <p class="muted">Պատվերը հասնելուց հետո Ձեր քարտին կավելանա ${money(loy.cashback)}։</p>
-      ${hasPre?`<p class="stat warn">${PRE()}։</p>`:''}
-      <p class="muted">Պատվերի ընթացքին կարող եք հետևել «Իմ պատվերները» բաժնում։</p>
       ${wa}<button class="btn" style="margin-top:10px" onclick="closeCart()">Փակել</button></div>`;
     if(window.JsBarcode){try{JsBarcode('#customerOrderBarcode',id,{format:'CODE128',displayValue:true,fontSize:13,width:2,height:54,margin:8})}catch(e){console.warn('Barcode render failed',e)}}
   };
