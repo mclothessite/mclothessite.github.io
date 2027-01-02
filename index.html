@@ -1048,7 +1048,9 @@ function printMclothesReceipt(id,name,phone,total,items){
   const w=window.open('','_blank','width=480,height=720');
   if(!w){toast('Թույլատրեք բացվող պատուհանները՝ կտրոնը տպելու համար');return}
   const safe=v=>String(v==null?'':v).replace(/[&<>\"]/g,'');
-  w.document.write('<!doctype html><html lang="hy"><meta charset="utf-8"><title>Mclothes '+safe(id)+'</title><body style="font-family:Arial,sans-serif;color:#111;padding:24px;text-align:center"><h2>MCLOTHES</h2><div>ՊԱՏՎԵՐԻ ԿՏՐՈՆ</div><h1>№ '+safe(id)+'</h1><svg id="bc"></svg><p style="text-align:left">Հաճախորդ՝ '+safe(name)+'<br>Հեռախոս՝ '+safe(phone)+'</p><hr><pre style="white-space:pre-wrap;text-align:left;font:13px Arial">'+safe(items)+'</pre><h2>Ընդամենը՝ '+safe(total)+'</h2><p>Շնորհակալ ենք, որ ընտրել եք Mclothes-ը։</p><scr'+'ipt src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\\/scr'+'ipt><scr'+'ipt>JsBarcode("#bc",'+JSON.stringify(id)+',{format:"CODE128",displayValue:true,width:2,height:65,margin:8});window.onload=()=>setTimeout(()=>window.print(),250)<\\/script></body></html>');
+  const receiptData=btoa(unescape(encodeURIComponent(JSON.stringify({id,name,phone,total,items}))));
+  const receiptUrl='https://mclothessite.github.io/receipt.html#'+receiptData;
+  w.document.write('<!doctype html><html lang="hy"><meta charset="utf-8"><title>Mclothes '+safe(id)+'</title><body style="font-family:Arial,sans-serif;color:#111;padding:24px;text-align:center"><h2>MCLOTHES</h2><div>ՊԱՏՎԵՐԻ ԿՏՐՈՆ</div><h1>№ '+safe(id)+'</h1><svg id="bc"></svg><p style="font-size:12px">Սքանավորեք՝ կտրոնը ցանկացած հեռախոսով բացելու համար</p><div id="receiptQr"></div><p style="text-align:left">Հաճախորդ՝ '+safe(name)+'<br>Հեռախոս՝ '+safe(phone)+'</p><hr><pre style="white-space:pre-wrap;text-align:left;font:13px Arial">'+safe(items)+'</pre><h2>Ընդամենը՝ '+safe(total)+'</h2><p>Շնորհակալ ենք, որ ընտրել եք Mclothes-ը։</p><scr'+'ipt src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\\/scr'+'ipt><scr'+'ipt src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\\/scr'+'ipt><scr'+'ipt>new QRCode(document.getElementById("receiptQr"),{text:'+receiptUrl+',width:150,height:150});JsBarcode("#bc",'+JSON.stringify(id)+',{format:"CODE128",displayValue:true,width:2,height:65,margin:8});window.onload=()=>setTimeout(()=>window.print(),250)<\\/script></body></html>');
   w.document.close();
 }
 function checkout(){
@@ -1144,7 +1146,10 @@ function checkout(){
         <div style="font-size:11px;letter-spacing:.15em;font-weight:800">MCLOTHES · ՊԱՏՎԵՐԻ ԿՏՐՈՆ</div>
         <div style="font-size:23px;font-weight:900;margin:12px 0">№ ${esc(id)}</div>
         <svg id="customerOrderBarcode" style="width:100%;max-width:300px;height:82px"></svg>
-        <div style="font-size:11px;color:#555;margin-top:5px">Պահպանեք կտրոնը մինչև պատվերի ստացումը</div>
+        <div style="font-size:11px;color:#555;margin-top:5px">Շտրիխ կոդ՝ պատվերի համարի համար</div>
+        <div style="font-size:12px;margin-top:12px">Սքանավորեք QR-ը ցանկացած սկաներ ծրագրով՝ կտրոնը բացելու համար</div>
+        <div id="customerReceiptQr" style="display:flex;justify-content:center;margin:8px auto"></div>
+        <div style="font-size:11px;color:#555">Պահպանեք կտրոնը մինչև պատվերի ստացումը</div>
         <div style="border-top:1px solid #ddd;margin:14px 0"></div>
         <div style="display:flex;justify-content:space-between;text-align:left"><span>Ապրանքներ</span><b>${money(total)}</b></div>
         <div style="display:flex;justify-content:space-between;text-align:left;margin-top:5px"><span>Զեղչ</span><b>−${money(dsc)}</b></div>
@@ -1160,6 +1165,7 @@ function checkout(){
       <p class="muted">Պատվերի ընթացքին կարող եք հետևել «Իմ պատվերները» բաժնում։</p>
       ${wa}<button class="btn" style="margin-top:10px" onclick="closeCart()">Փակել</button></div>`;
     if(window.JsBarcode){try{JsBarcode('#customerOrderBarcode',id,{format:'CODE128',displayValue:true,fontSize:13,width:2,height:54,margin:8})}catch(e){console.warn('Barcode render failed',e)}}
+    if(window.QRCode){const receiptData=btoa(unescape(encodeURIComponent(JSON.stringify({id,name:f.name.value.trim(),phone:f.phone.value.trim(),total:money(grand),items}))));const receiptUrl='https://mclothessite.github.io/receipt.html#'+receiptData;new QRCode($('customerReceiptQr'),{text:receiptUrl,width:150,height:150,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
   };
 }
 load();saveCart();
