@@ -628,6 +628,7 @@ header .cnt{background:#f8dce0!important;color:#8f1021!important}
 
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js" defer></script>
 </head>
 <body>
 <header><div class="bar">
@@ -1043,6 +1044,13 @@ function renderCart(){
 function chq(i,d){cart[i].qty=Math.max(1,Math.min(20,cart[i].qty+d));saveCart();renderCart()}
 function rm(i){cart.splice(i,1);saveCart();renderCart()}
 
+function printMclothesReceipt(id,name,phone,total,items){
+  const w=window.open('','_blank','width=480,height=720');
+  if(!w){toast('Թույլատրեք բացվող պատուհանները՝ կտրոնը տպելու համար');return}
+  const safe=v=>String(v==null?'':v).replace(/[&<>\"]/g,'');
+  w.document.write('<!doctype html><html lang="hy"><meta charset="utf-8"><title>Mclothes '+safe(id)+'</title><body style="font-family:Arial,sans-serif;color:#111;padding:24px;text-align:center"><h2>MCLOTHES</h2><div>ՊԱՏՎԵՐԻ ԿՏՐՈՆ</div><h1>№ '+safe(id)+'</h1><svg id="bc"></svg><p style="text-align:left">Հաճախորդ՝ '+safe(name)+'<br>Հեռախոս՝ '+safe(phone)+'</p><hr><pre style="white-space:pre-wrap;text-align:left;font:13px Arial">'+safe(items)+'</pre><h2>Ընդամենը՝ '+safe(total)+'</h2><p>Շնորհակալ ենք, որ ընտրել եք Mclothes-ը։</p><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\\/script><script>JsBarcode("#bc",'+JSON.stringify(id)+',{format:"CODE128",displayValue:true,width:2,height:65,margin:8});window.onload=()=>setTimeout(()=>window.print(),250)<\\/script></body></html>');
+  w.document.close();
+}
 function checkout(){
   if(!window.mcAuth.currentUser||!window.mcAuth.currentUser.emailVerified||!profile||!profile.card){showRegister(checkout);return}
   $('dTitle').textContent='Պատվերի ձևակերպում';
@@ -1116,7 +1124,7 @@ function checkout(){
     }
     const dsc=disc(),use=cardUse();
     const grand=total-dsc-use+(hp?hpPrice:0);
-    const id='M'+Date.now().toString().slice(-7);
+    const id='MCL-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Array.from(crypto.getRandomValues(new Uint8Array(3)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
     const items=cart.map(c=>{const {p,s}=line(c);return `• ${p.name} — չափս ${c.size} — ${c.qty} × ${salePrice(p)} ֏${Number(p.discount)>0?` (սկզբնական ${p.price} ֏, զեղչ՝ ${p.discount}%)`:``} — ${s.status==='instock'?'ԱՌԿԱ Է':`ՊԱՏՎԵՐՈՎ (7–12 օր, մոտավոր՝ ${deliveryEstimate()})`}`}).join('\n');
     const msg=`Պատվեր ${id}\n\nՀաճախորդ՝ ${f.name.value}\nՀեռախոս՝ ${f.phone.value}\nԷլ. փոստ՝ ${profile.email}\nՍտացված պատվերներ (հավատարմություն)՝ ${loy.n}\nՔարտի մնացորդ մինչ այս պատվերը՝ ${loy.b} ֏\nՔարտի համար՝ ${profile.cardNumber||cardShortNumber(profile.card)}\nՔարտի QR կոդ՝ ${profile.card}\n\nԱռաքում՝ ${hp?'ՀայՓոստի բաժանմունք ('+hpPrice+' ֏)':'Yandex առաքում (գինը կճշտվի ըստ հասցեի)'}\n${f.city.value}, ${f.detail.value}\n\n${items}\n\nԱպրանքներ՝ ${total} ֏\n${dsc?`ԶԵՂՉ ${loy.percent}%՝ −${dsc} ֏ (${loy.n} ստացված պատվերից հետո)\n`:''}${use?`ՔԱՐՏԻՑ ՕԳՏԱԳՈՐԾՎԱԾ՝ −${use} ֏ (հանել հաճախորդի քարտից ադմինում, պատվեր ${id})\n`:''}Առաքում՝ ${hp?hpPrice+' ֏':'կճշտվի'}\nԸնդամենը՝ ${grand} ֏${hp?'':' + առաքում'}\nՎճարում՝ ${pay?pay.label:''}\n${f.note.value?'Նշում՝ '+f.note.value+'\n':''}`;
     try{
@@ -1131,9 +1139,26 @@ function checkout(){
     try{const o=JSON.parse(localStorage.getItem('mc_orders')||'[]');o.push(id);localStorage.setItem('mc_orders',JSON.stringify(o.slice(-20)))}catch(err){}
     const wa=cfg.whatsapp?`<a class="btn ghost" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/${esc(String(cfg.whatsapp).replace(/\D/g,''))}?text=${encodeURIComponent(msg)}">Ուղարկել նաև WhatsApp-ով</a>`:'';
     $('dTitle').textContent='Շնորհակալություն';
-    $('dBody').innerHTML=`<div style="text-align:center;padding:40px 0"><div style="font-size:54px">✓</div><h3>Պատվեր ${esc(id)} ընդունված է</h3>
-      <p class="muted">Շուտով կապ կհաստատենք Ձեզ հետ։ Գումար՝ ${money(grand)}${hp?'':' + Yandex առաքման արժեքը (կճշտվի հասցեի հիման վրա)'}</p>
+    $('dBody').innerHTML=`<div style="text-align:center;padding:28px 0"><div style="font-size:54px">✓</div><h3>Պատվեր ${esc(id)} ընդունված է</h3>
+      <div style="max-width:360px;margin:18px auto;padding:18px;background:#fff;color:#111;border:1px solid #ddd;border-radius:10px">
+        <div style="font-size:11px;letter-spacing:.15em;font-weight:800">MCLOTHES · ՊԱՏՎԵՐԻ ԿՏՐՈՆ</div>
+        <div style="font-size:23px;font-weight:900;margin:12px 0">№ ${esc(id)}</div>
+        <svg id="customerOrderBarcode" style="width:100%;max-width:300px;height:82px"></svg>
+        <div style="font-size:11px;color:#555;margin-top:5px">Պահպանեք կտրոնը մինչև պատվերի ստացումը</div>
+        <div style="border-top:1px solid #ddd;margin:14px 0"></div>
+        <div style="display:flex;justify-content:space-between;text-align:left"><span>Ապրանքներ</span><b>${money(total)}</b></div>
+        <div style="display:flex;justify-content:space-between;text-align:left;margin-top:5px"><span>Զեղչ</span><b>−${money(dsc)}</b></div>
+        <div style="display:flex;justify-content:space-between;text-align:left;margin-top:5px"><span>Ընդամենը</span><b>${money(grand)}${hp?'':' + առաքում'}</b></div>
+      </div>
+      <button class="btn" style="width:100%;max-width:360px" onclick="printMclothesReceipt(${JSON.stringify(id)},${JSON.stringify(f.name.value.trim())},${JSON.stringify(f.phone.value.trim())},${JSON.stringify(money(grand))},${JSON.stringify(items)})">Տպել պատվերի կտրոնը</button>
+      <p class="muted">Շուտով կապ կհաստատենք Ձեզ հետ։</p>
       ${orderSynced?'':'<p class="stat warn">Պատվերն ընդունվել է, բայց պատվերների պատմությունը դեռ չի համաժամացվել։ Կապվեք խանութի հետ։</p>'}
+      ${dsc?`<p class="stat ok">Կիրառվեց ${loy.percent}% զեղչ (−${money(dsc)})։</p>`:''}
+      ${use?`<p class="stat ok">Քարտից օգտագործվեց ${money(use)}։ Այս գումարը այլևս հասանելի չէ նոր պատվերների համար և քարտից կհանվի պատվերը հաստատելուց հետո։</p>`:''}
+      <p class="muted">Պատվերը հասնելուց հետո Ձեր քարտին կավելանա ${money(loy.cashback)}։</p>
+      ${hasPre?`<p class="stat warn">${PRE()}։</p>`:''}
+      <p class="muted">Պատվերի ընթացքին կարող եք հետևել «Իմ պատվերները» բաժնում։</p>
+      ${wa}<button class="btn" style="margin-top:10px" onclick="closeCart()">Փակել</button></div>`;      ${orderSynced?'':'<p class="stat warn">Պատվերն ընդունվել է, բայց պատվերների պատմությունը դեռ չի համաժամացվել։ Կապվեք խանութի հետ։</p>'}
       ${dsc?`<p class="stat ok">Կիրառվեց ${loy.percent}% զեղչ (−${money(dsc)})։</p>`:''}
       ${use?`<p class="stat ok">Քարտից օգտագործվեց ${money(use)}։ Այս գումարը այլևս հասանելի չէ նոր պատվերների համար և քարտից կհանվի պատվերը հաստատելուց հետո։</p>`:''}
       <p class="muted">Պատվերը հասնելուց հետո Ձեր քարտին կավելանա ${money(loy.cashback)}։</p>
